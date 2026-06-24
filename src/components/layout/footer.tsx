@@ -1,10 +1,12 @@
+import { GlassLink } from "@/components/ui/glass-link";
+
 /**
  * @ployComponent
  * @ployComponentId footer
  * @ployComponentType component
  * @ployComponentPattern footer
  * @ployComponentStatus stable
- * @ployComponentDescription Static (non-fixed) footer for the Nightowl redesign. Silver wordmark, mono nav links, and company attribution / copyright on black with a hairline top border. Replaces the original fixed overlay footer.
+ * @ployComponentDescription Static (non-fixed) footer for the Nightowl redesign. Silver wordmark, mono nav links, and company attribution / copyright on black with a hairline top border. Replaces the original fixed overlay footer. Nav links use the shared GlassLink component for the site-wide glassmorphism hover/press interaction.
  */
 const FOOTER_LINKS = [
   { label: "Platform", href: "#platform" },
@@ -27,15 +29,16 @@ export default function Footer() {
               className="h-5 w-auto object-contain"
             />
           </a>
-          <nav className="flex flex-wrap items-center gap-x-8 gap-y-3">
+          <nav className="flex flex-wrap items-center gap-x-2 gap-y-1">
             {FOOTER_LINKS.map((link) => (
-              <a
+              <GlassLink
                 key={link.label}
                 href={link.href}
-                className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-ploy-neutral-inverse-400 hover:text-ploy-neutral-inverse-50 transition-colors duration-300"
+                sheenSize={110}
+                className="rounded-lg px-3 py-1.5 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-ploy-neutral-inverse-400 hover:text-ploy-neutral-inverse-50"
               >
                 {link.label}
-              </a>
+              </GlassLink>
             ))}
           </nav>
         </div>

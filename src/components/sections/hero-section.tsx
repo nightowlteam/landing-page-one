@@ -59,7 +59,8 @@ export default function HeroSection({
 
         <GlassLink
           href={ctaHref}
-          className="font-mono text-[0.72rem] uppercase tracking-[0.2em] text-ploy-neutral-inverse-50 border border-white/30 rounded-xl px-8 py-3.5 bg-white/[0.03] hover:border-ploy-accent-primary hover:text-ploy-accent-primary"
+          surface
+          className="font-mono text-[0.72rem] uppercase tracking-[0.2em] text-ploy-neutral-inverse-50 rounded-xl px-8 py-3.5 hover:text-ploy-accent-primary"
         >
           {ctaLabel}
         </GlassLink>

@@ -125,7 +125,7 @@
   --font-mono: var(--font-mono);
   --font-eyebrow: var(--font-eyebrow, var(--font-body));
   --font-button: var(--font-button, var(--font-body));
-  --font-accent: var(--font-accent, var(--font-heading));
+
 
   /* Typography weight bindings */
   --font-heading-weight: var(--font-heading-weight, 700);
@@ -301,18 +301,17 @@
   --ploy-accent-secondary-900: oklch(0.236 0.024 243.87);
   --ploy-accent-secondary-950: oklch(0.118 0.029 243.77);
 
-  --font-heading: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-heading: "Sackers Gothic Heavy", "Cormorant Garamond", Georgia, serif;
   --font-body: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --font-eyebrow: "IBM Plex Mono", ui-monospace, monospace;
   --font-button: "Inter", system-ui, -apple-system, sans-serif;
-  --font-accent: "Sackers Gothic Heavy", "Cormorant Garamond", Georgia, serif;
 
   /* Typography role weights, letter-spacing, line-height */
   --font-heading-weight: 500;
   --font-heading-bold-weight: 600;
-  --font-heading-letter-spacing: -0.01em;
-  --font-heading-line-height: 1.04;
+  --font-heading-letter-spacing: 0.02em;
+  --font-heading-line-height: 1.18;
   --font-body-weight: 400;
   --font-body-bold-weight: 500;
   --font-body-letter-spacing: normal;

@@ -36,8 +36,9 @@ export default function Navbar() {
             <GlassLink
               key={link.label}
               href={link.href}
+              surface
               sheenSize={110}
-              className="rounded-lg px-3.5 py-2 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-ploy-neutral-inverse-400 hover:text-ploy-neutral-inverse-50"
+              className="rounded-lg px-4 py-2 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-ploy-neutral-inverse-300 hover:text-ploy-neutral-inverse-50"
             >
               {link.label}
             </GlassLink>
@@ -69,7 +70,8 @@ export default function Navbar() {
           </div>
           <GlassLink
             href="#mission"
-            className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-ploy-neutral-inverse-50 border border-white/25 rounded-lg px-4 py-2 hover:border-ploy-accent-primary hover:text-ploy-accent-primary"
+            surface
+            className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-ploy-neutral-inverse-50 rounded-lg px-4 py-2 hover:text-ploy-accent-primary"
           >
             Request Access
           </GlassLink>

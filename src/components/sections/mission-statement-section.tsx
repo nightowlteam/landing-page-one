@@ -1,5 +1,7 @@
 import NavbarIcon1 from "../svgs/navbar-icon-1";
+import type { ReactNode } from "react";
 import NavbarIcon2 from "../svgs/navbar-icon-2";
+import { Keyword } from "@/components/ui/keyword";
 
 /**
  * @ployComponent
@@ -13,14 +15,14 @@ const SLIT_IMAGE =
   "https://storage.googleapis.com/ployai/29ab5b5b-8bd1-4d33-a65a-8cfe28044d4f/user/4dc5512f-ai-generated-1782319748392.png";
 
 interface MissionStatementSectionProps {
-  statement?: string;
+  statement?: ReactNode;
   ctaLabel?: string;
   ctaHref?: string;
   fundraisingNote?: string;
 }
 
 export default function MissionStatementSection({
-  statement = "Our mission is to expand human agency over AI.",
+  statement,
   ctaLabel = "Request Access",
   ctaHref = "https://www.nightowl.com/",
   fundraisingNote = "Reg D 506(c) / Reg S — Fundraising now",
@@ -41,7 +43,11 @@ export default function MissionStatementSection({
 
       <div className="relative z-10 max-w-3xl mx-auto px-6 py-32 md:py-44 flex flex-col items-center text-center gap-9">
         <h2 className="font-heading font-medium leading-[1.05] tracking-tight text-balance text-ploy-neutral-inverse-50 text-[clamp(2.2rem,5vw,3.75rem)]">
-          {statement}
+          {statement ?? (
+            <>
+              Our mission is to expand human <Keyword>agency</Keyword> over AI.
+            </>
+          )}
         </h2>
 
         <a

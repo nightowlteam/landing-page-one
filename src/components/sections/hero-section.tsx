@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion, MotionConfig } from "motion/react";
 import { ChevronDown } from "lucide-react";
 import { GlassLink } from "@/components/ui/glass-link";
 
@@ -8,7 +8,7 @@ import { GlassLink } from "@/components/ui/glass-link";
  * @ployComponentType section
  * @ployComponentPattern hero
  * @ployComponentStatus stable
- * @ployComponentDescription Cinematic full-height hero for Nightowl AI. Deep-black canvas with a full-bleed rendered intelligence-artifact image (matte monolith over a night city) blended into black, a centered silver Cormorant serif headline, a mono tagline, and a mono Reg D / Reg S fundraising note. The centered outlined Request Access CTA carries a slow neon-magenta (#FC0199) attention pulse (.ploy-cta-pulse, respects prefers-reduced-motion). Single neon-magenta signal accent.
+ * @ployComponentDescription Cinematic full-height hero for Nightowl AI. Deep-black canvas with a full-bleed rendered intelligence-artifact image (matte monolith over a night city) blended into black. The backdrop is animated (motion/react, wrapped in MotionConfig reducedMotion="user"): a slow Ken Burns drift/zoom on the image, a pulsing neon-magenta glow radiating from the monolith slit, and a slow drifting light/fog layer — a lightweight motion-background alternative to a video loop. Centered silver Cormorant serif headline, a mono tagline, and a mono Reg D / Reg S fundraising note. The centered outlined Request Access CTA carries a slow neon-magenta (#FC0199) attention pulse (.ploy-cta-pulse, respects prefers-reduced-motion). Single neon-magenta signal accent.
  */
 const HERO_IMAGE =
   "https://storage.googleapis.com/ployai/29ab5b5b-8bd1-4d33-a65a-8cfe28044d4f/user/105287f1-ai-generated-1782319746989.png";
@@ -35,16 +35,47 @@ export default function HeroSection({
       id="hero"
       className="relative w-full min-h-screen flex flex-col items-center justify-start overflow-hidden bg-black"
     >
-      {/* Cinematic artifact backdrop */}
-      <div className="pointer-events-none absolute inset-0 z-0">
-        <img
-          src={HERO_IMAGE}
-          alt="Nightowl intelligence artifact over a night city skyline"
-          className="w-full h-full object-cover object-center opacity-90"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/30 to-black" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/40" />
-      </div>
+      {/* Cinematic artifact backdrop — animated motion background */}
+      <MotionConfig reducedMotion="user">
+        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+          {/* Slow Ken Burns drift/zoom on the still */}
+          <motion.img
+            src={HERO_IMAGE}
+            alt="Nightowl intelligence artifact over a night city skyline"
+            className="w-full h-full object-cover object-center opacity-90 will-change-transform"
+            initial={{ scale: 1.05, x: 0, y: 0 }}
+            animate={{ scale: [1.05, 1.13, 1.05], x: [0, -16, 0], y: [0, 10, 0] }}
+            transition={{ duration: 30, repeat: Infinity, ease: "easeInOut" }}
+          />
+          {/* Pulsing magenta glow radiating from the monolith slit */}
+          <motion.div
+            aria-hidden
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(34% 46% at 50% 44%, rgba(252,1,153,0.40), rgba(252,1,153,0.10) 45%, transparent 70%)",
+              mixBlendMode: "screen",
+            }}
+            initial={{ opacity: 0.18 }}
+            animate={{ opacity: [0.18, 0.5, 0.18] }}
+            transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+          />
+          {/* Slow drifting light/fog */}
+          <motion.div
+            aria-hidden
+            className="absolute -inset-x-1/3 inset-y-0"
+            style={{
+              background:
+                "radial-gradient(55% 50% at 30% 58%, rgba(255,255,255,0.06), transparent 62%)",
+            }}
+            initial={{ x: "-6%" }}
+            animate={{ x: ["-6%", "8%", "-6%"] }}
+            transition={{ duration: 38, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/30 to-black" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/40" />
+        </div>
+      </MotionConfig>
 
       {/* Headline block, upper third */}
       <div className="relative z-10 w-full max-w-4xl px-6 pt-36 md:pt-40 flex flex-col items-center text-center gap-7">

@@ -59,8 +59,8 @@ export default function HeroSection({
               mixBlendMode: "screen",
             }}
             initial={{ opacity: 0.2, scale: 0.95 }}
-            animate={{ opacity: [0.2, 0.5, 0.2], scale: [0.95, 1.08, 0.95] }}
-            transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
+            animate={{ opacity: [0.2, 0.4, 0.2], scale: [0.95, 1.08, 0.95] }}
+            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
           />
           {/* Drifting light/fog — layer 1 */}
           <motion.div

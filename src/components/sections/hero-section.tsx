@@ -56,7 +56,7 @@ export default function HeroSection({
           {ctaLabel}
         </GlassLink>
 
-        <span className="mt-1 font-mono text-[0.78rem] uppercase tracking-[0.28em] text-ploy-neutral-inverse-400">
+        <span className="mt-1 rounded-lg bg-black/50 px-4 py-2 font-mono text-[0.78rem] uppercase tracking-[0.28em] text-ploy-neutral-inverse-300">
           {fundraisingNote}
         </span>
       </div>

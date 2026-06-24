@@ -4,7 +4,7 @@
  * @ployComponentType section
  * @ployComponentPattern feature
  * @ployComponentStatus stable
- * @ployComponentDescription OWL token + security narrative on black for Nightowl AI. Two editorial blocks separated by a hairline: the Nightowl Token (OWL) explainer closing on a mono "SPEND. EARN. NEST. SEED." line, and a Security block (anchor id="security"). Mono labels with a single icy-blue slit accent; no neon multi-color labels.
+ * @ployComponentDescription OWL token + security narrative on black for Nightowl AI. Two editorial blocks separated by a hairline: the Nightowl Token (OWL) explainer closing on a mono "SPEND. EARN. NEST. SEED." line, and a Security block (anchor id="security"). Mono labels with a single neon-magenta slit accent; no neon multi-color labels.
  */
 function HairlineLabel({ label }: { label: string }) {
   return (

@@ -34,6 +34,7 @@ export default function Footer() {
               <GlassLink
                 key={link.label}
                 href={link.href}
+                surface
                 sheenSize={110}
                 className="rounded-lg px-3 py-1.5 font-mono text-[0.78rem] uppercase tracking-[0.16em] text-ploy-neutral-inverse-400 hover:text-ploy-neutral-inverse-50"
               >

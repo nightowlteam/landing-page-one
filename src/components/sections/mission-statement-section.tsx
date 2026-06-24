@@ -63,8 +63,9 @@ export default function MissionStatementSection({
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Nightowl AI on X"
+            surface
             sheenSize={80}
-            className="w-10 h-10 rounded-xl border border-white/15 text-ploy-neutral-inverse-300 hover:text-ploy-neutral-inverse-50 hover:border-white/40"
+            className="w-10 h-10 rounded-xl text-ploy-neutral-inverse-300 hover:text-ploy-neutral-inverse-50"
           >
             <NavbarIcon1 />
           </GlassLink>
@@ -73,8 +74,9 @@ export default function MissionStatementSection({
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Nightowl AI on LinkedIn"
+            surface
             sheenSize={80}
-            className="w-10 h-10 rounded-xl border border-white/15 text-ploy-neutral-inverse-300 hover:text-ploy-neutral-inverse-50 hover:border-white/40"
+            className="w-10 h-10 rounded-xl text-ploy-neutral-inverse-300 hover:text-ploy-neutral-inverse-50"
           >
             <NavbarIcon2 />
           </GlassLink>

@@ -302,7 +302,7 @@
   --ploy-accent-secondary-900: oklch(0.236 0.024 243.87);
   --ploy-accent-secondary-950: oklch(0.118 0.029 243.77);
 
-  --font-heading: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-heading: "Satoshi", "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --font-eyebrow: "IBM Plex Mono", ui-monospace, monospace;
@@ -681,6 +681,35 @@
   src: url("https://storage.googleapis.com/ployai/29ab5b5b-8bd1-4d33-a65a-8cfe28044d4f/user/d97775ee-7ch1v4okm5zmbvwkax-sfceuid8jvvksodc-jj7bpahl.woff2")
     format("woff2");
   font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/satoshi-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Satoshi";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/satoshi-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Satoshi";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/satoshi-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Satoshi";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("/fonts/satoshi-900.woff2") format("woff2");
 }
 
 @font-face {

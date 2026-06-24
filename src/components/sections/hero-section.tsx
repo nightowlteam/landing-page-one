@@ -44,10 +44,6 @@ export default function HeroSection({
           </span>
         </h1>
 
-        <p className="font-mono text-[0.78rem] uppercase tracking-[0.3em] text-ploy-neutral-inverse-300">
-          {tagline}
-        </p>
-
         <GlassLink
           href={ctaHref}
           surface

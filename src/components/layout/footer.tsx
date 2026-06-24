@@ -23,7 +23,7 @@ export default function Footer() {
               alt="Nightowl AI"
               width="185"
               height="19"
-              src="https://storage.googleapis.com/ployai/29ab5b5b-8bd1-4d33-a65a-8cfe28044d4f/user/bdf74b44-nightowlai-wordmark-white.svg"
+              src="https://storage.googleapis.com/ployai/29ab5b5b-8bd1-4d33-a65a-8cfe28044d4f/user/bcdaf50d-nightowlai-wordmark-white-clean.svg"
               className="h-5 w-auto object-contain"
             />
           </a>

@@ -58,9 +58,9 @@ function HairlineLabel({ label }: { label: string }) {
 
 export default function PlatformSection() {
   return (
-    <section id="platform" className="relative z-10 w-full -mt-[66vh]">
+    <section id="platform" className="relative z-10 w-full -mt-[88vh]">
       {/* Product preview */}
-      <div className="max-w-4xl mx-auto px-6 pt-16 pb-20 md:pt-20 md:pb-28">
+      <div className="max-w-4xl mx-auto px-6 pt-10 pb-20 md:pt-12 md:pb-28">
         <div className="max-w-2xl">
           <HairlineLabel label="Nightowl Platform" />
           <h2 className="font-heading font-medium leading-[1.05] tracking-tight text-balance text-ploy-neutral-inverse-50 text-[clamp(2rem,4.5vw,3.25rem)] mt-6">

@@ -58,7 +58,7 @@ function HairlineLabel({ label }: { label: string }) {
 
 export default function PlatformSection() {
   return (
-    <section id="platform" className="relative w-full bg-black">
+    <section id="platform" className="relative z-10 w-full -mt-[48vh]">
       {/* Product preview */}
       <div className="max-w-4xl mx-auto px-6 pt-28 pb-20 md:pt-36 md:pb-28">
         <div className="max-w-2xl">

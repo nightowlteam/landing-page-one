@@ -45,9 +45,9 @@ export default function HeroSection({
             src={HERO_IMAGE}
             alt="Nightowl intelligence artifact over a night city skyline"
             className="w-full h-full object-cover object-center opacity-90 will-change-transform"
-            initial={{ scale: 1.05, x: 0, y: 0 }}
-            animate={{ scale: [1.05, 1.13, 1.05], x: [0, -16, 0], y: [0, 10, 0] }}
-            transition={{ duration: 30, repeat: Infinity, ease: "easeInOut" }}
+            initial={{ scale: 1.06, x: 0, y: 0 }}
+            animate={{ scale: [1.06, 1.24, 1.06], x: [0, -38, 0], y: [0, 22, 0] }}
+            transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
           />
           {/* Pulsing magenta glow radiating from the monolith slit */}
           <motion.div
@@ -55,24 +55,36 @@ export default function HeroSection({
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(34% 46% at 50% 44%, rgba(252,1,153,0.40), rgba(252,1,153,0.10) 45%, transparent 70%)",
+                "radial-gradient(38% 50% at 50% 44%, rgba(252,1,153,0.65), rgba(252,1,153,0.18) 45%, transparent 72%)",
               mixBlendMode: "screen",
             }}
-            initial={{ opacity: 0.18 }}
-            animate={{ opacity: [0.18, 0.5, 0.18] }}
-            transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+            initial={{ opacity: 0.2, scale: 0.95 }}
+            animate={{ opacity: [0.2, 0.85, 0.2], scale: [0.95, 1.08, 0.95] }}
+            transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
           />
-          {/* Slow drifting light/fog */}
+          {/* Drifting light/fog — layer 1 */}
           <motion.div
             aria-hidden
-            className="absolute -inset-x-1/3 inset-y-0"
+            className="absolute -inset-x-1/2 inset-y-0"
             style={{
               background:
-                "radial-gradient(55% 50% at 30% 58%, rgba(255,255,255,0.06), transparent 62%)",
+                "radial-gradient(55% 55% at 30% 58%, rgba(255,255,255,0.14), transparent 60%)",
             }}
-            initial={{ x: "-6%" }}
-            animate={{ x: ["-6%", "8%", "-6%"] }}
-            transition={{ duration: 38, repeat: Infinity, ease: "easeInOut" }}
+            initial={{ x: "-14%" }}
+            animate={{ x: ["-14%", "16%", "-14%"] }}
+            transition={{ duration: 17, repeat: Infinity, ease: "easeInOut" }}
+          />
+          {/* Drifting light/fog — layer 2 (denser, opposite drift) */}
+          <motion.div
+            aria-hidden
+            className="absolute -inset-x-1/2 inset-y-0"
+            style={{
+              background:
+                "radial-gradient(48% 60% at 70% 40%, rgba(255,255,255,0.10), transparent 58%)",
+            }}
+            initial={{ x: "12%" }}
+            animate={{ x: ["12%", "-16%", "12%"] }}
+            transition={{ duration: 13, repeat: Infinity, ease: "easeInOut" }}
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/30 to-black" />
           <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/40" />

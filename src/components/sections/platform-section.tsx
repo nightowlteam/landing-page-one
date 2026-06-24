@@ -1,3 +1,5 @@
+import { Keyword } from "@/components/ui/keyword";
+
 /**
  * @ployComponent
  * @ployComponentId platform-section

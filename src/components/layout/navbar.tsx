@@ -9,7 +9,7 @@ import { GlassLink } from "@/components/ui/glass-link";
  * @ployComponentType component
  * @ployComponentPattern navbar
  * @ployComponentStatus stable
- * @ployComponentDescription Fixed top navigation for the cinematic Nightowl redesign: silver wordmark logo left, centered mono nav links, an outlined Request Access button, social glyphs, and a small icy-blue status dot. Monochrome black/silver with a single blue signal accent. Center links, the Request Access CTA, and the social-icon buttons all use the shared GlassLink component — frosted glassmorphism that fades in on hover with a cursor-following icy-blue sheen and a tactile press (scale + accent border) reaction.
+ * @ployComponentDescription Fixed top navigation for the cinematic Nightowl redesign: silver wordmark logo left, centered mono nav links, an outlined Request Access button, social glyphs, and a small neon-magenta status dot. Monochrome black/silver with a single neon-magenta signal accent. Center links, the Request Access CTA, and the social-icon buttons all use the shared GlassLink component — frosted glassmorphism that fades in on hover with a cursor-following neon-magenta sheen and a tactile press (scale + accent border) reaction.
  */
 const NAV_LINKS = [
   { label: "Platform", href: "#platform" },

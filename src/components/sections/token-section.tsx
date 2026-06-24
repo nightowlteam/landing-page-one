@@ -1,5 +1,3 @@
-import { Keyword } from "@/components/ui/keyword";
-
 /**
  * @ployComponent
  * @ployComponentId token-section
@@ -33,7 +31,7 @@ export default function TokenSection() {
         <div className="max-w-2xl">
           <HairlineLabel label="OWL Token" />
           <h2 className="font-heading font-medium leading-[1.05] tracking-tight text-balance text-ploy-neutral-inverse-50 text-[clamp(2rem,4.5vw,3.25rem)] mt-6">
-            Powered by the Nightowl <Keyword>Token</Keyword>.
+            Powered by the Nightowl Token.
           </h2>
           <div className="mt-6 space-y-5">
             {TOKEN_PARAGRAPHS.map((p, i) => (
@@ -57,7 +55,7 @@ export default function TokenSection() {
         >
           <HairlineLabel label="Security" />
           <h2 className="font-heading font-medium leading-[1.05] tracking-tight text-balance text-ploy-neutral-inverse-50 text-[clamp(1.8rem,3.5vw,2.5rem)] mt-6">
-            Secure. Permissioned. Under your <Keyword>control</Keyword>.
+            Secure. Permissioned. Under your control.
           </h2>
           <p className="font-sans text-ploy-neutral-inverse-400 leading-relaxed text-base mt-5">
             Every Nightowl runs inside its own isolated container and sandbox. It

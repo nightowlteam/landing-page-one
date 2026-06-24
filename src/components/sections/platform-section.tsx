@@ -1,5 +1,3 @@
-import { Keyword } from "@/components/ui/keyword";
-
 /**
  * @ployComponent
  * @ployComponentId platform-section
@@ -66,7 +64,7 @@ export default function PlatformSection() {
         <div className="max-w-2xl">
           <HairlineLabel label="Nightowl Platform" />
           <h2 className="font-heading font-medium leading-[1.05] tracking-tight text-balance text-ploy-neutral-inverse-50 text-[clamp(2rem,4.5vw,3.25rem)] mt-6">
-            <Keyword>Intelligence</Keyword> that executes real work.
+            Intelligence that executes real work.
           </h2>
           <p className="font-sans text-ploy-neutral-inverse-400 leading-relaxed text-base md:text-lg mt-5 max-w-xl">
             From data ingestion to decision and action, Nightowls run processes,
@@ -102,7 +100,7 @@ export default function PlatformSection() {
             <div className="max-w-xl">
               <HairlineLabel label="Autonomous at work" />
               <h2 className="font-heading font-medium leading-[1.05] tracking-tight text-balance text-ploy-neutral-inverse-50 text-[clamp(2rem,4.5vw,3.25rem)] mt-6">
-                A workforce that <Keyword>never sleeps</Keyword>.
+                A workforce that never sleeps.
               </h2>
               <p className="font-sans text-ploy-neutral-inverse-300 leading-relaxed text-base md:text-lg mt-5">
                 Nightowls handle the work your teams shouldn&apos;t have to — so

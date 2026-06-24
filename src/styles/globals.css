@@ -125,6 +125,7 @@
   --font-mono: var(--font-mono);
   --font-eyebrow: var(--font-eyebrow, var(--font-body));
   --font-button: var(--font-button, var(--font-body));
+  --font-accent: var(--font-accent, var(--font-heading));
 
   /* Typography weight bindings */
   --font-heading-weight: var(--font-heading-weight, 700);
@@ -305,6 +306,7 @@
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --font-eyebrow: "IBM Plex Mono", ui-monospace, monospace;
   --font-button: "Inter", system-ui, -apple-system, sans-serif;
+  --font-accent: "Sackers Gothic Heavy", "Cormorant Garamond", Georgia, serif;
 
   /* Typography role weights, letter-spacing, line-height */
   --font-heading-weight: 500;
@@ -677,6 +679,14 @@
   src: url("https://storage.googleapis.com/ployai/29ab5b5b-8bd1-4d33-a65a-8cfe28044d4f/user/d97775ee-7ch1v4okm5zmbvwkax-sfceuid8jvvksodc-jj7bpahl.woff2")
     format("woff2");
   font-display: swap;
+}
+
+@font-face {
+  font-family: "Sackers Gothic Heavy";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/fonts/sackers-gothic-heavy.woff2") format("woff2");
 }
 
 html {

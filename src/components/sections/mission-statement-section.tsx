@@ -8,7 +8,7 @@ import { GlassLink } from "@/components/ui/glass-link";
  * @ployComponentType section
  * @ployComponentPattern cta
  * @ployComponentStatus stable
- * @ployComponentDescription Cinematic closing CTA for Nightowl AI (anchor id="mission"). Full-bleed close-crop artifact image blended into black, the mission statement set in large silver Cormorant serif, an outlined Request Access CTA, a mono fundraising note, and social glyph links. Single icy-blue signal accent.
+ * @ployComponentDescription Cinematic closing CTA for Nightowl AI (anchor id="mission"). Full-bleed close-crop artifact image blended into black, the mission statement set in large silver Cormorant serif, an outlined Request Access CTA, a mono fundraising note, and social glyph links. Single neon-magenta signal accent.
  */
 const SLIT_IMAGE =
   "https://storage.googleapis.com/ployai/29ab5b5b-8bd1-4d33-a65a-8cfe28044d4f/user/4dc5512f-ai-generated-1782319748392.png";

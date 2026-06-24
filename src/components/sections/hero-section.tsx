@@ -23,8 +23,8 @@ interface HeroSectionProps {
 }
 
 export default function HeroSection({
-  headlineLead = "The AI agent labor market",
-  headlineTail = "where humans own the intelligence.",
+  headlineLead = "You go to sleep.",
+  headlineTail = "We go to work.",
   tagline = "Agent Creation. Tokenized Intelligence.",
   ctaLabel = "Request Access",
   ctaHref = "#mission",

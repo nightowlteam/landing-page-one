@@ -52,6 +52,7 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Nightowl AI on X"
+              surface
               sheenSize={70}
               className="rounded-lg w-9 h-9 text-ploy-neutral-inverse-400 hover:text-ploy-neutral-inverse-50"
             >
@@ -62,6 +63,7 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Nightowl AI on LinkedIn"
+              surface
               sheenSize={70}
               className="rounded-lg w-9 h-9 text-ploy-neutral-inverse-400 hover:text-ploy-neutral-inverse-50"
             >

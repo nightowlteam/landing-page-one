@@ -21,10 +21,10 @@ export default function Footer() {
           <a href="/" aria-label="Nightowl AI" className="flex items-center">
             <img
               alt="Nightowl AI"
-              width="160"
-              height="40"
-              src="https://www.nightowl.com/nightowl-white-only.svg"
-              className="h-7 w-auto object-contain"
+              width="185"
+              height="19"
+              src="https://storage.googleapis.com/ployai/29ab5b5b-8bd1-4d33-a65a-8cfe28044d4f/user/bdf74b44-nightowlai-wordmark-white.svg"
+              className="h-5 w-auto object-contain"
             />
           </a>
           <nav className="flex flex-wrap items-center gap-x-8 gap-y-3">

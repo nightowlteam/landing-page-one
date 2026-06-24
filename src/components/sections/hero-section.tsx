@@ -61,16 +61,16 @@ export default function HeroSection({
         </span>
       </div>
 
-      {/* Full uncropped artifact image below the CTA — natural height, rolls past the fold.
-         reducedMotion="never" so the ambient loop always plays (the OS "reduce motion"
-         setting otherwise strips the transform animations). */}
+      {/* Artifact image below the CTA. The empty upper sky is cropped (object-bottom)
+         so the monolith top sits just below the button; the city/podium still rolls
+         past the fold. reducedMotion="never" so the ambient loop always plays. */}
       <MotionConfig reducedMotion="never">
-        <div className="relative z-0 w-full mt-10 md:mt-14">
-          {/* Slow Ken Burns drift/zoom on the full still */}
+        <div className="relative z-0 w-full mt-5 aspect-[3/1.4] overflow-hidden">
+          {/* Slow Ken Burns drift/zoom on the still */}
           <motion.img
             src={HERO_IMAGE}
             alt="Nightowl intelligence artifact over a night city skyline"
-            className="block w-full h-auto opacity-90 will-change-transform"
+            className="absolute inset-0 w-full h-full object-cover object-bottom opacity-90 will-change-transform"
             initial={{ scale: 1.04, x: 0, y: 0 }}
             animate={{ scale: [1.04, 1.11, 1.04], x: [0, -22, 0], y: [0, 12, 0] }}
             transition={{ duration: 23, repeat: Infinity, ease: "easeInOut" }}
@@ -81,7 +81,7 @@ export default function HeroSection({
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(20% 30% at 50% 52%, rgba(252,1,153,0.7), rgba(252,1,153,0.16) 45%, transparent 70%)",
+                "radial-gradient(18% 34% at 50% 44%, rgba(252,1,153,0.7), rgba(252,1,153,0.16) 45%, transparent 70%)",
               mixBlendMode: "screen",
             }}
             initial={{ opacity: 0.2, scale: 0.95 }}
@@ -94,7 +94,7 @@ export default function HeroSection({
             className="absolute -inset-x-1/2 inset-y-0"
             style={{
               background:
-                "radial-gradient(45% 50% at 30% 55%, rgba(255,255,255,0.12), transparent 60%)",
+                "radial-gradient(45% 60% at 30% 58%, rgba(255,255,255,0.12), transparent 60%)",
             }}
             initial={{ x: "-12%" }}
             animate={{ x: ["-12%", "14%", "-12%"] }}
@@ -106,14 +106,14 @@ export default function HeroSection({
             className="absolute -inset-x-1/2 inset-y-0"
             style={{
               background:
-                "radial-gradient(40% 55% at 70% 45%, rgba(255,255,255,0.09), transparent 58%)",
+                "radial-gradient(40% 60% at 70% 48%, rgba(255,255,255,0.09), transparent 58%)",
             }}
             initial={{ x: "12%" }}
             animate={{ x: ["12%", "-14%", "12%"] }}
             transition={{ duration: 13, repeat: Infinity, ease: "easeInOut" }}
           />
-          {/* Blend the image's top edge into the black zone above */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-black to-transparent" />
+          {/* Soft blend of the cropped top edge into the black zone above */}
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black via-black/40 to-transparent" />
         </div>
       </MotionConfig>
 

@@ -300,21 +300,21 @@
   --ploy-accent-secondary-900: oklch(0.236 0.024 243.87);
   --ploy-accent-secondary-950: oklch(0.118 0.029 243.77);
 
-  --font-heading: "Exo 2", system-ui, -apple-system, sans-serif;
-  --font-body: "Exo 2", system-ui, -apple-system, sans-serif;
-  --font-mono: "Fira Code", ui-monospace, monospace;
-  --font-eyebrow: "Fira Code", system-ui, -apple-system, sans-serif;
-  --font-button: "Exo 2", system-ui, -apple-system, sans-serif;
+  --font-heading: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-eyebrow: "IBM Plex Mono", ui-monospace, monospace;
+  --font-button: "Inter", system-ui, -apple-system, sans-serif;
 
   /* Typography role weights, letter-spacing, line-height */
-  --font-heading-weight: 600;
-  --font-heading-bold-weight: 700;
-  --font-heading-letter-spacing: normal;
-  --font-heading-line-height: 1.25;
+  --font-heading-weight: 500;
+  --font-heading-bold-weight: 600;
+  --font-heading-letter-spacing: -0.01em;
+  --font-heading-line-height: 1.04;
   --font-body-weight: 400;
   --font-body-bold-weight: 500;
   --font-body-letter-spacing: normal;
-  --font-body-line-height: 1.8;
+  --font-body-line-height: 1.65;
   --font-eyebrow-weight: 600;
   --font-eyebrow-letter-spacing: 0.15em;
   --font-eyebrow-line-height: 1.5;
@@ -383,7 +383,7 @@
     var(--ploy-neutral-inverse) 30%,
     var(--ploy-neutral-primary)
   );
-  --ploy-accent-primary: oklch(0.588 0.212 344.81);
+  --ploy-accent-primary: oklch(0.7 0.142 248);
   --ploy-accent-secondary: oklch(0.912 0.142 194.94);
   --ploy-accent-tertiary: oklch(0.585 0.204 277.12);
   --ploy-text-primary: var(--ploy-neutral-inverse-s2);
@@ -425,7 +425,7 @@
   --card-foreground: var(--ploy-text-primary);
   --popover: var(--ploy-background-secondary);
   --popover-foreground: var(--ploy-text-primary);
-  --primary: oklch(0.588 0.212 344.81);
+  --primary: oklch(0.7 0.142 248);
   --primary-foreground: var(--ploy-text-inverse);
   --secondary: var(--ploy-background-secondary);
   --secondary-foreground: var(--ploy-text-primary);
@@ -434,7 +434,7 @@
   --accent: oklch(0.912 0.142 194.94);
   --accent-foreground: var(--ploy-text-inverse);
   --input: var(--ploy-input-border);
-  --ring: oklch(0.588 0.212 344.81);
+  --ring: oklch(0.7 0.142 248);
 
   /* Color scales */
   --ploy-neutral-primary-50: oklch(0.98 0 352);

@@ -8,7 +8,7 @@ import { GlassLink } from "@/components/ui/glass-link";
  * @ployComponentType section
  * @ployComponentPattern hero
  * @ployComponentStatus stable
- * @ployComponentDescription Cinematic full-height hero for Nightowl AI. Deep-black canvas with a full-bleed rendered intelligence-artifact image (matte monolith over a night city) blended into black. The backdrop is animated (motion/react, wrapped in MotionConfig reducedMotion="user"): a slow Ken Burns drift/zoom on the image, a pulsing neon-magenta glow radiating from the monolith slit, and a slow drifting light/fog layer — a lightweight motion-background alternative to a video loop. Centered silver Cormorant serif headline, a mono tagline, and a mono Reg D / Reg S fundraising note. The centered outlined Request Access CTA carries a slow neon-magenta (#FC0199) attention pulse (.ploy-cta-pulse, respects prefers-reduced-motion). Single neon-magenta signal accent.
+ * @ployComponentDescription Cinematic full-height hero for Nightowl AI. Deep-black canvas with a full-bleed rendered intelligence-artifact image (matte monolith over a night city) blended into black. The backdrop is animated (motion/react, wrapped in MotionConfig reducedMotion="never" so the ambient loop always plays): a slow Ken Burns drift/zoom on the image, a pulsing neon-magenta glow radiating from the monolith slit, and a slow drifting light/fog layer — a lightweight motion-background alternative to a video loop. Centered silver Cormorant serif headline, a mono tagline, and a mono Reg D / Reg S fundraising note. The centered outlined Request Access CTA carries a slow neon-magenta (#FC0199) attention pulse (.ploy-cta-pulse, respects prefers-reduced-motion). Single neon-magenta signal accent.
  */
 const HERO_IMAGE =
   "https://storage.googleapis.com/ployai/29ab5b5b-8bd1-4d33-a65a-8cfe28044d4f/user/105287f1-ai-generated-1782319746989.png";
@@ -35,8 +35,10 @@ export default function HeroSection({
       id="hero"
       className="relative w-full min-h-screen flex flex-col items-center justify-start overflow-hidden bg-black"
     >
-      {/* Cinematic artifact backdrop — animated motion background */}
-      <MotionConfig reducedMotion="user">
+      {/* Cinematic artifact backdrop — animated motion background.
+         reducedMotion="never" so the ambient loop always plays (the OS
+         "reduce motion" setting otherwise strips the transform animations). */}
+      <MotionConfig reducedMotion="never">
         <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
           {/* Slow Ken Burns drift/zoom on the still */}
           <motion.img

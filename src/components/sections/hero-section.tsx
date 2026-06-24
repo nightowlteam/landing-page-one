@@ -1,3 +1,5 @@
+import { GlassLink } from "@/components/ui/glass-link";
+
 /**
  * @ployComponent
  * @ployComponentId hero-section
@@ -55,12 +57,12 @@ export default function HeroSection({
           {tagline}
         </p>
 
-        <a
+        <GlassLink
           href={ctaHref}
-          className="font-mono text-[0.72rem] uppercase tracking-[0.2em] text-ploy-neutral-inverse-50 border border-white/30 rounded-xl px-8 py-3.5 backdrop-blur-sm bg-white/[0.03] hover:border-ploy-accent-primary hover:text-ploy-accent-primary transition-colors duration-300"
+          className="font-mono text-[0.72rem] uppercase tracking-[0.2em] text-ploy-neutral-inverse-50 border border-white/30 rounded-xl px-8 py-3.5 bg-white/[0.03] hover:border-ploy-accent-primary hover:text-ploy-accent-primary"
         >
           {ctaLabel}
-        </a>
+        </GlassLink>
       </div>
 
       {/* Fundraising note, bottom */}

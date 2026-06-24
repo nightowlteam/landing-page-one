@@ -1,3 +1,4 @@
+import NightowlWordmark from "../svgs/nightowl-wordmark";
 import NavbarIcon1 from "../svgs/navbar-icon-1";
 import NavbarIcon2 from "../svgs/navbar-icon-2";
 import { GlassLink } from "@/components/ui/glass-link";
@@ -22,13 +23,7 @@ export default function Navbar() {
     <header className="fixed z-[1000] top-0 inset-x-0 border-b border-white/10 bg-black/50 backdrop-blur-xl">
       <div className="max-w-screen-xl mx-auto px-6 h-16 flex items-center justify-between">
         <a href="/" aria-label="Nightowl AI" className="flex items-center shrink-0">
-          <img
-            alt="Nightowl AI"
-            width="185"
-            height="19"
-            src="https://storage.googleapis.com/ployai/29ab5b5b-8bd1-4d33-a65a-8cfe28044d4f/user/bcdaf50d-nightowlai-wordmark-white-clean.svg"
-            className="h-5 w-auto object-contain"
-          />
+          <NightowlWordmark className="h-5 w-auto overflow-visible" />
         </a>
 
         <nav className="hidden md:flex items-center gap-1.5 absolute left-1/2 -translate-x-1/2">

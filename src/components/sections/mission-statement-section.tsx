@@ -1,5 +1,6 @@
 import NavbarIcon1 from "../svgs/navbar-icon-1";
 import NavbarIcon2 from "../svgs/navbar-icon-2";
+import { GlassLink } from "@/components/ui/glass-link";
 
 /**
  * @ployComponent
@@ -44,36 +45,38 @@ export default function MissionStatementSection({
           {statement}
         </h2>
 
-        <a
+        <GlassLink
           href={ctaHref}
-          className="font-mono text-[0.72rem] uppercase tracking-[0.2em] text-ploy-neutral-inverse-50 border border-white/30 rounded-xl px-8 py-3.5 backdrop-blur-sm bg-white/[0.03] hover:border-ploy-accent-primary hover:text-ploy-accent-primary transition-colors duration-300"
+          className="font-mono text-[0.72rem] uppercase tracking-[0.2em] text-ploy-neutral-inverse-50 border border-white/30 rounded-xl px-8 py-3.5 bg-white/[0.03] hover:border-ploy-accent-primary hover:text-ploy-accent-primary"
         >
           {ctaLabel}
-        </a>
+        </GlassLink>
 
         <span className="font-mono text-[0.62rem] uppercase tracking-[0.3em] text-ploy-neutral-inverse-400">
           {fundraisingNote}
         </span>
 
         <div className="flex items-center gap-3 pt-2">
-          <a
+          <GlassLink
             href="https://x.com/nightowlai_"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Nightowl AI on X"
-            className="w-10 h-10 flex items-center justify-center rounded-xl border border-white/15 text-ploy-neutral-inverse-300 hover:text-ploy-neutral-inverse-50 hover:border-white/40 transition-colors duration-300"
+            sheenSize={80}
+            className="w-10 h-10 rounded-xl border border-white/15 text-ploy-neutral-inverse-300 hover:text-ploy-neutral-inverse-50 hover:border-white/40"
           >
             <NavbarIcon1 />
-          </a>
-          <a
+          </GlassLink>
+          <GlassLink
             href="https://www.linkedin.com/company/nightowlai/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Nightowl AI on LinkedIn"
-            className="w-10 h-10 flex items-center justify-center rounded-xl border border-white/15 text-ploy-neutral-inverse-300 hover:text-ploy-neutral-inverse-50 hover:border-white/40 transition-colors duration-300"
+            sheenSize={80}
+            className="w-10 h-10 rounded-xl border border-white/15 text-ploy-neutral-inverse-300 hover:text-ploy-neutral-inverse-50 hover:border-white/40"
           >
             <NavbarIcon2 />
-          </a>
+          </GlassLink>
         </div>
       </div>
     </section>

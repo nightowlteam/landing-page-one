@@ -4,7 +4,7 @@
  * @ployComponentType section
  * @ployComponentPattern feature
  * @ployComponentStatus stable
- * @ployComponentDescription Nightowl platform narrative on black. Opens with a glass-panel product/launch video and a serif statement, then a full-bleed monochrome night-city band, then the five Nightowl capability chapters (Agent OS, Agentic Organizations, Skills & Learning, Parliament, Social Network) as editorial label/heading/body modules separated by hairline dividers. Mono labels carry a single icy-blue slit accent.
+ * @ployComponentDescription Nightowl platform narrative on black. Opens with a glass-panel product/launch video and a serif statement, then a full-bleed monochrome night-city band, then the five Nightowl capability chapters (Agent OS, Agentic Organizations, Skills & Learning, Parliament, Social Network) as editorial label/heading/body modules separated by hairline dividers. Mono labels carry a single neon-magenta slit accent.
  */
 const LAUNCH_VIDEO =
   "https://hvsnihnbdzptomhmamji.supabase.co/storage/v1/object/public/public-assets/launch-demo.M4V";

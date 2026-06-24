@@ -22,7 +22,8 @@ const aboutSectionIconItemClassName4 =
  * @ployComponentId about-section
  * @ployComponentType section
  * @ployComponentPattern section
- * @ployComponentDescription Mission and product overview section with an introductory headline, video, and a series of informational chapters about the platform
+ * @ployComponentStatus deprecated
+ * @ployComponentDescription DEPRECATED — original cloned multi-color (yellow/green/rose/cyan) capability section. Replaced in the cinematic redesign by platform-section.tsx and token-section.tsx, which use a single icy-blue accent. Not used on any route; do not reuse — kept only for reference.
  */
 type AboutSectionIconItemProps = {
   icon: ReactNode;

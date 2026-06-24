@@ -173,7 +173,7 @@ export default function HeroSection() {
             <div className="border-solid border-ploy-neutral-inverse-s0/10 bg-ploy-background-primary/40 w-full h-full relative flex justify-center items-center shadow-[0px_0px_35px_0px_color-mix(in_srgb,var(--ploy-neutral-inverse)_50%,transparent),0px_0px_70px_0px_color-mix(in_srgb,var(--ploy-neutral-inverse)_25%,transparent),0px_0px_120px_0px_color-mix(in_srgb,var(--ploy-neutral-inverse)_12%,transparent),0px_1px_0px_0px_inset_color-mix(in_srgb,var(--ploy-neutral-inverse)_10%,transparent)] backdrop-blur-[20px] rounded-3xl overflow-hidden border">
               <img
                 alt="Nightowl AI"
-                src="https://www.nightowl.com/_next/image?url=%2Fapple-touch-icon.png&w=3840&q=75"
+                src="https://storage.googleapis.com/ployai/29ab5b5b-8bd1-4d33-a65a-8cfe28044d4f/user/729b70c5-slurp-asset-1782316554431.webp"
                 className="w-full h-full absolute object-contain transition-[opacity,filter] duration-300 ease-[ease-out] inset-0 overflow-clip"
               />
               <div

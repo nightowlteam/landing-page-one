@@ -235,7 +235,7 @@ export default function AboutSection() {
               <img
                 alt="Nightowl AI"
                 loading="eager"
-                src="https://www.nightowl.com/_next/image?url=%2Fapple-touch-icon.png&w=3840&q=75"
+                src="https://storage.googleapis.com/ployai/29ab5b5b-8bd1-4d33-a65a-8cfe28044d4f/user/729b70c5-slurp-asset-1782316554431.webp"
                 className="w-full h-full absolute opacity-45 blur-[1px] object-contain transition-opacity duration-300 inset-0 overflow-clip"
               />
               <div className="absolute z-[1] flex justify-center items-center inset-0">

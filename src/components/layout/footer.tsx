@@ -35,7 +35,7 @@ export default function Footer() {
                 key={link.label}
                 href={link.href}
                 sheenSize={110}
-                className="rounded-lg px-3 py-1.5 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-ploy-neutral-inverse-400 hover:text-ploy-neutral-inverse-50"
+                className="rounded-lg px-3 py-1.5 font-mono text-[0.78rem] uppercase tracking-[0.16em] text-ploy-neutral-inverse-400 hover:text-ploy-neutral-inverse-50"
               >
                 {link.label}
               </GlassLink>
@@ -43,10 +43,10 @@ export default function Footer() {
           </nav>
         </div>
         <div className="mt-10 pt-6 border-t border-white/5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <span className="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-ploy-neutral-inverse-500">
+          <span className="font-mono text-[0.78rem] uppercase tracking-[0.16em] text-ploy-neutral-inverse-500">
             Built by the Nightowls at Nightowl AI Inc.
           </span>
-          <span className="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-ploy-neutral-inverse-500">
+          <span className="font-mono text-[0.78rem] uppercase tracking-[0.16em] text-ploy-neutral-inverse-500">
             © 2026 Nightowl AI Inc. All rights reserved.
           </span>
         </div>

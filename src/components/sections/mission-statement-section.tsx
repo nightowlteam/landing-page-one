@@ -48,12 +48,12 @@ export default function MissionStatementSection({
         <GlassLink
           href={ctaHref}
           surface
-          className="font-mono text-[0.72rem] uppercase tracking-[0.2em] text-ploy-neutral-inverse-50 rounded-xl px-8 py-3.5 hover:text-ploy-accent-primary"
+          className="font-mono text-[0.78rem] uppercase tracking-[0.2em] text-ploy-neutral-inverse-50 rounded-xl px-8 py-3.5 hover:text-ploy-accent-primary"
         >
           {ctaLabel}
         </GlassLink>
 
-        <span className="font-mono text-[0.62rem] uppercase tracking-[0.3em] text-ploy-neutral-inverse-400">
+        <span className="font-mono text-[0.78rem] uppercase tracking-[0.28em] text-ploy-neutral-inverse-400">
           {fundraisingNote}
         </span>
 

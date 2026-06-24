@@ -113,8 +113,10 @@ export default function HeroSection({
             animate={{ x: ["12%", "-14%", "12%"] }}
             transition={{ duration: 13, repeat: Infinity, ease: "easeInOut" }}
           />
-          {/* Tall fade from the very top of the original image into the black header zone */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-[48%] bg-gradient-to-b from-black from-35% via-black/55 to-transparent" />
+          {/* Light legibility scrim over the top so the atmospheric sky/haze stays
+             visible behind the headline (instead of a solid black wash) while still
+             keeping the silver type readable. */}
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-[58%] bg-gradient-to-b from-black/85 via-black/35 to-transparent" />
         </div>
       </MotionConfig>
 

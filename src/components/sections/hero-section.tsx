@@ -119,9 +119,10 @@ export default function HeroSection({
              visible behind the headline (instead of a solid black wash) while still
              keeping the silver type readable. */}
           <div className="pointer-events-none absolute inset-x-0 top-0 h-[58%] bg-gradient-to-b from-black/85 via-black/35 to-transparent" />
-          {/* Blend the bottom of the image into the black background below, so the
-             next section reads as part of the same continuous night scene. */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-black via-black/70 to-transparent" />
+          {/* Tight, distinct blend at the very bottom edge only (~1in), so the
+             beautiful base of the photo stays intact and just melts the last sliver
+             into the black background below. */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[12%] bg-gradient-to-t from-black to-transparent" />
         </div>
       </MotionConfig>
 

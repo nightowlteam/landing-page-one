@@ -1,6 +1,3 @@
-import AboutSectionIcon1 from "../svgs/about-section-icon-1";
-import MissionStatementSectionIcon1 from "../svgs/mission-statement-section-icon-1";
-import MissionStatementSectionIcon2 from "../svgs/mission-statement-section-icon-2";
 import NavbarIcon1 from "../svgs/navbar-icon-1";
 import NavbarIcon2 from "../svgs/navbar-icon-2";
 
@@ -9,76 +6,62 @@ import NavbarIcon2 from "../svgs/navbar-icon-2";
  * @ployComponentId mission-statement-section
  * @ployComponentType section
  * @ployComponentPattern cta
- * @ployComponentDescription Mission statement section with a video, short value proposition, and two call-to-action links
+ * @ployComponentStatus stable
+ * @ployComponentDescription Cinematic closing CTA for Nightowl AI (anchor id="mission"). Full-bleed close-crop artifact image blended into black, the mission statement set in large silver Cormorant serif, an outlined Request Access CTA, a mono fundraising note, and social glyph links. Single icy-blue signal accent.
  */
-export default function MissionStatementSection() {
+const SLIT_IMAGE =
+  "https://storage.googleapis.com/ployai/29ab5b5b-8bd1-4d33-a65a-8cfe28044d4f/user/4dc5512f-ai-generated-1782319748392.png";
+
+interface MissionStatementSectionProps {
+  statement?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  fundraisingNote?: string;
+}
+
+export default function MissionStatementSection({
+  statement = "Our mission is to expand human agency over AI.",
+  ctaLabel = "Request Access",
+  ctaHref = "https://www.nightowl.com/",
+  fundraisingNote = "Reg D 506(c) / Reg S — Fundraising now",
+}: MissionStatementSectionProps) {
   return (
     <section
-      id="mission-statement"
-      style={{
-        backgroundImage:
-          "linear-gradient(rgba(0, 0, 0, 0.2) 0%, rgba(8, 8, 12, 0.55) 30%, rgba(8, 8, 12, 0.55) 70%, rgba(0, 0, 0, 0.2) 100%)",
-      }}
-      className="w-full relative overflow-clip"
+      id="mission"
+      className="relative w-full overflow-hidden bg-black scroll-mt-16"
     >
-      <div
-        style={{
-          backgroundImage:
-            "linear-gradient(90deg, rgba(0, 0, 0, 0), rgba(255, 255, 255, 0.15), rgba(0, 0, 0, 0))",
-        }}
-        className="pointer-events-none h-px absolute top-0 inset-x-0"
-        data-ploy-refactor-hint="refactor-to-use-margin-padding-gap"
-      />
-      <div className="max-w-[47.5rem] relative z-[1] flex flex-col items-center gap-12 mx-auto pt-[4.5rem] pb-20 px-6">
-        <div className="border-solid border-ploy-neutral-inverse-s0/10 bg-ploy-background-primary/60 w-full max-w-[42.5rem] relative shadow-[0px_0px_60px_0px_color-mix(in_srgb,var(--ploy-neutral-primary)_40%,transparent)] transition-[border-color,box-shadow] duration-300 mx-auto rounded-[1.25rem] overflow-clip border">
-          <video
-            src="https://hvsnihnbdzptomhmamji.supabase.co/storage/v1/object/public/public-assets/pitch-clip.M4V"
-            loop
-            playsInline
-            muted
-            className="w-full aspect-video object-cover overflow-clip"
-            autoPlay
-            preload="auto"
-          />
-          <div className="pointer-events-none bg-ploy-background-primary/75 absolute z-[3] flex justify-center items-center cursor-default transition-opacity duration-[0.6s] inset-0">
-            <div className="border-solid border-ploy-neutral-inverse-s0/10 bg-ploy-background-primary/40 w-[5.5rem] h-[5.5rem] relative shadow-[0px_0px_30px_0px_color-mix(in_srgb,var(--ploy-neutral-primary)_40%,transparent)] backdrop-blur-[20px] transition-transform duration-300 rounded-[1.375rem] overflow-hidden border">
-              <img
-                alt="Nightowl AI"
-                loading="eager"
-                src="https://storage.googleapis.com/ployai/29ab5b5b-8bd1-4d33-a65a-8cfe28044d4f/user/729b70c5-slurp-asset-1782316554431.webp"
-                className="w-full h-full absolute opacity-45 blur-[1px] object-contain inset-0 overflow-clip"
-              />
-              <div className="absolute z-[1] flex justify-center items-center inset-0">
-                <div className="border-solid border-ploy-neutral-inverse-s0/20 bg-ploy-background-inverse/10 w-11 h-11 flex justify-center items-center duration-300 rounded-full border">
-                  <AboutSectionIcon1 />
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            role="button"
-            tabIndex={0}
-            aria-label="Expand video"
-            className="absolute z-[2] flex flex-col justify-center items-center gap-2.5 cursor-pointer transition-[background] duration-300 inset-0"
-          >
-            <div className="border-solid border-ploy-neutral-inverse-s0/10 bg-ploy-background-inverse/10 w-14 h-14 flex justify-center items-center opacity-0 backdrop-blur-md duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] rounded-full scale-[0.7] border">
-              <MissionStatementSectionIcon1 />
-            </div>
-          </div>
-          <div className="border-solid border-ploy-neutral-inverse-s0/10 bg-ploy-background-primary/50 w-7 h-7 absolute z-[4] flex justify-center items-center opacity-50 backdrop-blur transition-opacity duration-300 rounded-lg right-2.5 top-2.5 border">
-            <MissionStatementSectionIcon2 />
-          </div>
-        </div>
-        <p className="font-heading leading-snug font-semibold text-[clamp(1.25rem,3vw,1.75rem)] text-center max-w-screen-sm">
-          {"Our mission is to expand human agency over AI."}
-        </p>
-        <div className="flex items-center gap-3">
+      <div className="pointer-events-none absolute inset-0 z-0">
+        <img
+          src={SLIT_IMAGE}
+          alt="Close crop of the Nightowl artifact surface with an icy-blue light slit"
+          className="w-full h-full object-cover object-center opacity-70"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black via-black/70 to-black" />
+      </div>
+
+      <div className="relative z-10 max-w-3xl mx-auto px-6 py-32 md:py-44 flex flex-col items-center text-center gap-9">
+        <h2 className="font-heading font-medium leading-[1.05] tracking-tight text-balance text-ploy-neutral-inverse-50 text-[clamp(2.2rem,5vw,3.75rem)]">
+          {statement}
+        </h2>
+
+        <a
+          href={ctaHref}
+          className="font-mono text-[0.72rem] uppercase tracking-[0.2em] text-ploy-neutral-inverse-50 border border-white/30 rounded-xl px-8 py-3.5 backdrop-blur-sm bg-white/[0.03] hover:border-ploy-accent-primary hover:text-ploy-accent-primary transition-colors duration-300"
+        >
+          {ctaLabel}
+        </a>
+
+        <span className="font-mono text-[0.62rem] uppercase tracking-[0.3em] text-ploy-neutral-inverse-400">
+          {fundraisingNote}
+        </span>
+
+        <div className="flex items-center gap-3 pt-2">
           <a
             href="https://x.com/nightowlai_"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Nightowl AI on X (Twitter)"
-            className="border-solid border-ploy-neutral-inverse-s0/10 [color:inherit] bg-ploy-background-inverse/5 w-10 h-10 flex justify-center items-center backdrop-blur duration-[0.25s] rounded-[0.625rem] border"
+            aria-label="Nightowl AI on X"
+            className="w-10 h-10 flex items-center justify-center rounded-xl border border-white/15 text-ploy-neutral-inverse-300 hover:text-ploy-neutral-inverse-50 hover:border-white/40 transition-colors duration-300"
           >
             <NavbarIcon1 />
           </a>
@@ -87,20 +70,12 @@ export default function MissionStatementSection() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Nightowl AI on LinkedIn"
-            className="border-solid border-ploy-neutral-inverse-s0/10 [color:inherit] bg-ploy-background-inverse/5 w-10 h-10 flex justify-center items-center backdrop-blur duration-[0.25s] rounded-[0.625rem] border"
+            className="w-10 h-10 flex items-center justify-center rounded-xl border border-white/15 text-ploy-neutral-inverse-300 hover:text-ploy-neutral-inverse-50 hover:border-white/40 transition-colors duration-300"
           >
             <NavbarIcon2 />
           </a>
         </div>
       </div>
-      <div
-        style={{
-          backgroundImage:
-            "linear-gradient(to top, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0))",
-        }}
-        className="pointer-events-none h-20 absolute z-0 bottom-0 inset-x-0"
-        data-ploy-refactor-hint="refactor-to-use-margin-padding-gap"
-      />
     </section>
   );
 }

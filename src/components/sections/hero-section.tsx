@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion, MotionConfig } from "motion/react";
 import { ChevronDown } from "lucide-react";
 import { GlassLink } from "@/components/ui/glass-link";
 
@@ -8,7 +8,7 @@ import { GlassLink } from "@/components/ui/glass-link";
  * @ployComponentType section
  * @ployComponentPattern hero
  * @ployComponentStatus stable
- * @ployComponentDescription Cinematic full-height hero for Nightowl AI. Deep-black canvas with a full-bleed rendered intelligence-artifact image (matte monolith over a night city) blended into black, a centered silver Cormorant serif headline, a mono tagline, and a mono Reg D / Reg S fundraising note. The centered outlined Request Access CTA carries a slow neon-magenta (#FC0199) attention pulse (.ploy-cta-pulse, respects prefers-reduced-motion). Single neon-magenta signal accent.
+ * @ployComponentDescription Cinematic hero for Nightowl AI. Deep-black canvas: the headline, tagline, Request Access CTA, and Reg D / Reg S note sit in a dark top zone, then the FULL original intelligence-artifact image (matte owl monolith over a night city) is shown full-width below the CTA. The image is pulled up behind the header (-mt) so the monolith keeps its position while the whole original sky is revealed, with a tall fade from the very top of the image into the black header zone; the city/podium rolls past the fold and a scroll cue anchors to the bottom of the first viewport. Backdrop is animated (motion/react, MotionConfig reducedMotion="never" so the ambient loop always plays): slow Ken Burns drift/zoom, a calm neon-magenta (#FC0199) glow pulsing at the monolith slit (0.4 peak / 4s), and two drifting fog layers. The CTA carries a matching slow magenta halo pulse (.ploy-cta-pulse). Single neon-magenta signal accent.
  */
 const HERO_IMAGE =
   "https://storage.googleapis.com/ployai/29ab5b5b-8bd1-4d33-a65a-8cfe28044d4f/user/105287f1-ai-generated-1782319746989.png";
@@ -33,21 +33,10 @@ export default function HeroSection({
   return (
     <section
       id="hero"
-      className="relative w-full min-h-screen flex flex-col items-center justify-start overflow-hidden bg-black"
+      className="relative w-full min-h-screen flex flex-col items-center overflow-hidden bg-black"
     >
-      {/* Cinematic artifact backdrop */}
-      <div className="pointer-events-none absolute inset-0 z-0">
-        <img
-          src={HERO_IMAGE}
-          alt="Nightowl intelligence artifact over a night city skyline"
-          className="w-full h-full object-cover object-center opacity-90"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/30 to-black" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/40" />
-      </div>
-
-      {/* Headline block, upper third */}
-      <div className="relative z-10 w-full max-w-4xl px-6 pt-36 md:pt-40 flex flex-col items-center text-center gap-7">
+      {/* Headline block in the dark top zone */}
+      <div className="relative z-20 w-full max-w-4xl px-6 pt-36 md:pt-40 flex flex-col items-center text-center gap-7">
         <h1 className="font-heading font-normal leading-[1.08] tracking-tight text-ploy-neutral-inverse-50 text-[clamp(1.8rem,4.2vw,2.5rem)]">
           <span className="block">{headlineLead}</span>
           <span className="block text-ploy-neutral-inverse-400">
@@ -66,20 +55,78 @@ export default function HeroSection({
         >
           {ctaLabel}
         </GlassLink>
-      </div>
 
-      {/* Fundraising note + scroll cue, bottom */}
-      <div className="absolute z-10 bottom-7 inset-x-0 flex flex-col items-center gap-4">
-        <span className="font-mono text-[0.78rem] uppercase tracking-[0.28em] text-ploy-neutral-inverse-400">
+        <span className="mt-1 font-mono text-[0.78rem] uppercase tracking-[0.28em] text-ploy-neutral-inverse-400">
           {fundraisingNote}
         </span>
+      </div>
+
+      {/* Full original artifact image, pulled up behind the header (-mt) so the monolith
+         keeps its position while the whole original sky is revealed; a tall fade from the
+         very top keeps the headline/CTA legible. City/podium rolls past the fold.
+         reducedMotion="never" so the ambient loop always plays. */}
+      <MotionConfig reducedMotion="never">
+        <div className="relative z-0 w-full -mt-[17%] overflow-hidden">
+          {/* Slow Ken Burns drift/zoom on the full still */}
+          <motion.img
+            src={HERO_IMAGE}
+            alt="Nightowl intelligence artifact over a night city skyline"
+            className="block w-full h-auto opacity-90 will-change-transform"
+            initial={{ scale: 1.04, x: 0, y: 0 }}
+            animate={{ scale: [1.04, 1.11, 1.04], x: [0, -22, 0], y: [0, 12, 0] }}
+            transition={{ duration: 23, repeat: Infinity, ease: "easeInOut" }}
+          />
+          {/* Pulsing magenta glow at the monolith slit / owl eyes */}
+          <motion.div
+            aria-hidden
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(18% 28% at 50% 52%, rgba(252,1,153,0.7), rgba(252,1,153,0.16) 45%, transparent 70%)",
+              mixBlendMode: "screen",
+            }}
+            initial={{ opacity: 0.2, scale: 0.95 }}
+            animate={{ opacity: [0.2, 0.4, 0.2], scale: [0.95, 1.08, 0.95] }}
+            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+          />
+          {/* Drifting light/fog — layer 1 */}
+          <motion.div
+            aria-hidden
+            className="absolute -inset-x-1/2 inset-y-0"
+            style={{
+              background:
+                "radial-gradient(45% 50% at 30% 56%, rgba(255,255,255,0.12), transparent 60%)",
+            }}
+            initial={{ x: "-12%" }}
+            animate={{ x: ["-12%", "14%", "-12%"] }}
+            transition={{ duration: 17, repeat: Infinity, ease: "easeInOut" }}
+          />
+          {/* Drifting light/fog — layer 2 (denser, opposite drift) */}
+          <motion.div
+            aria-hidden
+            className="absolute -inset-x-1/2 inset-y-0"
+            style={{
+              background:
+                "radial-gradient(40% 50% at 70% 46%, rgba(255,255,255,0.09), transparent 58%)",
+            }}
+            initial={{ x: "12%" }}
+            animate={{ x: ["12%", "-14%", "12%"] }}
+            transition={{ duration: 13, repeat: Infinity, ease: "easeInOut" }}
+          />
+          {/* Tall fade from the very top of the original image into the black header zone */}
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-[48%] bg-gradient-to-b from-black from-35% via-black/55 to-transparent" />
+        </div>
+      </MotionConfig>
+
+      {/* Scroll cue anchored to the bottom of the first viewport */}
+      <div className="pointer-events-none absolute top-0 inset-x-0 h-screen z-20 flex items-end justify-center pb-7">
         <motion.a
           href="#platform"
           aria-label="Scroll to explore"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.8, duration: 0.6 }}
-          className="text-ploy-neutral-inverse-300 hover:text-ploy-accent-primary transition-colors duration-300"
+          className="pointer-events-auto text-ploy-neutral-inverse-300 hover:text-ploy-accent-primary transition-colors duration-300"
         >
           <motion.span
             className="block"

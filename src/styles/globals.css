@@ -387,7 +387,9 @@
     var(--ploy-neutral-inverse) 30%,
     var(--ploy-neutral-primary)
   );
-  --ploy-accent-primary: oklch(0.7 0.142 248);
+  /* Signal accent: neon magenta #FC0199 (replaces the former icy-blue). Drives
+     button/link hovers, eyebrows, rules, glows, and the GlassLink sheen. */
+  --ploy-accent-primary: #fc0199;
   --ploy-accent-secondary: oklch(0.912 0.142 194.94);
   --ploy-accent-tertiary: oklch(0.585 0.204 277.12);
   --ploy-text-primary: var(--ploy-neutral-inverse-s2);
@@ -1192,6 +1194,27 @@ html {
       opacity: 1;
       transform: perspective(1000px) translateY(0px) scale(1) rotateX(0deg);
     }
+  }
+}
+
+/* Slow magenta attention pulse for the primary hero CTA */
+@keyframes ployCtaPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(252, 1, 153, 0);
+  }
+  50% {
+    box-shadow:
+      0 0 22px 3px rgba(252, 1, 153, 0.55),
+      0 0 6px 0 rgba(252, 1, 153, 0.7);
+  }
+}
+.ploy-cta-pulse {
+  animation: ployCtaPulse 2.8s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ploy-cta-pulse {
+    animation: none;
   }
 }
 

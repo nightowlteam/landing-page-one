@@ -45,9 +45,9 @@ export default function HeroSection({
             src={HERO_IMAGE}
             alt="Nightowl intelligence artifact over a night city skyline"
             className="w-full h-full object-cover object-center opacity-90 will-change-transform"
-            initial={{ scale: 1.06, x: 0, y: 0 }}
-            animate={{ scale: [1.06, 1.24, 1.06], x: [0, -38, 0], y: [0, 22, 0] }}
-            transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
+            initial={{ scale: 1.055, x: 0, y: 0 }}
+            animate={{ scale: [1.055, 1.185, 1.055], x: [0, -27, 0], y: [0, 16, 0] }}
+            transition={{ duration: 23, repeat: Infinity, ease: "easeInOut" }}
           />
           {/* Pulsing magenta glow radiating from the monolith slit */}
           <motion.div
@@ -59,8 +59,8 @@ export default function HeroSection({
               mixBlendMode: "screen",
             }}
             initial={{ opacity: 0.2, scale: 0.95 }}
-            animate={{ opacity: [0.2, 0.85, 0.2], scale: [0.95, 1.08, 0.95] }}
-            transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+            animate={{ opacity: [0.2, 0.5, 0.2], scale: [0.95, 1.08, 0.95] }}
+            transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
           />
           {/* Drifting light/fog — layer 1 */}
           <motion.div

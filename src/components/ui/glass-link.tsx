@@ -19,12 +19,20 @@ interface GlassLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   children: ReactNode;
   /** Radius of the cursor-following sheen in px. Default 140. */
   sheenSize?: number;
+  /**
+   * When true, the frosted glass pill is visible at rest (hairline border +
+   * faint fill + inset highlight) so the element reads as a tactile button,
+   * then brightens and lifts on hover. When false (default), the glass only
+   * fades in on hover.
+   */
+  surface?: boolean;
 }
 
 export function GlassLink({
   className,
   children,
   sheenSize = 140,
+  surface = false,
   ...rest
 }: GlassLinkProps) {
   const ref = useRef<HTMLAnchorElement>(null);
@@ -49,6 +57,7 @@ export function GlassLink({
       className={cn(
         "group relative isolate inline-flex items-center justify-center overflow-hidden",
         "transition-all duration-300 ease-out",
+        surface && !pressed && "hover:-translate-y-0.5",
         pressed ? "scale-[0.96]" : "scale-100",
         className,
       )}
@@ -57,12 +66,13 @@ export function GlassLink({
       <span
         aria-hidden
         className={cn(
-          "pointer-events-none absolute inset-0 rounded-[inherit] border backdrop-blur-md",
-          "opacity-0 transition-all duration-300 ease-out group-hover:opacity-100",
-          "shadow-[inset_0_1px_0_0_rgba(255,255,255,0.16),0_10px_30px_-12px_rgba(0,0,0,0.7)]",
+          "pointer-events-none absolute inset-0 rounded-[inherit] border backdrop-blur-md transition-all duration-300 ease-out",
+          "shadow-[inset_0_1px_0_0_rgba(255,255,255,0.16),0_6px_20px_-8px_rgba(0,0,0,0.6)]",
           pressed
-            ? "bg-white/[0.13] border-ploy-accent-primary/45"
-            : "bg-white/[0.06] border-white/10",
+            ? "opacity-100 bg-white/[0.14] border-ploy-accent-primary/50"
+            : surface
+              ? "opacity-100 bg-white/[0.05] border-white/[0.14] group-hover:bg-white/[0.10] group-hover:border-white/25"
+              : "opacity-0 bg-white/[0.06] border-white/10 group-hover:opacity-100",
         )}
       />
       {/* Cursor-following icy-blue sheen */}

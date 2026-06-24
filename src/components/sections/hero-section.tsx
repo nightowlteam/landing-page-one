@@ -33,7 +33,7 @@ export default function HeroSection({
   return (
     <section
       id="hero"
-      className="relative w-full min-h-screen flex flex-col items-center overflow-hidden bg-black"
+      className="relative isolate w-full min-h-screen flex flex-col items-center overflow-hidden bg-black"
     >
       {/* Headline block in the dark top zone */}
       <div className="relative z-20 w-full max-w-4xl px-6 pt-36 md:pt-40 flex flex-col items-center text-center gap-7">
@@ -119,6 +119,9 @@ export default function HeroSection({
              visible behind the headline (instead of a solid black wash) while still
              keeping the silver type readable. */}
           <div className="pointer-events-none absolute inset-x-0 top-0 h-[58%] bg-gradient-to-b from-black/85 via-black/35 to-transparent" />
+          {/* Blend the bottom of the image into the black background below, so the
+             next section reads as part of the same continuous night scene. */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-black via-black/70 to-transparent" />
         </div>
       </MotionConfig>
 

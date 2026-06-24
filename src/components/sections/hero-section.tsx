@@ -8,7 +8,7 @@ import { GlassLink } from "@/components/ui/glass-link";
  * @ployComponentType section
  * @ployComponentPattern hero
  * @ployComponentStatus stable
- * @ployComponentDescription Cinematic full-height hero for Nightowl AI. Deep-black canvas with a full-bleed rendered intelligence-artifact image (matte monolith over a night city) blended into black, a centered silver Cormorant serif headline, a mono tagline, an outlined Request Access CTA, and a mono Reg D / Reg S fundraising note. Single icy-blue signal accent.
+ * @ployComponentDescription Cinematic full-height hero for Nightowl AI. Deep-black canvas with a full-bleed rendered intelligence-artifact image (matte monolith over a night city) blended into black, a centered silver Cormorant serif headline, a mono tagline, and a mono Reg D / Reg S fundraising note. The centered outlined Request Access CTA carries a slow neon-magenta (#FC0199) attention pulse (.ploy-cta-pulse, respects prefers-reduced-motion). Single neon-magenta signal accent.
  */
 const HERO_IMAGE =
   "https://storage.googleapis.com/ployai/29ab5b5b-8bd1-4d33-a65a-8cfe28044d4f/user/105287f1-ai-generated-1782319746989.png";
@@ -62,7 +62,7 @@ export default function HeroSection({
         <GlassLink
           href={ctaHref}
           surface
-          className="font-mono text-[0.78rem] uppercase tracking-[0.2em] text-ploy-neutral-inverse-50 rounded-xl px-8 py-3.5 hover:text-ploy-accent-primary"
+          className="ploy-cta-pulse font-mono text-[0.78rem] uppercase tracking-[0.2em] text-ploy-neutral-inverse-50 rounded-xl px-8 py-3.5 hover:text-ploy-accent-primary"
         >
           {ctaLabel}
         </GlassLink>

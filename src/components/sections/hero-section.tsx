@@ -45,15 +45,15 @@ export default function HeroSection({
       </div>
 
       {/* Headline block, upper third */}
-      <div className="relative z-10 w-full max-w-3xl px-6 pt-36 md:pt-40 flex flex-col items-center text-center gap-7">
-        <h1 className="font-heading font-normal leading-[1.02] tracking-tight text-balance text-ploy-neutral-inverse-50 text-[clamp(2.6rem,6.5vw,5rem)]">
-          {headlineLead}
+      <div className="relative z-10 w-full max-w-4xl px-6 pt-36 md:pt-40 flex flex-col items-center text-center gap-7">
+        <h1 className="font-heading font-normal leading-[1.08] tracking-tight text-ploy-neutral-inverse-50 text-[clamp(1.8rem,4.2vw,2.5rem)]">
+          <span className="block">{headlineLead}</span>
           <span className="block text-ploy-neutral-inverse-400">
             {headlineTail}
           </span>
         </h1>
 
-        <p className="font-mono text-[0.72rem] md:text-xs uppercase tracking-[0.32em] text-ploy-neutral-inverse-300">
+        <p className="font-mono text-[0.78rem] uppercase tracking-[0.3em] text-ploy-neutral-inverse-300">
           {tagline}
         </p>
 

@@ -1,6 +1,5 @@
 /**
  * @ployComponent
- * @ployComponent
  * @ployComponentId footer
  * @ployComponentType component
  * @ployComponentPattern footer

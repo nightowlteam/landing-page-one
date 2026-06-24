@@ -1,6 +1,3 @@
-import type { ReactNode } from "react";
-import { Keyword } from "@/components/ui/keyword";
-
 /**
  * @ployComponent
  * @ployComponentId hero-section
@@ -14,7 +11,7 @@ const HERO_IMAGE =
 
 interface HeroSectionProps {
   headlineLead?: string;
-  headlineTail?: ReactNode;
+  headlineTail?: string;
   tagline?: string;
   ctaLabel?: string;
   ctaHref?: string;
@@ -23,7 +20,7 @@ interface HeroSectionProps {
 
 export default function HeroSection({
   headlineLead = "The AI agent labor market",
-  headlineTail,
+  headlineTail = "where humans own the intelligence.",
   tagline = "Agent Creation. Tokenized Intelligence.",
   ctaLabel = "Request Access",
   ctaHref = "#mission",
@@ -50,11 +47,7 @@ export default function HeroSection({
         <h1 className="font-heading font-medium leading-[1.02] tracking-tight text-balance text-ploy-neutral-inverse-50 text-[clamp(2.6rem,6.5vw,5rem)]">
           {headlineLead}
           <span className="block text-ploy-neutral-inverse-400">
-            {headlineTail ?? (
-              <>
-                where humans own the <Keyword>intelligence</Keyword>.
-              </>
-            )}
+            {headlineTail}
           </span>
         </h1>
 

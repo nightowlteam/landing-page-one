@@ -66,12 +66,14 @@ export default function HeroSection({
          very top keeps the headline/CTA legible. City/podium rolls past the fold.
          reducedMotion="never" so the ambient loop always plays. */}
       <MotionConfig reducedMotion="never">
-        <div className="relative z-0 w-full -mt-[17%] overflow-hidden">
-          {/* Slow Ken Burns drift/zoom on the full still */}
+        <div className="relative z-0 w-full -mt-[24%] overflow-hidden">
+          {/* Slow Ken Burns drift/zoom on the full still. The image is scaled up
+             (w-[132%]) and pulled up so the atmospheric sky/fog band fills the space
+             above the monolith (behind the headline) while the monolith holds position. */}
           <motion.img
             src={HERO_IMAGE}
             alt="Nightowl intelligence artifact over a night city skyline"
-            className="block w-full h-auto opacity-90 will-change-transform"
+            className="block w-[132%] max-w-none -ml-[16%] h-auto opacity-90 will-change-transform"
             initial={{ scale: 1.04, x: 0, y: 0 }}
             animate={{ scale: [1.04, 1.11, 1.04], x: [0, -22, 0], y: [0, 12, 0] }}
             transition={{ duration: 23, repeat: Infinity, ease: "easeInOut" }}
@@ -82,7 +84,7 @@ export default function HeroSection({
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(18% 28% at 50% 52%, rgba(252,1,153,0.7), rgba(252,1,153,0.16) 45%, transparent 70%)",
+                "radial-gradient(16% 24% at 50% 54%, rgba(252,1,153,0.7), rgba(252,1,153,0.16) 45%, transparent 70%)",
               mixBlendMode: "screen",
             }}
             initial={{ opacity: 0.2, scale: 0.95 }}
@@ -95,7 +97,7 @@ export default function HeroSection({
             className="absolute -inset-x-1/2 inset-y-0"
             style={{
               background:
-                "radial-gradient(45% 50% at 30% 56%, rgba(255,255,255,0.12), transparent 60%)",
+                "radial-gradient(45% 50% at 30% 60%, rgba(255,255,255,0.12), transparent 60%)",
             }}
             initial={{ x: "-12%" }}
             animate={{ x: ["-12%", "14%", "-12%"] }}
@@ -107,7 +109,7 @@ export default function HeroSection({
             className="absolute -inset-x-1/2 inset-y-0"
             style={{
               background:
-                "radial-gradient(40% 50% at 70% 46%, rgba(255,255,255,0.09), transparent 58%)",
+                "radial-gradient(40% 50% at 70% 50%, rgba(255,255,255,0.09), transparent 58%)",
             }}
             initial={{ x: "12%" }}
             animate={{ x: ["12%", "-14%", "12%"] }}

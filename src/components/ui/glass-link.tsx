@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
  * @ployComponentType component
  * @ployComponentPattern button
  * @ployComponentStatus stable
- * @ployComponentDescription Interactive glassmorphism anchor used across the cinematic Nightowl site for nav links, CTAs, and social-icon buttons. Renders the caller's own typography/border/radius/padding via `className`, then layers two decorative (aria-hidden) effects: a frosted glass fill (backdrop-blur, white tint, inset top highlight + soft drop shadow, hairline border) and a cursor-following icy-blue radial sheen driven by --mx/--my custom props. Set `surface` to show the glass pill at rest so the element reads as a tactile button (Apple-style) and gently lifts (-translate-y) + brightens on hover; leave it off for hover-only reveal. On press it scales down and shifts the glass border to the icy-blue accent for a tactile click reaction. Glass/sheen layers use rounded-[inherit] so they match any radius. Tune the sheen radius with `sheenSize` (px). Keyboard/SR-safe; the effect layers are purely decorative.
+ * @ployComponentDescription Interactive glassmorphism anchor used across the cinematic Nightowl site for nav links, CTAs, and social-icon buttons. Renders the caller's own typography/border/radius/padding via `className`, then layers two decorative (aria-hidden) effects: a frosted glass fill (backdrop-blur, white tint, inset top highlight + soft drop shadow, hairline border) and a cursor-following neon-magenta radial sheen driven by --mx/--my custom props. Set `surface` to show the glass pill at rest so the element reads as a tactile button (Apple-style) and gently lifts (-translate-y) + brightens on hover; leave it off for hover-only reveal. On press it scales down and shifts the glass border to the neon-magenta accent for a tactile click reaction. Glass/sheen layers use rounded-[inherit] so they match any radius. Tune the sheen radius with `sheenSize` (px). Keyboard/SR-safe; the effect layers are purely decorative.
  */
 interface GlassLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   children: ReactNode;
@@ -75,7 +75,7 @@ export function GlassLink({
               : "opacity-0 bg-white/[0.06] border-white/10 group-hover:opacity-100",
         )}
       />
-      {/* Cursor-following icy-blue sheen */}
+      {/* Cursor-following neon-magenta sheen */}
       <span
         aria-hidden
         className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"

@@ -1,3 +1,5 @@
+import { motion } from "motion/react";
+import { ChevronDown } from "lucide-react";
 import { GlassLink } from "@/components/ui/glass-link";
 
 /**
@@ -60,17 +62,33 @@ export default function HeroSection({
         <GlassLink
           href={ctaHref}
           surface
-          className="font-mono text-[0.72rem] uppercase tracking-[0.2em] text-ploy-neutral-inverse-50 rounded-xl px-8 py-3.5 hover:text-ploy-accent-primary"
+          className="font-mono text-[0.78rem] uppercase tracking-[0.2em] text-ploy-neutral-inverse-50 rounded-xl px-8 py-3.5 hover:text-ploy-accent-primary"
         >
           {ctaLabel}
         </GlassLink>
       </div>
 
-      {/* Fundraising note, bottom */}
-      <div className="absolute z-10 bottom-8 inset-x-0 flex justify-center">
-        <span className="font-mono text-[0.62rem] uppercase tracking-[0.3em] text-ploy-neutral-inverse-400">
+      {/* Fundraising note + scroll cue, bottom */}
+      <div className="absolute z-10 bottom-7 inset-x-0 flex flex-col items-center gap-4">
+        <span className="font-mono text-[0.78rem] uppercase tracking-[0.28em] text-ploy-neutral-inverse-400">
           {fundraisingNote}
         </span>
+        <motion.a
+          href="#platform"
+          aria-label="Scroll to explore"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.8, duration: 0.6 }}
+          className="text-ploy-neutral-inverse-300 hover:text-ploy-accent-primary transition-colors duration-300"
+        >
+          <motion.span
+            className="block"
+            animate={{ y: [0, 9, 0] }}
+            transition={{ duration: 1.7, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <ChevronDown className="w-8 h-8" strokeWidth={1.25} />
+          </motion.span>
+        </motion.a>
       </div>
     </section>
   );

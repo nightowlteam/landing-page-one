@@ -1,11 +1,15 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { HomePage } from "@/components/pages/home";
-import { SITE_CONFIG } from "@/site-config";
+import Page from "../components/pages/home";
 
 export const prerender = true;
 ---
 
-<Layout title={SITE_CONFIG.name} description={SITE_CONFIG.description}>
-  <HomePage client:load />
+<Layout title="Nightowl AI">
+  <Fragment slot="head">
+    <meta name="description" content="Agent Creation - Tokenized Intelligence" />
+    <meta property="og:title" content="Nightowl AI" />
+    <meta property="og:description" content="Agent Creation - Tokenized Intelligence" />
+  </Fragment>
+  <Page client:load />
 </Layout>

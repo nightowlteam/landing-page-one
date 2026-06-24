@@ -45,7 +45,9 @@ const imageUrl = resolveUrl(image);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="bg-ploy-background-primary text-ploy-neutral-inverse-50 leading-normal decoration-white outline-white dark" style="font-family:
+      ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+      'Segoe UI Symbol', 'Noto Color Emoji'" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -65,7 +67,11 @@ const imageUrl = resolveUrl(image);
     />
     <slot name="head" />
   </head>
-  <body>
+  <body class="bg-ploy-background-primary text-ploy-text-primary leading-normal decoration-neutral-900 m-0" style="
+      font-family:
+        ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    ">
     <slot />
   </body>
 </html>

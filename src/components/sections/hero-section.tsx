@@ -55,10 +55,6 @@ export default function HeroSection({
         >
           {ctaLabel}
         </GlassLink>
-
-        <span className="mt-1 rounded-lg bg-black/50 px-4 py-2 font-mono text-[0.78rem] uppercase tracking-[0.28em] text-ploy-neutral-inverse-300">
-          {fundraisingNote}
-        </span>
       </div>
 
       {/* Full original artifact image, pulled up behind the header (-mt) so the monolith
@@ -126,8 +122,12 @@ export default function HeroSection({
         </div>
       </MotionConfig>
 
-      {/* Scroll cue anchored to the bottom of the first viewport */}
-      <div className="pointer-events-none absolute top-0 inset-x-0 h-screen z-20 flex items-end justify-center pb-7">
+      {/* Reg D / Reg S note + scroll cue anchored near the bottom of the first viewport,
+         lifted just above the Platform reveal so they stay clear of it. */}
+      <div className="pointer-events-none absolute top-0 inset-x-0 h-screen z-20 flex flex-col items-center justify-end gap-5 pb-[30vh]">
+        <span className="rounded-lg bg-black/50 px-4 py-2 font-mono text-[0.78rem] uppercase tracking-[0.28em] text-ploy-neutral-inverse-300">
+          {fundraisingNote}
+        </span>
         <motion.a
           href="#platform"
           aria-label="Scroll to explore"

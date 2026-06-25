@@ -10,7 +10,7 @@ function HairlineLabel({ label }: { label: string }) {
   return (
     <div className="inline-flex items-center gap-2.5">
       <span className="block w-6 h-px bg-ploy-accent-primary shadow-[0_0_8px_0_var(--ploy-accent-primary)]" />
-      <span className="font-mono text-[0.78rem] uppercase tracking-[0.2em] text-ploy-accent-primary">
+      <span className="font-mono text-lg uppercase tracking-[0.2em] text-ploy-accent-primary">
         {label}
       </span>
     </div>

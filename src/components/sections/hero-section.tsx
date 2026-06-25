@@ -228,7 +228,7 @@ function HatchChatbox() {
       }}
       className="absolute left-1/2 top-[31vh] z-30 w-[calc(100%-3rem)] max-w-4xl -translate-x-1/2 rounded-2xl border border-white/10 bg-black/20 p-5"
     >
-      <p className="mb-6 text-center font-heading text-[clamp(1.8rem,4.2vw,2.5rem)] leading-[1.08] uppercase tracking-[0.06em] text-ploy-neutral-inverse-50">
+      <p className="mb-6 text-center font-accent text-[clamp(1.8rem,4.2vw,2.5rem)] leading-[1.08] tracking-[0.06em] text-ploy-neutral-inverse-50">
         Hatch Your Nightowl
       </p>
 

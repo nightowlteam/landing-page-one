@@ -139,3 +139,42 @@ export default function HeroSection({
     </section>
   );
 }
+
+/**
+ * Visual-only AI chatbox for the hero. Typeable but not wired to any backend —
+ * submitting clears the field. Glassmorphism panel matching the site's accent system.
+ */
+function HatchChatbox() {
+  const [value, setValue] = useState("");
+
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        setValue("");
+      }}
+      className="w-full max-w-md rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+    >
+      <p className="mb-3 text-left font-mono text-[0.78rem] uppercase tracking-[0.28em] text-ploy-neutral-inverse-200">
+        Hatch Your Nightowl
+      </p>
+      <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-black/40 px-3 py-2 focus-within:border-ploy-accent-primary/60 transition-colors">
+        <input
+          type="text"
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          placeholder="Describe the agent you want to build…"
+          aria-label="Describe the agent you want to build"
+          className="flex-1 bg-transparent font-body text-sm text-ploy-neutral-inverse-50 placeholder:text-ploy-neutral-inverse-400 focus:outline-none"
+        />
+        <button
+          type="submit"
+          aria-label="Send"
+          className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-ploy-accent-primary text-black transition-opacity hover:opacity-90"
+        >
+          <ArrowUp className="h-4 w-4" strokeWidth={2} />
+        </button>
+      </div>
+    </form>
+  );
+}

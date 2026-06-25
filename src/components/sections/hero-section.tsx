@@ -312,7 +312,7 @@ function HatchChatbox() {
           onClick={() => setActiveModel("OWL OPTIMIZED")}
           className={`shrink-0 rounded-lg px-2.5 py-1.5 font-body text-[0.78rem] whitespace-nowrap ${
             activeModel === "OWL OPTIMIZED"
-              ? "text-ploy-accent-primary"
+              ? "font-bold text-ploy-accent-primary"
               : "text-ploy-neutral-inverse-200 hover:text-ploy-neutral-inverse-50"
           }`}
         >
@@ -330,7 +330,7 @@ function HatchChatbox() {
               onClick={() => setActiveModel(model)}
               className={`shrink-0 rounded-lg px-2.5 py-1.5 font-body text-[0.78rem] whitespace-nowrap ${
                 active
-                  ? "text-ploy-accent-primary"
+                  ? "font-bold text-ploy-accent-primary"
                   : "text-ploy-neutral-inverse-200 hover:text-ploy-neutral-inverse-50"
               }`}
             >
@@ -346,7 +346,7 @@ function HatchChatbox() {
             aria-label="Select an open-source model"
             className={`appearance-none rounded-lg border py-1.5 pl-2.5 pr-8 font-body text-[0.78rem] backdrop-blur-md focus:outline-none ${
               OPEN_SOURCE_MODELS.includes(activeModel)
-                ? "border-ploy-accent-primary/40 bg-white/[0.05] text-ploy-accent-primary"
+                ? "border-ploy-accent-primary/40 bg-white/[0.05] font-bold text-ploy-accent-primary"
                 : "border-white/[0.14] bg-white/[0.05] text-ploy-neutral-inverse-200 hover:text-ploy-neutral-inverse-50"
             }`}
           >
@@ -375,7 +375,7 @@ function HatchChatbox() {
             onClick={() => setActiveAction((prev) => (prev === label ? "" : label))}
             className={`shrink-0 rounded-lg px-2.5 py-1.5 font-body text-[0.78rem] whitespace-nowrap ${
               active
-                ? "text-ploy-accent-primary"
+                ? "font-bold text-ploy-accent-primary"
                 : "text-ploy-neutral-inverse-200 hover:text-ploy-neutral-inverse-50"
             }`}
           >

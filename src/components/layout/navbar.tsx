@@ -76,7 +76,8 @@ export default function Navbar() {
           <GlassLink
             href="#mission"
             surface
-            className="bg-ploy-accent-primary-700 text-white font-bold font-mono text-[0.78rem] uppercase tracking-[0.16em] rounded-lg px-4 py-2 transition-colors hover:bg-ploy-accent-primary"
+            sheenSize={110}
+            className="rounded-lg px-4 py-2 font-mono text-[0.78rem] uppercase tracking-[0.16em] text-ploy-accent-primary hover:text-ploy-accent-primary-300"
           >
             Login / Sign up
           </GlassLink>

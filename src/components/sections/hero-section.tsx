@@ -239,7 +239,7 @@ function HatchChatbox() {
         <img
           src="/nightowl-wordmark.png"
           alt="Nightowl"
-          className="relative top-[3px] h-[clamp(1.26rem,2.94vw,1.75rem)] w-auto"
+          className="relative top-[1px] h-[clamp(1.26rem,2.94vw,1.75rem)] w-auto"
         />
       </div>
 

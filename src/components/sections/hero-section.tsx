@@ -256,26 +256,30 @@ function HatchChatbox() {
         })}
       </div>
 
-      {/* Input row */}
-      <div className="flex items-center gap-3">
-        <OwlAvatar />
-        <input
-          type="text"
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-          placeholder={`How can your Nightowl agent help you today? ${typed}`}
-          aria-label="How can your Nightowl agent help you today?"
-          className="flex-1 bg-transparent font-body text-base text-ploy-neutral-inverse-50 placeholder:text-ploy-neutral-inverse-400 focus:outline-none"
-        />
-        <GlassLink
-          as="button"
-          type="submit"
-          surface
-          sheenSize={90}
-          className="shrink-0 rounded-lg px-4 py-2 font-accent font-bold text-[0.72rem] uppercase tracking-[0.15em] text-ploy-neutral-inverse-50 hover:text-ploy-accent-primary"
-        >
-          Hatch
-        </GlassLink>
+      {/* Larger framed prompt box (multi-line) */}
+      <div className="rounded-xl border border-white/10 bg-black/30 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+        <div className="flex gap-3">
+          <OwlAvatar />
+          <textarea
+            rows={5}
+            value={value}
+            onChange={(e) => setValue(e.target.value)}
+            placeholder={`How can your Nightowl agent help you today? ${typed}`}
+            aria-label="How can your Nightowl agent help you today?"
+            className="flex-1 resize-none bg-transparent font-body text-base leading-relaxed text-ploy-neutral-inverse-50 placeholder:text-ploy-neutral-inverse-400 focus:outline-none"
+          />
+        </div>
+        <div className="mt-3 flex justify-end">
+          <GlassLink
+            as="button"
+            type="submit"
+            surface
+            sheenSize={90}
+            className="shrink-0 rounded-lg px-4 py-2 font-accent font-bold text-[0.72rem] uppercase tracking-[0.15em] text-ploy-neutral-inverse-50 hover:text-ploy-accent-primary"
+          >
+            Hatch
+          </GlassLink>
+        </div>
       </div>
 
       {/* Action buttons — single row */}

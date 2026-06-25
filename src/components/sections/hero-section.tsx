@@ -254,7 +254,7 @@ function HatchChatbox() {
             className="relative top-[1px] h-[clamp(1.26rem,2.94vw,1.75rem)] w-auto"
           />
         </div>
-        <p className="mt-3 mb-5 text-center font-body text-base text-ploy-neutral-inverse-400">
+        <p className="mt-3 text-center font-body text-base text-ploy-neutral-inverse-400">
           Nightowls are AI agents that get real work done for you.
         </p>
       </div>

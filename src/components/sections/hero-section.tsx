@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { motion, MotionConfig } from "motion/react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ArrowUp } from "lucide-react";
 import { GlassLink } from "@/components/ui/glass-link";
 
 /**
@@ -44,13 +45,7 @@ export default function HeroSection({
           </span>
         </h1>
 
-        <GlassLink
-          href={ctaHref}
-          surface
-          className="ploy-cta-pulse font-mono text-[0.78rem] uppercase tracking-[0.2em] text-ploy-neutral-inverse-50 rounded-xl px-8 py-3.5 hover:text-ploy-accent-primary"
-        >
-          {ctaLabel}
-        </GlassLink>
+        <HatchChatbox />
       </div>
 
       {/* Full original artifact image, pulled up behind the header (-mt) so the monolith

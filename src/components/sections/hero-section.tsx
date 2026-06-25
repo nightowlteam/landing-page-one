@@ -334,7 +334,8 @@ function HatchChatbox() {
       </div>
 
       {/* Bottom dark group: action buttons + Hatch submit (right of the "..." button) */}
-      <div className="flex flex-nowrap items-center gap-2 px-5 pb-5 pt-4">
+      <div className="flex items-center gap-2 px-5 pb-5 pt-4">
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
         {HATCH_ACTIONS.map(({ label, icon: Icon }) => (
           <GlassLink
             key={label}
@@ -358,12 +359,13 @@ function HatchChatbox() {
         >
           <MoreHorizontal className="h-4 w-4" strokeWidth={1.75} />
         </GlassLink>
+        </div>
         <GlassLink
           as="button"
           type="submit"
           surface
           sheenSize={90}
-          className="ml-auto shrink-0 rounded-lg bg-ploy-accent-primary/40 px-5 py-[0.7rem] font-heading font-bold text-[1.05rem] uppercase tracking-[0.12em] text-ploy-neutral-inverse-50 hover:bg-ploy-accent-primary/55"
+          className="shrink-0 rounded-lg bg-ploy-accent-primary/40 px-5 py-[0.7rem] font-heading font-bold text-[1.05rem] uppercase tracking-[0.12em] text-ploy-neutral-inverse-50 hover:bg-ploy-accent-primary/55"
         >
           Hatch
         </GlassLink>

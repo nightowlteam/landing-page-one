@@ -228,76 +228,70 @@ function HatchChatbox() {
         e.preventDefault();
         setValue("");
       }}
-      className="absolute left-0 right-0 mx-auto top-[31vh] z-30 w-[calc(100%-3rem)] max-w-4xl rounded-2xl border border-white/10 bg-black/40 p-5"
+      className="absolute left-0 right-0 mx-auto top-[31vh] z-30 w-[calc(100%-3rem)] max-w-4xl overflow-hidden rounded-2xl border border-white/10 bg-black/20"
     >
-      {/* Dark transparency now wraps the whole panel (bg-black/40 on the form).
-          The inner "How can your" prompt frame below keeps no fill, so the area a
-          user types into stays clear against the surrounding dark panel. */}
-      <div className="mb-6 flex flex-wrap items-baseline justify-center gap-x-4 gap-y-2">
-        <span className="font-heading text-[clamp(1.8rem,4.2vw,2.5rem)] leading-[1.08] tracking-tight text-ploy-neutral-inverse-50">
-          Hatch your
-        </span>
-        {/* Height = cap-height of the Satoshi "H" in "Hatch" (~0.7 of the heading
-            font-size), tied to the same responsive clamp so it tracks the text. */}
-        <img
-          src="/nightowl-wordmark.png"
-          alt="Nightowl"
-          className="relative top-[1px] h-[clamp(1.26rem,2.94vw,1.75rem)] w-auto"
-        />
-      </div>
-
-      {/* Model pills */}
-      <div className="mb-4 flex flex-wrap items-center justify-center gap-2">
-        {HATCH_MODELS.map((model) => {
-          const active = model === activeModel;
-          return (
-            <GlassLink
-              key={model}
-              as="button"
-              type="button"
-              surface
-              sheenSize={70}
-              onClick={() => setActiveModel(model)}
-              className={`rounded-full px-3 py-1 font-mono text-[0.7rem] tracking-[0.05em] ${
-                active
-                  ? "text-ploy-accent-primary"
-                  : "text-ploy-neutral-inverse-300 hover:text-ploy-neutral-inverse-50"
-              }`}
-            >
-              {model}
-            </GlassLink>
-          );
-        })}
-      </div>
-
-      {/* Larger framed prompt box (multi-line) */}
-      <div className="rounded-xl border border-white/10 p-4">
-        <div className="flex gap-3">
-          <OwlAvatar />
-          <textarea
-            rows={5}
-            value={value}
-            onChange={(e) => setValue(e.target.value)}
-            placeholder={`How can your Nightowl agent help you today? ${typed}`}
-            aria-label="How can your Nightowl agent help you today?"
-            className="flex-1 resize-none bg-transparent font-body text-base leading-relaxed text-ploy-neutral-inverse-50 placeholder:text-ploy-neutral-inverse-400 focus:outline-none"
+      {/* Darker outer fill applied to the whole panel via the top + bottom groups
+          (bg-black/45 over the panel's bg-black/20 base). The middle section that holds
+          the inner prompt box keeps only the base bg-black/20, so the area where the
+          user types stays untouched. */}
+      <div className="bg-black/45 px-5 pt-5 pb-4">
+        <div className="flex flex-wrap items-baseline justify-center gap-x-4 gap-y-2">
+          <span className="font-heading text-[clamp(1.8rem,4.2vw,2.5rem)] leading-[1.08] tracking-tight text-ploy-neutral-inverse-50">
+            Hatch your
+          </span>
+          {/* Height = cap-height of the Satoshi "H" in "Hatch" (~0.7 of the heading
+              font-size), tied to the same responsive clamp so it tracks the text. */}
+          <img
+            src="/nightowl-wordmark.png"
+            alt="Nightowl"
+            className="relative top-[1px] h-[clamp(1.26rem,2.94vw,1.75rem)] w-auto"
           />
         </div>
-        <div className="mt-3 flex justify-end">
-          <GlassLink
-            as="button"
-            type="submit"
-            surface
-            sheenSize={90}
-            className="shrink-0 rounded-lg px-4 py-2 font-accent font-bold text-[0.72rem] uppercase tracking-[0.15em] text-ploy-neutral-inverse-50 hover:text-ploy-accent-primary"
-          >
-            Hatch
-          </GlassLink>
+
+        {/* Model pills */}
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+          {HATCH_MODELS.map((model) => {
+            const active = model === activeModel;
+            return (
+              <GlassLink
+                key={model}
+                as="button"
+                type="button"
+                surface
+                sheenSize={70}
+                onClick={() => setActiveModel(model)}
+                className={`rounded-full px-3 py-1 font-mono text-[0.7rem] tracking-[0.05em] ${
+                  active
+                    ? "text-ploy-accent-primary"
+                    : "text-ploy-neutral-inverse-300 hover:text-ploy-neutral-inverse-50"
+                }`}
+              >
+                {model}
+              </GlassLink>
+            );
+          })}
         </div>
       </div>
 
-      {/* Action buttons — single row */}
-      <div className="mt-5 flex flex-nowrap items-center gap-2">
+      {/* Inner prompt box — stays at the panel base bg-black/20 (untouched) */}
+      <div className="px-5 py-4">
+        <div className="rounded-xl border border-white/10 p-4">
+          <div className="flex gap-3">
+            <OwlAvatar />
+            <textarea
+              rows={5}
+              value={value}
+              onChange={(e) => setValue(e.target.value)}
+              placeholder={`How can your Nightowl agent help you today? ${typed}`}
+              aria-label="How can your Nightowl agent help you today?"
+              className="flex-1 resize-none bg-transparent font-body text-base leading-relaxed text-ploy-neutral-inverse-50 placeholder:text-ploy-neutral-inverse-400 focus:outline-none"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom dark group: action buttons + Hatch submit (right of the "..." button) */}
+      <div className="flex flex-nowrap items-center gap-2 bg-black/45 px-5 pb-5 pt-4">
         {HATCH_ACTIONS.map(({ label, icon: Icon }) => (
           <GlassLink
             key={label}
@@ -321,7 +315,17 @@ function HatchChatbox() {
         >
           <MoreHorizontal className="h-4 w-4" strokeWidth={1.75} />
         </GlassLink>
+        <GlassLink
+          as="button"
+          type="submit"
+          surface
+          sheenSize={90}
+          className="ml-auto shrink-0 rounded-lg px-5 py-2 font-heading font-bold text-[0.85rem] text-ploy-neutral-inverse-50 hover:text-ploy-accent-primary"
+        >
+          Hatch
+        </GlassLink>
       </div>
     </form>
+
   );
 }

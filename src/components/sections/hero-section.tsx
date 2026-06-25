@@ -237,18 +237,21 @@ function HatchChatbox() {
         {HATCH_MODELS.map((model) => {
           const active = model === activeModel;
           return (
-            <button
+            <GlassLink
               key={model}
+              as="button"
               type="button"
+              surface
+              sheenSize={70}
               onClick={() => setActiveModel(model)}
-              className={`rounded-full border px-3 py-1 font-mono text-[0.7rem] tracking-[0.05em] transition-colors ${
+              className={`rounded-full px-3 py-1 font-mono text-[0.7rem] tracking-[0.05em] ${
                 active
-                  ? "border-ploy-accent-primary/70 text-ploy-accent-primary"
-                  : "border-white/10 text-ploy-neutral-inverse-300 hover:border-white/25"
+                  ? "text-ploy-accent-primary"
+                  : "text-ploy-neutral-inverse-300 hover:text-ploy-neutral-inverse-50"
               }`}
             >
               {model}
-            </button>
+            </GlassLink>
           );
         })}
       </div>
@@ -264,33 +267,42 @@ function HatchChatbox() {
           aria-label="How can your Nightowl agent help you today?"
           className="flex-1 bg-transparent font-body text-base text-ploy-neutral-inverse-50 placeholder:text-ploy-neutral-inverse-400 focus:outline-none"
         />
-        <button
+        <GlassLink
+          as="button"
           type="submit"
-          className="shrink-0 rounded-lg bg-ploy-accent-primary px-4 py-2 font-accent font-bold text-[0.72rem] uppercase tracking-[0.15em] text-black transition-opacity hover:opacity-90"
+          surface
+          sheenSize={90}
+          className="shrink-0 rounded-lg px-4 py-2 font-accent font-bold text-[0.72rem] uppercase tracking-[0.15em] text-ploy-neutral-inverse-50 hover:text-ploy-accent-primary"
         >
           Hatch
-        </button>
+        </GlassLink>
       </div>
 
       {/* Action buttons — single row */}
       <div className="mt-5 flex flex-nowrap items-center gap-2">
         {HATCH_ACTIONS.map(({ label, icon: Icon }) => (
-          <button
+          <GlassLink
             key={label}
+            as="button"
             type="button"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/10 bg-black/30 px-2.5 py-1.5 font-body text-[0.78rem] whitespace-nowrap text-ploy-neutral-inverse-200 transition-colors hover:border-white/25 hover:text-ploy-neutral-inverse-50"
+            surface
+            sheenSize={90}
+            className="shrink-0 rounded-lg px-2.5 py-1.5 font-body text-[0.78rem] whitespace-nowrap text-ploy-neutral-inverse-200 hover:text-ploy-neutral-inverse-50"
           >
             <Icon className="h-3.5 w-3.5" strokeWidth={1.75} />
             {label}
-          </button>
+          </GlassLink>
         ))}
-        <button
+        <GlassLink
+          as="button"
           type="button"
+          surface
+          sheenSize={70}
           aria-label="More"
-          className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-white/10 bg-black/30 text-ploy-neutral-inverse-200 transition-colors hover:border-white/25 hover:text-ploy-neutral-inverse-50"
+          className="h-8 w-8 shrink-0 rounded-lg text-ploy-neutral-inverse-200 hover:text-ploy-neutral-inverse-50"
         >
           <MoreHorizontal className="h-4 w-4" strokeWidth={1.75} />
-        </button>
+        </GlassLink>
       </div>
     </form>
   );

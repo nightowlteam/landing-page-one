@@ -248,7 +248,14 @@ function HatchChatbox() {
           </span>
           {/* Height = cap-height of the Satoshi "H" in "Hatch" (~0.7 of the heading
               font-size), tied to the same responsive clamp so it tracks the text. */}
-          <span className="inline-flex rounded-lg bg-black/85 px-3 py-2">
+          <span
+            className="inline-flex -rotate-1 px-3 py-1.5"
+            style={{
+              background:
+                "linear-gradient(100deg, transparent 2%, color-mix(in oklch, var(--ploy-accent-primary) 78%, transparent) 9%, color-mix(in oklch, var(--ploy-accent-primary) 78%, transparent) 91%, transparent 98%)",
+              borderRadius: "0.5rem 0.9rem 0.45rem 0.8rem",
+            }}
+          >
             <img
               src="/nightowl-wordmark.png"
               alt="Nightowl"

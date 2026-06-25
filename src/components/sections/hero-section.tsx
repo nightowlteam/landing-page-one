@@ -242,17 +242,19 @@ function HatchChatbox() {
       {/* Uniform bg-black/45 across the entire panel. The inner prompt box adds no
           fill of its own, so its white outline simply frames the same dark surface. */}
       <div className="flex justify-center px-5 pt-5 pb-4">
-        <div className="inline-flex flex-wrap items-baseline justify-center gap-x-4 gap-y-2 rounded-xl bg-black/85 px-6 py-3">
+        <div className="inline-flex flex-wrap items-baseline justify-center gap-x-4 gap-y-2">
           <span className="font-heading text-[clamp(1.8rem,4.2vw,2.5rem)] leading-[1.08] tracking-tight text-ploy-neutral-inverse-50">
             Hatch your
           </span>
           {/* Height = cap-height of the Satoshi "H" in "Hatch" (~0.7 of the heading
               font-size), tied to the same responsive clamp so it tracks the text. */}
-          <img
-            src="/nightowl-wordmark.png"
-            alt="Nightowl"
-            className="relative top-[1px] h-[clamp(1.26rem,2.94vw,1.75rem)] w-auto"
-          />
+          <span className="inline-flex rounded-lg bg-black/85 px-3 py-2">
+            <img
+              src="/nightowl-wordmark.png"
+              alt="Nightowl"
+              className="relative top-[1px] h-[clamp(1.26rem,2.94vw,1.75rem)] w-auto"
+            />
+          </span>
         </div>
       </div>
 

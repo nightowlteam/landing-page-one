@@ -55,8 +55,11 @@ export default function HeroSection({
           </span>
         </h1>
 
-        <HatchChatbox />
       </div>
+
+      {/* Chatbox floats over the monument, absolutely positioned so it does NOT
+         affect the headline block height or push the background image. */}
+      <HatchChatbox />
 
       {/* Full original artifact image, pulled up behind the header (-mt) so the monolith
          keeps its position while the whole original sky is revealed; a tall fade from the
@@ -193,7 +196,7 @@ function HatchChatbox() {
         e.preventDefault();
         setValue("");
       }}
-      className="mt-[16vh] w-full max-w-2xl rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+      className="absolute left-1/2 top-[44vh] z-30 w-[calc(100%-3rem)] max-w-2xl -translate-x-1/2 rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
     >
       <p className="mb-4 text-center font-accent text-[0.95rem] uppercase tracking-[0.2em] text-ploy-neutral-inverse-50">
         Hatch Your Nightowl

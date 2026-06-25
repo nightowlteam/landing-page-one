@@ -167,7 +167,13 @@ function OwlAvatar() {
       aria-hidden
       className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/20 bg-black"
     >
-      <ChevronDown className="h-4 w-4 text-ploy-neutral-inverse-50" strokeWidth={2.5} />
+      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none">
+        <circle cx="8.5" cy="11" r="3.2" stroke="currentColor" strokeWidth="1.4" className="text-ploy-neutral-inverse-50" />
+        <circle cx="15.5" cy="11" r="3.2" stroke="currentColor" strokeWidth="1.4" className="text-ploy-neutral-inverse-50" />
+        <circle cx="8.5" cy="11" r="1.1" fill="currentColor" className="text-ploy-accent-primary" />
+        <circle cx="15.5" cy="11" r="1.1" fill="currentColor" className="text-ploy-accent-primary" />
+        <path d="M9.5 7.2 11 9M14.5 7.2 13 9" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" className="text-ploy-neutral-inverse-50" />
+      </svg>
     </span>
   );
 }

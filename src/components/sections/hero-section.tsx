@@ -228,6 +228,7 @@ function useTypewriter(words: string[]) {
 function HatchChatbox() {
   const [value, setValue] = useState("");
   const [activeModel, setActiveModel] = useState("OWL OPTIMIZED");
+  const [activeAction, setActiveAction] = useState("");
   const typed = useTypewriter(TYPE_WORDS);
 
   return (
@@ -332,19 +333,27 @@ function HatchChatbox() {
           </select>
           <ChevronDown className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ploy-neutral-inverse-400" />
         </div>
-        {HATCH_ACTIONS.map(({ label, icon: Icon }) => (
+        {HATCH_ACTIONS.map(({ label, icon: Icon }) => {
+          const active = label === activeAction;
+          return (
           <GlassLink
             key={label}
             as="button"
             type="button"
             surface
             sheenSize={90}
-            className="shrink-0 rounded-lg px-2.5 py-1.5 font-body text-[0.78rem] whitespace-nowrap text-ploy-neutral-inverse-200 hover:text-ploy-neutral-inverse-50"
+            onClick={() => setActiveAction((prev) => (prev === label ? "" : label))}
+            className={`shrink-0 rounded-lg px-2.5 py-1.5 font-body text-[0.78rem] whitespace-nowrap ${
+              active
+                ? "text-ploy-accent-primary"
+                : "text-ploy-neutral-inverse-200 hover:text-ploy-neutral-inverse-50"
+            }`}
           >
             <Icon className="h-3.5 w-3.5" strokeWidth={1.75} />
             {label}
           </GlassLink>
-        ))}
+          );
+        })}
         <GlassLink
           as="button"
           type="button"

@@ -48,7 +48,7 @@ export default function HeroSection({
       className="relative isolate w-full min-h-screen flex flex-col items-center overflow-hidden bg-black"
     >
       {/* Headline block in the dark top zone */}
-      <div className="relative z-20 w-full max-w-4xl px-6 pt-24 md:pt-28 flex flex-col items-center text-center gap-7">
+      <div className="relative z-20 w-full max-w-4xl px-6 pt-[8.5rem] md:pt-[9.5rem] flex flex-col items-center text-center gap-7">
         <h1 className="font-heading font-normal leading-[1.08] tracking-tight text-ploy-neutral-inverse-50 text-[clamp(1.8rem,4.2vw,2.5rem)]">
           <span className="block text-ploy-neutral-inverse-400">{headlineLead}</span>
           <span className="block mt-2">

@@ -278,7 +278,8 @@ function HatchChatbox() {
 
       {/* Bottom dark group: model selectors + action buttons inline, then Hatch submit */}
       <div className="flex items-stretch gap-2 px-5 pb-5 pt-4">
-        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+        <div className="flex min-w-0 flex-1 flex-col gap-3">
+        <div className="flex flex-wrap items-center gap-2">
         <GlassLink
           as="button"
           type="button"
@@ -336,6 +337,8 @@ function HatchChatbox() {
           </select>
           <ChevronDown className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ploy-neutral-inverse-400" />
         </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-2 border-t border-white/10 pt-3">
         {HATCH_ACTIONS.map(({ label, icon: Icon }) => {
           const active = label === activeAction;
           return (
@@ -367,6 +370,7 @@ function HatchChatbox() {
         >
           <MoreHorizontal className="h-4 w-4" strokeWidth={1.75} />
         </GlassLink>
+        </div>
         </div>
         <GlassLink
           as="button"

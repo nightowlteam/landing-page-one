@@ -228,13 +228,11 @@ function HatchChatbox() {
         e.preventDefault();
         setValue("");
       }}
-      className="absolute left-0 right-0 mx-auto top-[31vh] z-30 w-[calc(100%-3rem)] max-w-4xl overflow-hidden rounded-2xl border border-white/10 bg-black/20"
+      className="absolute left-0 right-0 mx-auto top-[31vh] z-30 w-[calc(100%-3rem)] max-w-4xl overflow-hidden rounded-2xl border border-white/10 bg-black/45"
     >
-      {/* Darker outer fill applied to the whole panel via the top + bottom groups
-          (bg-black/45 over the panel's bg-black/20 base). The middle section that holds
-          the inner prompt box keeps only the base bg-black/20, so the area where the
-          user types stays untouched. */}
-      <div className="bg-black/45 px-5 pt-5 pb-4">
+      {/* Uniform bg-black/45 across the entire panel. The inner prompt box adds no
+          fill of its own, so its white outline simply frames the same dark surface. */}
+      <div className="px-5 pt-5 pb-4">
         <div className="flex flex-wrap items-baseline justify-center gap-x-4 gap-y-2">
           <span className="font-heading text-[clamp(1.8rem,4.2vw,2.5rem)] leading-[1.08] tracking-tight text-ploy-neutral-inverse-50">
             Hatch your
@@ -275,7 +273,7 @@ function HatchChatbox() {
 
       {/* Inner prompt box — stays at the panel base bg-black/20 (untouched) */}
       <div className="px-5 py-4">
-        <div className="rounded-xl border border-white/10 bg-black/45 p-4">
+        <div className="rounded-xl border border-white/10 p-4">
           <div className="flex gap-3">
             <OwlAvatar />
             <textarea
@@ -291,7 +289,7 @@ function HatchChatbox() {
       </div>
 
       {/* Bottom dark group: action buttons + Hatch submit (right of the "..." button) */}
-      <div className="flex flex-nowrap items-center gap-2 bg-black/45 px-5 pb-5 pt-4">
+      <div className="flex flex-nowrap items-center gap-2 px-5 pb-5 pt-4">
         {HATCH_ACTIONS.map(({ label, icon: Icon }) => (
           <GlassLink
             key={label}

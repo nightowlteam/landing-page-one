@@ -233,8 +233,8 @@ function HatchChatbox() {
           Hatch your
         </span>
         <img
-          src="/nightowl-wordmark.svg"
-          alt="Nightowl"
+          src="/nightowl-ai-wordmark.svg"
+          alt="Nightowl AI"
           className="h-[clamp(1.4rem,3.3vw,1.95rem)] w-auto"
         />
       </div>

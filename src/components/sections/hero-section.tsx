@@ -275,7 +275,7 @@ function HatchChatbox() {
 
       {/* Inner prompt box — stays at the panel base bg-black/20 (untouched) */}
       <div className="px-5 py-4">
-        <div className="rounded-xl border border-white/10 p-4">
+        <div className="rounded-xl border border-white/10 bg-black/45 p-4">
           <div className="flex gap-3">
             <OwlAvatar />
             <textarea

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, MotionConfig } from "motion/react";
 import {
   ChevronDown,
@@ -166,19 +166,49 @@ const HATCH_ACTIONS = [
 
 function OwlAvatar() {
   return (
-    <span
+    <img
+      src="/owl-logo.svg"
+      alt=""
       aria-hidden
-      className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/20 bg-black"
-    >
-      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none">
-        <circle cx="8.5" cy="11" r="3.2" stroke="currentColor" strokeWidth="1.4" className="text-ploy-neutral-inverse-50" />
-        <circle cx="15.5" cy="11" r="3.2" stroke="currentColor" strokeWidth="1.4" className="text-ploy-neutral-inverse-50" />
-        <circle cx="8.5" cy="11" r="1.1" fill="currentColor" className="text-ploy-accent-primary" />
-        <circle cx="15.5" cy="11" r="1.1" fill="currentColor" className="text-ploy-accent-primary" />
-        <path d="M9.5 7.2 11 9M14.5 7.2 13 9" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" className="text-ploy-neutral-inverse-50" />
-      </svg>
-    </span>
+      className="h-9 w-9 shrink-0"
+    />
   );
+}
+
+const TYPE_WORDS = ["marketing", "coding", "analyst work", "architecture", "more"];
+
+/** Typewriter that types and deletes each word in sequence, looping forever. */
+function useTypewriter(words: string[]) {
+  const [text, setText] = useState("");
+  useEffect(() => {
+    let wordIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+    let timeout: ReturnType<typeof setTimeout>;
+    const tick = () => {
+      const word = words[wordIndex];
+      if (!deleting) {
+        charIndex++;
+        setText(word.slice(0, charIndex));
+        if (charIndex === word.length) {
+          deleting = true;
+          timeout = setTimeout(tick, 1500);
+          return;
+        }
+      } else {
+        charIndex--;
+        setText(word.slice(0, charIndex));
+        if (charIndex === 0) {
+          deleting = false;
+          wordIndex = (wordIndex + 1) % words.length;
+        }
+      }
+      timeout = setTimeout(tick, deleting ? 55 : 110);
+    };
+    timeout = setTimeout(tick, 500);
+    return () => clearTimeout(timeout);
+  }, [words]);
+  return text;
 }
 
 /**
@@ -189,6 +219,7 @@ function OwlAvatar() {
 function HatchChatbox() {
   const [value, setValue] = useState("");
   const [activeModel, setActiveModel] = useState("Claude");
+  const typed = useTypewriter(TYPE_WORDS);
 
   return (
     <form
@@ -196,9 +227,9 @@ function HatchChatbox() {
         e.preventDefault();
         setValue("");
       }}
-      className="absolute left-1/2 top-[33vh] z-30 w-[calc(100%-3rem)] max-w-2xl -translate-x-1/2 rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+      className="absolute left-1/2 top-[33vh] z-30 w-[calc(100%-3rem)] max-w-4xl -translate-x-1/2 rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
     >
-      <p className="mb-4 text-center font-accent text-[0.95rem] uppercase tracking-[0.2em] text-ploy-neutral-inverse-50">
+      <p className="mb-4 text-center font-accent text-[clamp(1.8rem,4.2vw,2.5rem)] leading-[1.08] uppercase tracking-[0.06em] text-ploy-neutral-inverse-50">
         Hatch Your Nightowl
       </p>
 
@@ -230,26 +261,25 @@ function HatchChatbox() {
           type="text"
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          placeholder="What should your Nightowls do today?"
-          aria-label="What should your Nightowls do today?"
+          placeholder={`How can your Nightowl agent help you today? ${typed}`}
+          aria-label="How can your Nightowl agent help you today?"
           className="flex-1 bg-transparent font-body text-base text-ploy-neutral-inverse-50 placeholder:text-ploy-neutral-inverse-400 focus:outline-none"
         />
         <button
           type="submit"
-          aria-label="Send"
-          className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-ploy-accent-primary text-black transition-opacity hover:opacity-90"
+          className="shrink-0 rounded-lg bg-ploy-accent-primary px-4 py-2 font-mono text-[0.72rem] uppercase tracking-[0.15em] text-black transition-opacity hover:opacity-90"
         >
-          <ArrowUp className="h-4 w-4" strokeWidth={2} />
+          Hatch
         </button>
       </div>
 
-      {/* Action buttons */}
-      <div className="mt-5 flex flex-wrap items-center gap-2">
+      {/* Action buttons — single row */}
+      <div className="mt-5 flex flex-nowrap items-center gap-2">
         {HATCH_ACTIONS.map(({ label, icon: Icon }) => (
           <button
             key={label}
             type="button"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-black/30 px-3 py-1.5 font-body text-[0.8rem] text-ploy-neutral-inverse-200 transition-colors hover:border-white/25 hover:text-ploy-neutral-inverse-50"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/10 bg-black/30 px-2.5 py-1.5 font-body text-[0.78rem] whitespace-nowrap text-ploy-neutral-inverse-200 transition-colors hover:border-white/25 hover:text-ploy-neutral-inverse-50"
           >
             <Icon className="h-3.5 w-3.5" strokeWidth={1.75} />
             {label}

@@ -193,7 +193,7 @@ function HatchChatbox() {
         e.preventDefault();
         setValue("");
       }}
-      className="mt-[30vh] w-full max-w-xl rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+      className="mt-[16vh] w-full max-w-2xl rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
     >
       <p className="mb-4 text-center font-accent text-[0.95rem] uppercase tracking-[0.2em] text-ploy-neutral-inverse-50">
         Hatch Your Nightowl

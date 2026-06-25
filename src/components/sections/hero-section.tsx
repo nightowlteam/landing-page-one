@@ -273,7 +273,7 @@ function HatchChatbox() {
       </div>
 
       {/* Bottom dark group: model selectors + action buttons inline, then Hatch submit */}
-      <div className="flex items-center gap-2 px-5 pb-5 pt-4">
+      <div className="flex items-stretch gap-2 px-5 pb-5 pt-4">
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
         <GlassLink
           as="button"
@@ -361,7 +361,7 @@ function HatchChatbox() {
           type="submit"
           surface
           sheenSize={90}
-          className="shrink-0 rounded-lg bg-ploy-accent-primary/40 px-5 py-[0.7rem] font-heading font-bold text-[1.05rem] uppercase tracking-[0.12em] text-ploy-neutral-inverse-50 hover:bg-ploy-accent-primary/55"
+          className="shrink-0 self-stretch rounded-lg bg-ploy-accent-primary/40 px-5 font-heading font-bold text-[1.05rem] uppercase tracking-[0.12em] text-ploy-neutral-inverse-50 hover:bg-ploy-accent-primary/55"
         >
           Hatch
         </GlassLink>

@@ -20,8 +20,16 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   return (
-    <header className="fixed z-[1000] top-0 inset-x-0 border-b border-white/10 bg-black/50 backdrop-blur-xl">
-      <div className="max-w-screen-xl mx-auto px-6 h-16 flex items-center justify-between">
+    <header className="fixed z-[1000] top-0 inset-x-0 border-b border-white/10">
+      {/* Frosted backdrop lives on its own layer BEHIND the content. Putting backdrop-blur
+          on the header itself rasterizes its children (the wordmark) into the blurred
+          compositing layer, which softens curved/diagonal glyphs (the O and W) on Chrome.
+          Isolating it here keeps the same glass effect while the logo/nav paint crisp. */}
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-black/50 backdrop-blur-xl"
+      />
+      <div className="relative max-w-screen-xl mx-auto px-6 h-16 flex items-center justify-between">
         <a href="/" aria-label="Nightowl AI" className="flex items-center shrink-0">
           <NightowlWordmark className="h-5 w-auto overflow-visible" />
         </a>

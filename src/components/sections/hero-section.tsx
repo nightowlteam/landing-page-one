@@ -230,7 +230,10 @@ function HatchChatbox() {
       }}
       className="absolute left-0 right-0 mx-auto top-[31vh] z-30 w-[calc(100%-3rem)] max-w-4xl rounded-2xl border border-white/10 bg-black/20 p-5"
     >
-      <div className="mb-6 flex flex-wrap items-baseline justify-center gap-x-4 gap-y-2">
+      {/* Darker fill behind the title only (extended to the panel's top edges with
+          matching rounded corners). The panel stays bg-black/20 everywhere else, so the
+          transparent inner "How can your" frame is unaffected. */}
+      <div className="-mx-5 -mt-5 mb-6 flex flex-wrap items-baseline justify-center gap-x-4 gap-y-2 rounded-t-2xl bg-black/35 px-5 pt-5 pb-4">
         <span className="font-heading text-[clamp(1.8rem,4.2vw,2.5rem)] leading-[1.08] tracking-tight text-ploy-neutral-inverse-50">
           Hatch your
         </span>

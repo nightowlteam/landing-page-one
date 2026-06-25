@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { motion, MotionConfig } from "motion/react";
 import {
   ChevronDown,
-  ArrowUp,
   Zap,
   Send,
   Image as ImageIcon,

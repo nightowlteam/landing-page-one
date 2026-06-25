@@ -241,7 +241,7 @@ function HatchChatbox() {
     >
       {/* Uniform bg-black/45 across the entire panel. The inner prompt box adds no
           fill of its own, so its white outline simply frames the same dark surface. */}
-      <div className="px-5 pt-5 pb-4">
+      <div className="bg-black/85 px-5 pt-5 pb-4">
         <div className="flex flex-wrap items-baseline justify-center gap-x-4 gap-y-2">
           <span className="font-heading text-[clamp(1.8rem,4.2vw,2.5rem)] leading-[1.08] tracking-tight text-ploy-neutral-inverse-50">
             Hatch your
@@ -254,9 +254,6 @@ function HatchChatbox() {
             className="relative top-[1px] h-[clamp(1.26rem,2.94vw,1.75rem)] w-auto"
           />
         </div>
-        <p className="mt-3 text-center font-body text-base text-ploy-neutral-inverse-400">
-          Nightowls are AI agents that get real work done for you.
-        </p>
       </div>
 
       {/* Inner prompt box — stays at the panel base bg-black/20 (untouched) */}
@@ -275,6 +272,12 @@ function HatchChatbox() {
           </div>
         </div>
       </div>
+
+      {/* Subtitle below the prompt box, left-aligned with the "O" in OWL OPTIMIZED
+          (panel px-5 = 1.25rem + button px-2.5 = 0.625rem → 1.875rem). */}
+      <p className="pl-[1.875rem] pr-5 pb-1 text-left font-body text-base text-ploy-neutral-inverse-400">
+        Nightowls are AI agents that get real work done for you.
+      </p>
 
       {/* Bottom dark group: model selectors + action buttons inline, then Hatch submit */}
       <div className="flex items-stretch gap-2 px-5 pb-5 pt-4">

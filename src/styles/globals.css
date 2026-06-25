@@ -1233,13 +1233,13 @@ html {
 
 /* HATCH button: bright magenta wave sweeping across the dark base at rest */
 .hatch-wave {
-  background-color: var(--ploy-accent-primary-700);
+  background-color: var(--ploy-accent-primary);
   background-image: linear-gradient(
     100deg,
     transparent 0%,
     transparent 30%,
-    color-mix(in oklch, var(--ploy-accent-primary) 95%, white 12%) 48%,
-    color-mix(in oklch, var(--ploy-accent-primary) 95%, white 12%) 52%,
+    var(--ploy-accent-primary-700) 48%,
+    var(--ploy-accent-primary-700) 52%,
     transparent 70%,
     transparent 100%
   );

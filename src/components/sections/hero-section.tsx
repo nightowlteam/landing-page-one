@@ -11,6 +11,7 @@ import {
   MoreHorizontal,
 } from "lucide-react";
 import { GlassLink } from "@/components/ui/glass-link";
+import NightowlAiWordmark from "../svgs/nightowl-ai-wordmark";
 
 /**
  * @ployComponent
@@ -232,16 +233,7 @@ function HatchChatbox() {
         <span className="font-heading text-[clamp(1.8rem,4.2vw,2.5rem)] leading-[1.08] tracking-tight text-ploy-neutral-inverse-50">
           Hatch your
         </span>
-        <img
-          src="/nightowl-ai-wordmark.svg"
-          alt="Nightowl AI"
-          style={{
-            width: "100%",
-            height: "auto",
-            maxWidth: "370px",
-            imageRendering: "crisp-edges",
-          }}
-        />
+        <NightowlAiWordmark className="h-[clamp(1.4rem,3.3vw,1.95rem)] w-auto" />
       </div>
 
       {/* Model pills */}

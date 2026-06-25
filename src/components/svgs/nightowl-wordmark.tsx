@@ -48,6 +48,12 @@ export default function NightowlWordmark({ className }: NightowlWordmarkProps) {
   const pathRefs = useRef<Array<SVGPathElement | null>>([]);
   const centersRef = useRef<Array<{ x: number; y: number }>>([]);
   const [lit, setLit] = useState<boolean[]>(() => PATHS.map(() => false));
+  // Whether the filter transition is currently mounted for a glyph. True while a glyph is
+  // lit or fading out; cleared on transition-end. At rest it's false so NO `filter`
+  // transition is declared — which stops Chrome from pre-promoting the path into a GPU
+  // layer that it rasterizes at 1x and upscales (the cause of the blurry O/W on HiDPI
+  // Chrome). Safari never pre-promotes, which is why it always looked sharp.
+  const [glowing, setGlowing] = useState<boolean[]>(() => PATHS.map(() => false));
 
   // Measure each glyph's center in viewBox coordinates once mounted.
   useLayoutEffect(() => {
@@ -84,10 +90,40 @@ export default function NightowlWordmark({ className }: NightowlWordmarkProps) {
       }
       return changed ? next : prev;
     });
+    // Mount the filter transition for any glyph that's about to light.
+    setGlowing((prev) => {
+      let changed = false;
+      const next = prev.slice();
+      for (let i = 0; i < centersRef.current.length; i++) {
+        const c = centersRef.current[i];
+        const dx = c.x - px;
+        const dy = c.y - py;
+        if (dx * dx + dy * dy <= LIGHT_RADIUS * LIGHT_RADIUS && !next[i]) {
+          next[i] = true;
+          changed = true;
+        }
+      }
+      return changed ? next : prev;
+    });
   }
 
   function handlePointerLeave() {
     setLit((prev) => (prev.some(Boolean) ? prev.map(() => false) : prev));
+  }
+
+  // After a glyph finishes fading out, drop its filter transition so the path returns to a
+  // plain, un-composited vector — crisp again, matching Safari.
+  function handleTransitionEnd(
+    e: React.TransitionEvent<SVGPathElement>,
+    i: number,
+  ) {
+    if (e.propertyName !== "filter") return;
+    setGlowing((prev) => {
+      if (lit[i] || !prev[i]) return prev;
+      const next = prev.slice();
+      next[i] = false;
+      return next;
+    });
   }
 
   return (
@@ -112,13 +148,17 @@ export default function NightowlWordmark({ className }: NightowlWordmarkProps) {
               pathRefs.current[i] = el;
             }}
             d={d}
+            onTransitionEnd={(e) => handleTransitionEnd(e, i)}
             style={{
               fill: isLit ? color : "#ffffff",
               filter: isLit ? glowFilter(color) : "none",
-              // Lingering fade: glow eases out slowly after the pointer moves on.
-              // shapeRendering="geometricPrecision" on the <svg> keeps the at-rest mark
-              // crisp (no rasterized-layer fuzz on the busy W) without altering this fade.
-              transition: "fill 700ms ease-out, filter 700ms ease-out",
+              // Filter transition is mounted only while lit/fading (glowing[i]). At rest only
+              // `fill` transitions — fill changes don't create a compositing layer — so the
+              // path stays crisp live vector on Chrome. The ~700ms lingering glow fade is
+              // unchanged: it runs while glowing[i] is true, then self-clears on end.
+              transition: glowing[i]
+                ? "fill 700ms ease-out, filter 700ms ease-out"
+                : "fill 700ms ease-out",
             }}
           />
         );

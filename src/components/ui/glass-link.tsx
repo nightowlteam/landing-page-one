@@ -2,7 +2,10 @@ import {
   useRef,
   useState,
   type AnchorHTMLAttributes,
+  type ButtonHTMLAttributes,
+  type ElementType,
   type MouseEvent,
+  type Ref,
   type ReactNode,
 } from "react";
 import { cn } from "@/lib/utils";
@@ -13,10 +16,15 @@ import { cn } from "@/lib/utils";
  * @ployComponentType component
  * @ployComponentPattern button
  * @ployComponentStatus stable
- * @ployComponentDescription Interactive glassmorphism anchor used across the cinematic Nightowl site for nav links, CTAs, and social-icon buttons. Renders the caller's own typography/border/radius/padding via `className`, then layers two decorative (aria-hidden) effects: a frosted glass fill (backdrop-blur, white tint, inset top highlight + soft drop shadow, hairline border) and a cursor-following neon-magenta radial sheen driven by --mx/--my custom props. Set `surface` to show the glass pill at rest so the element reads as a tactile button (Apple-style) and gently lifts (-translate-y) + brightens on hover; leave it off for hover-only reveal. On press it scales down and shifts the glass border to the neon-magenta accent for a tactile click reaction. Glass/sheen layers use rounded-[inherit] so they match any radius. Tune the sheen radius with `sheenSize` (px). Keyboard/SR-safe; the effect layers are purely decorative.
+ * @ployComponentDescription Interactive glassmorphism control used across the cinematic Nightowl site for nav links, CTAs, social-icon buttons, and (via `as="button"`) real form buttons like the hero chatbox pills/actions/submit. Polymorphic: renders an `<a>` by default or a `<button>` when `as="button"` (pass `type`/`onClick` as usual). Renders the caller's own typography/border/radius/padding via `className`, then layers two decorative (aria-hidden) effects: a frosted glass fill (backdrop-blur, white tint, inset top highlight + soft drop shadow, hairline border) and a cursor-following neon-magenta radial sheen driven by --mx/--my custom props. Set `surface` to show the glass pill at rest so the element reads as a tactile button (Apple-style) and gently lifts (-translate-y) + brightens on hover; leave it off for hover-only reveal. On press it scales down and shifts the glass border to the neon-magenta accent for a tactile click reaction. Glass/sheen layers use rounded-[inherit] so they match any radius. Tune the sheen radius with `sheenSize` (px). Keyboard/SR-safe; the effect layers are purely decorative.
  */
-interface GlassLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
+interface GlassLinkProps
+  extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "type"> {
   children: ReactNode;
+  /** Render as an anchor (default) or a real button (for forms / onClick). */
+  as?: "a" | "button";
+  /** Button type when `as="button"`. */
+  type?: ButtonHTMLAttributes<HTMLButtonElement>["type"];
   /** Radius of the cursor-following sheen in px. Default 140. */
   sheenSize?: number;
   /**
@@ -33,12 +41,13 @@ export function GlassLink({
   children,
   sheenSize = 140,
   surface = false,
+  as = "a",
   ...rest
 }: GlassLinkProps) {
-  const ref = useRef<HTMLAnchorElement>(null);
+  const ref = useRef<HTMLElement>(null);
   const [pressed, setPressed] = useState(false);
 
-  function handleMove(e: MouseEvent<HTMLAnchorElement>) {
+  function handleMove(e: MouseEvent<HTMLElement>) {
     const el = ref.current;
     if (!el) return;
     const r = el.getBoundingClientRect();
@@ -46,9 +55,11 @@ export function GlassLink({
     el.style.setProperty("--my", `${e.clientY - r.top}px`);
   }
 
+  const Tag = as as ElementType;
+
   return (
-    <a
-      ref={ref}
+    <Tag
+      ref={ref as Ref<HTMLElement>}
       {...rest}
       onMouseMove={handleMove}
       onMouseDown={() => setPressed(true)}

@@ -255,7 +255,7 @@ function HatchChatbox() {
               src="/nightowl-paint-stroke.png"
               alt=""
               aria-hidden
-              className="pointer-events-none absolute left-1/2 top-1/2 -z-10 w-[118%] max-w-none -translate-x-1/2 -translate-y-1/2 select-none"
+              className="pointer-events-none absolute left-1/2 top-1/2 -z-10 w-[118%] max-w-none -translate-x-1/2 -translate-y-1/2 -scale-x-100 select-none"
             />
             <img
               src="/nightowl-wordmark.png"

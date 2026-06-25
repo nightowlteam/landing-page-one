@@ -70,7 +70,13 @@ export default function Navbar() {
             surface
             className="font-mono text-[0.78rem] uppercase tracking-[0.16em] text-ploy-neutral-inverse-50 rounded-lg px-4 py-2 hover:text-ploy-accent-primary"
           >
-            Request Access
+            Login / Sign up
+          </GlassLink>
+          <GlassLink
+            href="#hero"
+            className="bg-ploy-accent-primary text-black font-bold font-mono text-[0.78rem] uppercase tracking-[0.16em] rounded-lg px-4 py-2 hover:opacity-90"
+          >
+            Hatch
           </GlassLink>
           <span
             aria-hidden

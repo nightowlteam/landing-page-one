@@ -237,7 +237,7 @@ function HatchChatbox() {
         e.preventDefault();
         setValue("");
       }}
-      className="absolute left-0 right-0 mx-auto top-[31vh] z-30 w-[calc(100%-3rem)] max-w-4xl overflow-hidden rounded-2xl border border-white/10 bg-black/45"
+      className="absolute left-0 right-0 mx-auto top-[26vh] z-30 w-[calc(100%-3rem)] max-w-4xl overflow-hidden rounded-2xl border border-white/10 bg-black/45"
     >
       {/* Uniform bg-black/45 across the entire panel. The inner prompt box adds no
           fill of its own, so its white outline simply frames the same dark surface. */}
@@ -254,6 +254,9 @@ function HatchChatbox() {
             className="relative top-[1px] h-[clamp(1.26rem,2.94vw,1.75rem)] w-auto"
           />
         </div>
+        <p className="mt-3 mb-5 text-center font-body text-base text-ploy-neutral-inverse-400">
+          Nightowls are AI agents that get real work done for you.
+        </p>
       </div>
 
       {/* Inner prompt box — stays at the panel base bg-black/20 (untouched) */}

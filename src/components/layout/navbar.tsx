@@ -29,8 +29,8 @@ export default function Navbar() {
         aria-hidden
         className="absolute inset-0 -z-10 bg-black/50 backdrop-blur-xl"
       />
-      <div className="relative max-w-screen-xl mx-auto px-6 h-16 flex items-center justify-between">
-        <a href="/" aria-label="Nightowl AI" className="flex items-center shrink-0">
+      <div className="relative w-[calc(100%-3rem)] max-w-4xl mx-auto h-16 flex items-center justify-between">
+        <a href="/" aria-label="Nightowl AI" className="absolute right-full top-1/2 -translate-y-1/2 pr-3 flex items-center shrink-0">
           <NightowlWordmark className="h-5 w-auto overflow-visible" />
         </a>
 
@@ -48,7 +48,7 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-4">
+        <div className="absolute left-full top-1/2 -translate-y-1/2 pl-3 flex items-center gap-4">
           <div className="hidden sm:flex items-center gap-1.5">
             <GlassLink
               href="https://x.com/nightowlai_"

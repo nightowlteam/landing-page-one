@@ -1,6 +1,16 @@
 import { useState } from "react";
 import { motion, MotionConfig } from "motion/react";
-import { ChevronDown, ArrowUp } from "lucide-react";
+import {
+  ChevronDown,
+  ArrowUp,
+  Zap,
+  Send,
+  Image as ImageIcon,
+  Video,
+  Search,
+  Building2,
+  MoreHorizontal,
+} from "lucide-react";
 import { GlassLink } from "@/components/ui/glass-link";
 
 /**
@@ -140,12 +150,36 @@ export default function HeroSection({
   );
 }
 
+const HATCH_MODELS = ["Claude", "ChatGPT", "Midjourney", "Perplexity", "Gemini"];
+
+const HATCH_ACTIONS = [
+  { label: "Launch Agent", icon: Zap },
+  { label: "Delegate Task", icon: Send },
+  { label: "Create Image", icon: ImageIcon },
+  { label: "Create Video", icon: Video },
+  { label: "Research", icon: Search },
+  { label: "New Org", icon: Building2 },
+];
+
+function OwlAvatar() {
+  return (
+    <span
+      aria-hidden
+      className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/20 bg-black"
+    >
+      <ChevronDown className="h-4 w-4 text-ploy-neutral-inverse-50" strokeWidth={2.5} />
+    </span>
+  );
+}
+
 /**
  * Visual-only AI chatbox for the hero. Typeable but not wired to any backend —
- * submitting clears the field. Glassmorphism panel matching the site's accent system.
+ * submitting clears the field; model pills and action buttons are decorative.
+ * Glassmorphism panel matching the site's accent system, floated lower over the monument.
  */
 function HatchChatbox() {
   const [value, setValue] = useState("");
+  const [activeModel, setActiveModel] = useState("Claude");
 
   return (
     <form
@@ -153,19 +187,43 @@ function HatchChatbox() {
         e.preventDefault();
         setValue("");
       }}
-      className="w-full max-w-md rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+      className="mt-[30vh] w-full max-w-xl rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
     >
-      <p className="mb-3 text-left font-mono text-[0.78rem] uppercase tracking-[0.28em] text-ploy-neutral-inverse-200">
+      <p className="mb-4 text-center font-accent text-[0.95rem] uppercase tracking-[0.2em] text-ploy-neutral-inverse-50">
         Hatch Your Nightowl
       </p>
-      <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-black/40 px-3 py-2 focus-within:border-ploy-accent-primary/60 transition-colors">
+
+      {/* Model pills */}
+      <div className="mb-4 flex flex-wrap items-center justify-center gap-2">
+        {HATCH_MODELS.map((model) => {
+          const active = model === activeModel;
+          return (
+            <button
+              key={model}
+              type="button"
+              onClick={() => setActiveModel(model)}
+              className={`rounded-full border px-3 py-1 font-mono text-[0.7rem] tracking-[0.05em] transition-colors ${
+                active
+                  ? "border-ploy-accent-primary/70 text-ploy-accent-primary"
+                  : "border-white/10 text-ploy-neutral-inverse-300 hover:border-white/25"
+              }`}
+            >
+              {model}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Input row */}
+      <div className="flex items-center gap-3">
+        <OwlAvatar />
         <input
           type="text"
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          placeholder="Describe the agent you want to build…"
-          aria-label="Describe the agent you want to build"
-          className="flex-1 bg-transparent font-body text-sm text-ploy-neutral-inverse-50 placeholder:text-ploy-neutral-inverse-400 focus:outline-none"
+          placeholder="What should your Nightowls do today?"
+          aria-label="What should your Nightowls do today?"
+          className="flex-1 bg-transparent font-body text-base text-ploy-neutral-inverse-50 placeholder:text-ploy-neutral-inverse-400 focus:outline-none"
         />
         <button
           type="submit"
@@ -173,6 +231,27 @@ function HatchChatbox() {
           className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-ploy-accent-primary text-black transition-opacity hover:opacity-90"
         >
           <ArrowUp className="h-4 w-4" strokeWidth={2} />
+        </button>
+      </div>
+
+      {/* Action buttons */}
+      <div className="mt-5 flex flex-wrap items-center gap-2">
+        {HATCH_ACTIONS.map(({ label, icon: Icon }) => (
+          <button
+            key={label}
+            type="button"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-black/30 px-3 py-1.5 font-body text-[0.8rem] text-ploy-neutral-inverse-200 transition-colors hover:border-white/25 hover:text-ploy-neutral-inverse-50"
+          >
+            <Icon className="h-3.5 w-3.5" strokeWidth={1.75} />
+            {label}
+          </button>
+        ))}
+        <button
+          type="button"
+          aria-label="More"
+          className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-white/10 bg-black/30 text-ploy-neutral-inverse-200 transition-colors hover:border-white/25 hover:text-ploy-neutral-inverse-50"
+        >
+          <MoreHorizontal className="h-4 w-4" strokeWidth={1.75} />
         </button>
       </div>
     </form>

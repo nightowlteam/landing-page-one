@@ -242,7 +242,7 @@ function HatchChatbox() {
       {/* Uniform bg-black/45 across the entire panel. The inner prompt box adds no
           fill of its own, so its white outline simply frames the same dark surface. */}
       <div className="flex justify-center px-5 pt-5 pb-4">
-        <div className="inline-flex flex-wrap items-baseline justify-center gap-x-4 gap-y-2">
+        <div className="inline-flex flex-wrap items-baseline justify-center gap-x-1 gap-y-2">
           <span className="font-heading text-[clamp(1.8rem,4.2vw,2.5rem)] leading-[1.08] tracking-tight text-ploy-neutral-inverse-50">
             Hatch your
           </span>
@@ -250,7 +250,7 @@ function HatchChatbox() {
               font-size), tied to the same responsive clamp so it tracks the text. */}
           {/* Real magenta paint-brush stroke (transparent PNG) sits behind the
               wordmark — no tilt, no CSS gradient fake. */}
-          <span className="group relative inline-flex items-center px-4 py-1.5">
+          <span className="group relative inline-flex items-center px-2 py-1.5">
             <img
               src="/nightowl-paint-stroke.png"
               alt=""

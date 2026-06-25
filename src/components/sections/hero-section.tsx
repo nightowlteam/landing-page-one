@@ -228,7 +228,7 @@ function HatchChatbox() {
       }}
       className="absolute left-1/2 top-[33vh] z-30 w-[calc(100%-3rem)] max-w-4xl -translate-x-1/2 rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
     >
-      <p className="mb-9 text-center font-accent text-[clamp(1.8rem,4.2vw,2.5rem)] leading-[1.08] uppercase tracking-[0.06em] text-ploy-neutral-inverse-50">
+      <p className="mb-14 text-center font-accent text-[clamp(1.8rem,4.2vw,2.5rem)] leading-[1.08] uppercase tracking-[0.06em] text-ploy-neutral-inverse-50">
         Hatch Your Nightowl
       </p>
 
@@ -266,7 +266,7 @@ function HatchChatbox() {
         />
         <button
           type="submit"
-          className="shrink-0 rounded-lg bg-ploy-accent-primary px-4 py-2 font-mono text-[0.72rem] uppercase tracking-[0.15em] text-black transition-opacity hover:opacity-90"
+          className="shrink-0 rounded-lg bg-ploy-accent-primary px-4 py-2 font-accent font-bold text-[0.72rem] uppercase tracking-[0.15em] text-black transition-opacity hover:opacity-90"
         >
           Hatch
         </button>

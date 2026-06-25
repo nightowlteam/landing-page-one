@@ -115,13 +115,10 @@ export default function NightowlWordmark({ className }: NightowlWordmarkProps) {
             style={{
               fill: isLit ? color : "#ffffff",
               filter: isLit ? glowFilter(color) : "none",
-              // Only declare the filter transition while lit (or fading out). At rest the
-              // path carries no persistent filter transition, so Chrome keeps it as live
-              // vector instead of promoting it to a rasterized compositing layer (which is
-              // what blurs/pixelates the busy W glyph on fractional pixel offsets).
-              transition: isLit
-                ? "fill 700ms ease-out, filter 700ms ease-out"
-                : "fill 700ms ease-out",
+              // Lingering fade: glow eases out slowly after the pointer moves on.
+              // shapeRendering="geometricPrecision" on the <svg> keeps the at-rest mark
+              // crisp (no rasterized-layer fuzz on the busy W) without altering this fade.
+              transition: "fill 700ms ease-out, filter 700ms ease-out",
             }}
           />
         );

@@ -263,15 +263,19 @@ function HatchChatbox() {
               className="relative top-[1px] h-[clamp(1.26rem,2.94vw,1.75rem)] w-auto"
             />
             {/* Glassmorphism explainer popup, revealed on hover */}
+            {/* pl-4 is a transparent hover bridge so the cursor can cross from the
+                wordmark onto the card without leaving the group and closing it. */}
             <span
               role="tooltip"
-              className="pointer-events-none absolute left-full top-1/2 z-50 ml-4 w-[min(22rem,82vw)] -translate-y-1/2 translate-x-2 scale-95 rounded-2xl border border-white/15 bg-white/[0.07] p-4 text-left opacity-0 shadow-[0_8px_40px_-8px_rgba(0,0,0,0.7),inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-blur-2xl transition-all duration-300 ease-out group-hover:translate-x-0 group-hover:scale-100 group-hover:opacity-100"
+              className="pointer-events-none absolute left-full top-1/2 z-50 w-[min(23rem,84vw)] -translate-y-1/2 translate-x-2 scale-95 pl-4 opacity-0 transition-all duration-300 ease-out group-hover:pointer-events-auto group-hover:translate-x-0 group-hover:scale-100 group-hover:opacity-100"
             >
-              <span className="block font-body text-[0.82rem] font-normal normal-case leading-relaxed tracking-normal text-ploy-neutral-inverse-200">
-                <span className="font-semibold text-ploy-accent-primary">Nightowls</span>{" "}
-                are AI agents that get real work done for you. Wise agents that
-                spend wisely and work in teams. Build or hire within Nightowl OS.
-                They&rsquo;ll keep running on the heartbeat you set.
+              <span className="block rounded-2xl border border-white/15 bg-white/[0.07] p-4 text-left shadow-[0_8px_40px_-8px_rgba(0,0,0,0.7),inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-blur-2xl">
+                <span className="block font-body text-[0.82rem] font-normal normal-case leading-relaxed tracking-normal text-ploy-neutral-inverse-200">
+                  <span className="font-semibold text-ploy-accent-primary">Nightowls</span>{" "}
+                  are AI agents that get real work done for you. Wise agents that
+                  spend wisely and work in teams. Build or hire within Nightowl OS.
+                  They&rsquo;ll keep running on the heartbeat you set.
+                </span>
               </span>
             </span>
           </span>

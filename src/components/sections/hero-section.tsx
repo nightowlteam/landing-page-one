@@ -235,7 +235,12 @@ function HatchChatbox() {
         <img
           src="/nightowl-ai-wordmark.svg"
           alt="Nightowl AI"
-          className="h-[clamp(1.4rem,3.3vw,1.95rem)] w-auto"
+          style={{
+            width: "100%",
+            height: "auto",
+            maxWidth: "370px",
+            imageRendering: "crisp-edges",
+          }}
         />
       </div>
 

@@ -48,7 +48,7 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="absolute left-full top-1/2 -translate-y-1/2 pl-3 flex items-center gap-4">
+        <div className="absolute left-full top-1/2 w-max -translate-y-1/2 pl-3 flex items-center gap-4">
           <div className="hidden sm:flex items-center gap-1.5">
             <GlassLink
               href="https://x.com/nightowlai_"

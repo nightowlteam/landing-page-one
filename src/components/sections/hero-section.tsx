@@ -234,10 +234,12 @@ function HatchChatbox() {
         <span className="font-heading text-[clamp(1.8rem,4.2vw,2.5rem)] leading-[1.08] tracking-tight text-ploy-neutral-inverse-50">
           Hatch your
         </span>
+        {/* Height = cap-height of the Satoshi "H" in "Hatch" (~0.7 of the heading
+            font-size), tied to the same responsive clamp so it tracks the text. */}
         <img
-          src="/nightowl-ai-wordmark.png"
-          alt="Nightowl AI"
-          className="h-[38px] w-auto"
+          src="/nightowl-wordmark.png"
+          alt="Nightowl"
+          className="h-[clamp(1.26rem,2.94vw,1.75rem)] w-auto"
         />
       </div>
 

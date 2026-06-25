@@ -299,11 +299,6 @@ function HatchChatbox() {
         </div>
       </div>
 
-      {/* Subtitle below the prompt box, left-aligned with the "O" in OWL OPTIMIZED
-          (panel px-5 = 1.25rem + button px-2.5 = 0.625rem → 1.875rem). */}
-      <p className="pl-[1.875rem] pr-5 pb-1 text-left font-body text-base text-ploy-neutral-inverse-400">
-        Nightowls are AI agents that get real work done for you.
-      </p>
 
       {/* Bottom dark group: model selectors + action buttons inline, then Hatch submit */}
       <div className="flex items-stretch gap-2 px-5 pb-5 pt-4">

@@ -265,7 +265,7 @@ function HatchChatbox() {
             {/* Glassmorphism explainer popup, revealed on hover */}
             <span
               role="tooltip"
-              className="pointer-events-none absolute left-1/2 top-full z-40 mt-3 w-[min(20rem,80vw)] -translate-x-1/2 translate-y-1 scale-95 rounded-2xl border border-white/15 bg-white/[0.07] p-4 text-left opacity-0 shadow-[0_8px_40px_-8px_rgba(0,0,0,0.7),inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-blur-2xl transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100"
+              className="pointer-events-none absolute left-full top-1/2 z-40 ml-3 w-[min(20rem,80vw)] -translate-y-1/2 translate-x-1 scale-95 rounded-2xl border border-white/15 bg-white/[0.07] p-4 text-left opacity-0 shadow-[0_8px_40px_-8px_rgba(0,0,0,0.7),inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-blur-2xl transition-all duration-300 ease-out group-hover:translate-x-0 group-hover:scale-100 group-hover:opacity-100"
             >
               <span className="block font-body text-[0.82rem] font-normal normal-case leading-relaxed tracking-normal text-ploy-neutral-inverse-200">
                 <span className="font-semibold text-ploy-accent-primary">Nightowls</span>{" "}

@@ -401,7 +401,7 @@ function HatchChatbox() {
           type="submit"
           surface
           sheenSize={90}
-          className="shrink-0 self-stretch rounded-lg bg-ploy-accent-primary/80 px-5 font-heading font-bold text-[1.05rem] uppercase tracking-[0.12em] text-white transition-colors hover:bg-ploy-accent-primary"
+          className="shrink-0 self-stretch rounded-lg bg-[#47FFFF]/80 px-5 font-heading font-bold text-[1.05rem] uppercase tracking-[0.12em] text-black transition-colors hover:bg-[#47FFFF]"
         >
           Hatch
         </GlassLink>

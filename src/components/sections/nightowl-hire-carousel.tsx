@@ -1,0 +1,158 @@
+import { useRef, useState } from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import type { Swiper as SwiperClass } from "swiper";
+import { EffectCoverflow, Autoplay, Keyboard, A11y } from "swiper/modules";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { GlassLink } from "@/components/ui/glass-link";
+
+import "swiper/css";
+import "swiper/css/effect-coverflow";
+
+/**
+ * @ployComponent
+ * @ployComponentId nightowl-hire-carousel
+ * @ployComponentType section
+ * @ployComponentPattern carousel
+ * @ployComponentStatus stable
+ * @ployComponentDescription Above-the-fold "hire a Nightowl" coverflow carousel for the Nightowl AI hero. Uses Swiper (EffectCoverflow + Autoplay + Keyboard + A11y) to fan a set of business-dressed owl avatars (each with sunglasses + a job title) in a center-focused 3D coverflow: the active owl is large and centered, neighbours scale/recede, side slides are clickable to select, and it auto-advances (~4s, pauses on hover). Custom glass-outline prev/next arrows and a magenta HIRE button (brand accent) sit below, surfacing the active owl's first name. Data-driven via the NIGHTOWLS array (name/title/img) — add entries to grow the parliament. Meant to sit between the hero prompt box and the marketplace note.
+ */
+
+interface Nightowl {
+  name: string;
+  title: string;
+  img: string;
+}
+
+const IMG_BASE =
+  "https://storage.googleapis.com/ployai/29ab5b5b-8bd1-4d33-a65a-8cfe28044d4f/user/";
+
+const NIGHTOWLS: Nightowl[] = [
+  { name: "Sela Talons", title: "Sales Assistant", img: `${IMG_BASE}d8b8ac4e-ai-generated-1782968563383.png` },
+  { name: "Warren Feathers", title: "Financial Analyst", img: `${IMG_BASE}f52c04d0-ai-generated-1782968565432.png` },
+  { name: "Justice Hootley", title: "Legal Counsel", img: `${IMG_BASE}50e5d3c6-ai-generated-1782968568259.png` },
+  { name: "Marlo Plume", title: "Marketing Strategist", img: `${IMG_BASE}d3816d6e-ai-generated-1782968574849.png` },
+  { name: "Ada Nightingale", title: "Data Scientist", img: `${IMG_BASE}03ea7357-ai-generated-1782968579572.png` },
+  { name: "Etta Quill", title: "Executive Assistant", img: `${IMG_BASE}88f8419e-ai-generated-1782968601750.png` },
+  { name: "Sunny Beak", title: "Customer Support Lead", img: `${IMG_BASE}fcea1b9d-ai-generated-1782968606329.png` },
+  { name: "Talia Sourcer", title: "Recruiter", img: `${IMG_BASE}058a9fc3-ai-generated-1782968608465.png` },
+  { name: "Ledger Owlbright", title: "Accountant", img: `${IMG_BASE}3ef8d78b-ai-generated-1782968616742.png` },
+  { name: "Otto Swift", title: "Operations Manager", img: `${IMG_BASE}4aa51716-ai-generated-1782968619330.png` },
+];
+
+interface Props {
+  heading?: string;
+  owls?: Nightowl[];
+}
+
+export default function NightowlHireCarousel({
+  heading = "Hire a Nightowl",
+  owls = NIGHTOWLS,
+}: Props) {
+  const swiperRef = useRef<SwiperClass | null>(null);
+  const [active, setActive] = useState(0);
+  const activeOwl = owls[active] ?? owls[0];
+
+  return (
+    <div className="relative z-20 flex w-full flex-col items-center">
+      <div className="mb-4 flex flex-col items-center gap-1 text-center">
+        <span className="font-mono text-[0.7rem] uppercase tracking-[0.28em] text-ploy-accent-primary">
+          The Parliament
+        </span>
+        <h2 className="font-heading text-[clamp(1.1rem,2.4vw,1.5rem)] font-normal tracking-tight text-ploy-neutral-inverse-50">
+          {heading}
+        </h2>
+      </div>
+
+      <Swiper
+        modules={[EffectCoverflow, Autoplay, Keyboard, A11y]}
+        onSwiper={(s) => {
+          swiperRef.current = s;
+          setActive(s.realIndex);
+        }}
+        onSlideChange={(s) => setActive(s.realIndex)}
+        effect="coverflow"
+        grabCursor
+        centeredSlides
+        loop
+        slidesPerView="auto"
+        spaceBetween={0}
+        speed={550}
+        keyboard={{ enabled: true }}
+        autoplay={{ delay: 4000, disableOnInteraction: false, pauseOnMouseEnter: true }}
+        coverflowEffect={{
+          rotate: 0,
+          stretch: 0,
+          depth: 160,
+          modifier: 2.4,
+          scale: 0.82,
+          slideShadows: false,
+        }}
+        className="w-full !overflow-visible !py-2"
+      >
+        {owls.map((owl, i) => (
+          <SwiperSlide
+            key={owl.name}
+            className="!w-[190px] sm:!w-[208px]"
+            onClick={() => swiperRef.current?.slideToLoop(i)}
+          >
+            <div className="group relative aspect-[2/3] w-full overflow-hidden rounded-2xl border border-white/15 shadow-[0_18px_50px_-12px_rgba(0,0,0,0.85)] [.swiper-slide-active_&]:ring-1 [.swiper-slide-active_&]:ring-ploy-accent-primary/60">
+              <img
+                src={owl.img}
+                alt={`${owl.name} — ${owl.title}`}
+                draggable={false}
+                loading="lazy"
+                className="h-full w-full select-none object-cover"
+              />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent px-3 pb-3 pt-10 text-left">
+                <span className="block font-heading text-[0.95rem] font-medium leading-tight text-white">
+                  {owl.name}
+                </span>
+                <span className="mt-0.5 block font-mono text-[0.6rem] uppercase tracking-[0.16em] text-ploy-accent-primary">
+                  {owl.title}
+                </span>
+              </div>
+            </div>
+          </SwiperSlide>
+        ))}
+      </Swiper>
+
+      {/* Controls */}
+      <div className="mt-5 flex items-center gap-3">
+        <GlassLink
+          as="button"
+          type="button"
+          surface
+          sheenSize={110}
+          aria-label="Previous Nightowl"
+          onClick={() => swiperRef.current?.slidePrev()}
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-ploy-neutral-inverse-100 hover:text-white"
+        >
+          <ChevronLeft className="h-5 w-5" strokeWidth={1.5} />
+        </GlassLink>
+
+        <GlassLink
+          as="button"
+          type="button"
+          surface
+          sheenSize={130}
+          aria-label={`Hire ${activeOwl.name}, ${activeOwl.title}`}
+          className="h-10 rounded-full border border-ploy-accent-primary bg-[#FC0199]/85 px-6 font-mono text-[0.78rem] font-bold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#FC0199]"
+        >
+          Hire {activeOwl.name.split(" ")[0]}
+        </GlassLink>
+
+        <GlassLink
+          as="button"
+          type="button"
+          surface
+          sheenSize={110}
+          aria-label="Next Nightowl"
+          onClick={() => swiperRef.current?.slideNext()}
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-ploy-neutral-inverse-100 hover:text-white"
+        >
+          <ChevronRight className="h-5 w-5" strokeWidth={1.5} />
+        </GlassLink>
+      </div>
+    </div>
+  );
+}

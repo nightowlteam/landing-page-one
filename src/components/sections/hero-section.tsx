@@ -45,7 +45,8 @@ export default function HeroSection({
           <span className="block mt-3">{headlineTail}</span>
         </h1>
         <p className="mt-8 font-heading font-normal leading-snug tracking-tight text-ploy-neutral-inverse-300 text-[clamp(1rem,2.2vw,1.375rem)]">
-          Introducing Nightowls. A new class of AI agents.
+          <span className="block">Introducing Nightowls.</span>
+          <span className="block">A new class of AI agents.</span>
         </p>
 
       </div>

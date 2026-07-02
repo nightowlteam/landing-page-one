@@ -1,12 +1,11 @@
 import { useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperClass } from "swiper";
-import { EffectCoverflow, Autoplay, Keyboard, A11y } from "swiper/modules";
+import { Autoplay, Keyboard, A11y } from "swiper/modules";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { GlassLink } from "@/components/ui/glass-link";
 
 import "swiper/css";
-import "swiper/css/effect-coverflow";
 
 /**
  * @ployComponent
@@ -54,9 +53,9 @@ export default function NightowlHireCarousel({
 
   return (
     <div className="relative z-20 flex w-full flex-col items-center">
-      <div className="mb-4 flex flex-col items-center gap-1 text-center">
-        <span className="font-mono text-[0.7rem] uppercase tracking-[0.28em] text-ploy-accent-primary">
-          The Parliament
+      <div className="mb-3 flex flex-col items-center gap-1 text-center">
+        <span className="font-mono text-[0.7rem] uppercase tracking-[0.28em] text-[#39FF14]">
+          Parliament Marketplace
         </span>
         <h2 className="font-heading text-[clamp(1.1rem,2.4vw,1.5rem)] font-normal tracking-tight text-ploy-neutral-inverse-50">
           {heading}
@@ -64,29 +63,20 @@ export default function NightowlHireCarousel({
       </div>
 
       <Swiper
-        modules={[EffectCoverflow, Autoplay, Keyboard, A11y]}
+        modules={[Autoplay, Keyboard, A11y]}
         onSwiper={(s) => {
           swiperRef.current = s;
           setActive(s.realIndex);
         }}
         onSlideChange={(s) => setActive(s.realIndex)}
-        effect="coverflow"
         grabCursor
         centeredSlides
         loop
         slidesPerView="auto"
-        spaceBetween={0}
-        speed={550}
+        spaceBetween={18}
+        speed={500}
         keyboard={{ enabled: true }}
         autoplay={{ delay: 4000, disableOnInteraction: false, pauseOnMouseEnter: true }}
-        coverflowEffect={{
-          rotate: 0,
-          stretch: 0,
-          depth: 150,
-          modifier: 2,
-          scale: 0.84,
-          slideShadows: false,
-        }}
         style={{
           maskImage:
             "linear-gradient(to right, transparent 0%, black 33%, black 67%, transparent 100%)",
@@ -98,16 +88,16 @@ export default function NightowlHireCarousel({
         {owls.map((owl, i) => (
           <SwiperSlide
             key={owl.name}
-            className="!w-[190px] sm:!w-[208px]"
+            className="!w-[200px] sm:!w-[224px]"
             onClick={() => swiperRef.current?.slideToLoop(i)}
           >
-            <div className="group relative aspect-[2/3] w-full overflow-hidden rounded-2xl border border-white/15 shadow-[0_18px_50px_-12px_rgba(0,0,0,0.85)] [.swiper-slide-active_&]:ring-1 [.swiper-slide-active_&]:ring-ploy-accent-primary/60">
+            <div className="group relative aspect-square w-full origin-center scale-[0.92] overflow-hidden rounded-2xl border border-white/15 opacity-75 shadow-[0_18px_50px_-12px_rgba(0,0,0,0.85)] transition-[transform,opacity] duration-500 [.swiper-slide-active_&]:scale-100 [.swiper-slide-active_&]:opacity-100 [.swiper-slide-active_&]:ring-1 [.swiper-slide-active_&]:ring-ploy-accent-primary/60">
               <img
                 src={owl.img}
                 alt={`${owl.name} — ${owl.title}`}
                 draggable={false}
                 loading="lazy"
-                className="h-full w-full select-none object-cover"
+                className="h-full w-full select-none object-cover object-top"
               />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent px-3 pb-3 pt-10 text-left">
                 <span className="block font-heading text-[0.95rem] font-medium leading-tight text-white">
@@ -123,7 +113,7 @@ export default function NightowlHireCarousel({
       </Swiper>
 
       {/* Controls */}
-      <div className="mt-5 flex items-center gap-3">
+      <div className="mt-4 flex items-center gap-3">
         <GlassLink
           as="button"
           type="button"

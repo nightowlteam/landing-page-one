@@ -54,7 +54,7 @@ export default function NightowlHireCarousel({
   return (
     <div className="relative z-20 flex w-full flex-col items-center">
       <div className="mb-3 flex flex-col items-center gap-1 text-center">
-        <span className="font-mono text-[0.7rem] uppercase tracking-[0.28em] text-[#39FF14]">
+        <span className="font-heading text-[clamp(1.1rem,2.4vw,1.5rem)] font-normal tracking-tight text-[#39FF14]">
           Parliament Marketplace
         </span>
         <h2 className="font-heading text-[clamp(1.1rem,2.4vw,1.5rem)] font-normal tracking-tight text-ploy-neutral-inverse-50">

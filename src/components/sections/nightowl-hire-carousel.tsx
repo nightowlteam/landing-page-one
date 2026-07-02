@@ -82,16 +82,16 @@ export default function NightowlHireCarousel({
         coverflowEffect={{
           rotate: 0,
           stretch: 0,
-          depth: 220,
-          modifier: 2.2,
-          scale: 0.8,
+          depth: 150,
+          modifier: 2,
+          scale: 0.84,
           slideShadows: false,
         }}
         style={{
           maskImage:
-            "linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%)",
+            "linear-gradient(to right, transparent 0%, black 33%, black 67%, transparent 100%)",
           WebkitMaskImage:
-            "linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%)",
+            "linear-gradient(to right, transparent 0%, black 33%, black 67%, transparent 100%)",
         }}
         className="w-full !overflow-hidden !px-6 !py-2"
       >

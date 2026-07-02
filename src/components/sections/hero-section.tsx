@@ -37,19 +37,27 @@ export default function HeroSection({
       className="relative isolate w-full min-h-screen flex flex-col items-center overflow-hidden bg-black"
     >
       {/* Headline block in the dark top zone */}
-      <div className="relative z-20 w-full max-w-6xl px-6 pt-[6.75rem] md:pt-[7.25rem] pb-2 flex flex-row items-stretch justify-center gap-6 md:gap-10 text-left">
-        {/* Left column */}
-        <h1 className="font-heading font-normal leading-[1.12] tracking-tight text-[clamp(1.05rem,2.6vw,1.75rem)]">
-          <span className="block text-ploy-neutral-inverse-400">{headlineLead}</span>
-          <span className="block mt-1 text-ploy-neutral-inverse-50">{headlineTail}</span>
-        </h1>
-        {/* Vertical divider */}
-        <span aria-hidden className="w-[3px] self-stretch bg-white/25" />
-        {/* Right column */}
-        <p className="font-heading font-normal leading-[1.12] tracking-tight text-[clamp(1.05rem,2.6vw,1.75rem)]">
-          <span className="block text-ploy-neutral-inverse-400">Introducing Nightowls.</span>
-          <span className="block mt-1 text-ploy-neutral-inverse-50">A new class of AI Agents.</span>
-        </p>
+      <div className="relative z-20 w-full max-w-6xl px-6 pt-[6.75rem] md:pt-[7.25rem] pb-2 flex flex-col items-center">
+        {/* Width-fitting wrapper: the horizontal rule below spans exactly from the
+            left edge of the left column to the right edge of the right column. */}
+        <div className="inline-flex flex-col items-stretch text-left">
+          <div className="flex flex-row items-stretch justify-center gap-6 md:gap-10">
+            {/* Left column */}
+            <h1 className="font-heading font-normal leading-[1.12] tracking-tight text-[clamp(1.05rem,2.6vw,1.75rem)]">
+              <span className="block text-ploy-neutral-inverse-400">{headlineLead}</span>
+              <span className="block mt-1 text-ploy-neutral-inverse-50">{headlineTail}</span>
+            </h1>
+            {/* Vertical divider */}
+            <span aria-hidden className="w-[1.5px] self-stretch bg-white/25" />
+            {/* Right column */}
+            <p className="font-heading font-normal leading-[1.12] tracking-tight text-[clamp(1.05rem,2.6vw,1.75rem)]">
+              <span className="block text-ploy-neutral-inverse-400">Introducing Nightowls.</span>
+              <span className="block mt-1 text-ploy-neutral-inverse-50">A new class of AI Agents.</span>
+            </p>
+          </div>
+          {/* Return line of space, then a 1.5px horizontal rule spanning the headline width */}
+          <span aria-hidden className="mt-[1.4em] block h-[1.5px] w-full bg-white/25" />
+        </div>
       </div>
       {/* Prompt box — normal flow now that the backdrop is hidden. */}
       <HatchChatbox />

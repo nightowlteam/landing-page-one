@@ -63,6 +63,9 @@ export default function NightowlHireCarousel({
         </h2>
       </div>
 
+      {/* Dimmed to 75% brightness until hovered, so the marketplace doesn't pull
+          focus from hatching until someone is ready to explore it. */}
+      <div className="group/marketplace w-full brightness-[0.75] transition-[filter] duration-500 ease-out hover:brightness-100 focus-within:brightness-100">
       <Swiper
         modules={[Autoplay, Keyboard, A11y]}
         onSwiper={(s) => {
@@ -149,6 +152,7 @@ export default function NightowlHireCarousel({
         >
           <ChevronRight className="h-5 w-5" strokeWidth={1.5} />
         </GlassLink>
+      </div>
       </div>
     </div>
   );

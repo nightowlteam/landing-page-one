@@ -55,15 +55,12 @@ export default function HeroSection({
       <HatchChatbox />
 
       {/* Hire-a-Nightowl carousel */}
-      <div className="relative z-20 mt-6 w-full max-w-5xl px-4">
+      <div className="relative z-20 mt-4 w-full max-w-5xl px-4">
         <NightowlHireCarousel />
       </div>
 
       {/* Marketplace note + scroll cue, pushed toward the bottom of the first screen. */}
-      <div className="relative z-20 mt-auto flex flex-col items-center gap-3 pt-6 pb-[3vh]">
-        <span className="rounded-lg bg-black/50 px-4 py-2 font-mono text-[0.78rem] uppercase tracking-[0.28em] text-ploy-neutral-inverse-300">
-          {fundraisingNote}
-        </span>
+      <div className="relative z-20 mt-auto flex flex-col items-center gap-3 pt-4 pb-[2vh]">
         <motion.a
           href="#platform"
           aria-label="Scroll to explore"

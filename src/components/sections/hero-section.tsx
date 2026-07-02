@@ -37,7 +37,7 @@ export default function HeroSection({
       className="relative isolate w-full min-h-screen flex flex-col items-center overflow-hidden bg-black"
     >
       {/* Headline block in the dark top zone */}
-      <div className="relative z-20 w-full max-w-6xl px-6 pt-[4rem] md:pt-[4.25rem] pb-6 flex flex-col items-center">
+      <div className="relative z-20 w-full max-w-6xl px-6 pt-[3rem] md:pt-[3.25rem] pb-3 flex flex-col items-center">
         {/* Width-fitting wrapper: the horizontal rule below spans exactly from the
             left edge of the left column to the right edge of the right column. */}
         <div className="inline-flex flex-col items-stretch text-left">
@@ -61,7 +61,7 @@ export default function HeroSection({
       <HatchChatbox />
 
       {/* Hire-a-Nightowl carousel */}
-      <div className="relative z-20 mt-4 w-full max-w-5xl px-4">
+      <div className="relative z-20 mt-1 w-full max-w-5xl px-4">
         <NightowlHireCarousel />
       </div>
 

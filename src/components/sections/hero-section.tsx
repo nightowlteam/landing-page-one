@@ -210,6 +210,9 @@ function HatchChatbox() {
   const trailText = null;
   const wordmarkSrc = isOwl || isBuild ? "/owl-wordmark.svg" : "/nightowl-wordmark.png";
   const wordmarkAlt = isOwl || isBuild ? "OWL AI" : "Nightowl";
+  const promptPlaceholder = isOwl
+    ? "Select your model below or let OWL AI optimize for you. Ask anything you would ask AI to do including creating images, videos, 3D models, research reports, and more."
+    : `How can your Nightowl AI agent work for you? ${typed}`;
 
   return (
     <form
@@ -306,8 +309,8 @@ function HatchChatbox() {
               rows={5}
               value={value}
               onChange={(e) => setValue(e.target.value)}
-              placeholder={`How can your Nightowl agent help you today? ${typed}`}
-              aria-label="How can your Nightowl agent help you today?"
+              placeholder={promptPlaceholder}
+              aria-label="Describe what you want your Nightowl AI agent to do"
               className="flex-1 resize-none bg-transparent font-body text-base leading-relaxed text-ploy-neutral-inverse-50 placeholder:text-ploy-neutral-inverse-400 focus:outline-none"
             />
           </div>

@@ -210,6 +210,7 @@ function useTypewriter(words: string[]) {
 function HatchChatbox() {
   const [value, setValue] = useState("");
   const [activeModel, setActiveModel] = useState("OWL OPTIMIZED");
+  const [activeTab, setActiveTab] = useState("Nightowl");
   const typed = useTypewriter(TYPE_WORDS);
 
   return (
@@ -263,9 +264,29 @@ function HatchChatbox() {
         </div>
       </div>
 
-      {/* Inner prompt box — stays at the panel base bg-black/20 (untouched) */}
+      {/* Inner prompt box with connected file-folder tabs riding on top */}
       <div className="px-5 py-4">
-        <div className="rounded-xl border border-white/10 p-4">
+        {/* Tab strip — active tab merges into the box below (no bottom border, 1px overlap) */}
+        <div className="flex items-end gap-1 pl-3">
+          {HATCH_TABS.map((tab) => {
+            const active = tab === activeTab;
+            return (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => setActiveTab(tab)}
+                className={`relative -mb-px rounded-t-lg border border-white/10 px-3.5 py-1.5 font-body text-[0.8rem] whitespace-nowrap transition-colors ${
+                  active
+                    ? "z-10 border-b-0 bg-white/[0.06] font-medium text-ploy-neutral-inverse-50"
+                    : "bg-white/[0.02] text-ploy-neutral-inverse-400 hover:text-ploy-neutral-inverse-100"
+                }`}
+              >
+                {tab}
+              </button>
+            );
+          })}
+        </div>
+        <div className="rounded-xl border border-white/10 bg-white/[0.06] p-4">
           <div className="flex gap-3">
             <OwlAvatar />
             <textarea

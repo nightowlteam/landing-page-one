@@ -268,8 +268,9 @@ function HatchChatbox() {
 
       {/* Inner prompt box with connected file-folder tabs riding on top */}
       <div className="px-5 py-4">
-        {/* Tab strip — active tab merges into the box below (no bottom border, 1px overlap) */}
-        <div className="flex items-end gap-1 pl-3">
+        {/* Glassmorphism file tabs — active tab shares the box fill and drops its
+            bottom border (with a 1px overlap) so it reads as one continuous surface. */}
+        <div className="flex items-end gap-1">
           {HATCH_TABS.map((tab) => {
             const active = tab === activeTab;
             return (
@@ -277,10 +278,10 @@ function HatchChatbox() {
                 key={tab}
                 type="button"
                 onClick={() => setActiveTab(tab)}
-                className={`relative -mb-px rounded-t-lg border border-white/10 px-3.5 py-1.5 font-body text-[0.8rem] whitespace-nowrap transition-colors ${
+                className={`relative -mb-px rounded-t-lg border px-3.5 py-1.5 font-body text-[0.8rem] whitespace-nowrap backdrop-blur-md shadow-[inset_0_1px_0_0_rgba(255,255,255,0.16)] transition-all duration-300 ease-out ${
                   active
-                    ? "z-10 border-b-0 bg-white/[0.06] font-medium text-ploy-neutral-inverse-50"
-                    : "bg-white/[0.02] text-ploy-neutral-inverse-400 hover:text-ploy-neutral-inverse-100"
+                    ? "z-10 border-white/[0.14] border-b-transparent bg-white/[0.06] font-medium text-ploy-neutral-inverse-50"
+                    : "border-white/[0.10] bg-white/[0.03] text-ploy-neutral-inverse-400 hover:bg-white/[0.08] hover:text-ploy-neutral-inverse-100"
                 }`}
               >
                 {tab}
@@ -288,7 +289,7 @@ function HatchChatbox() {
             );
           })}
         </div>
-        <div className="rounded-xl border border-white/10 bg-white/[0.06] p-4">
+        <div className="rounded-xl rounded-tl-none border border-white/[0.14] bg-white/[0.06] p-4">
           <div className="flex gap-3">
             <OwlAvatar />
             <textarea

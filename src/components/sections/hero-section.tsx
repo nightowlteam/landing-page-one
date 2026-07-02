@@ -250,7 +250,7 @@ function HatchChatbox() {
         </div>
         <div className="rounded-xl rounded-tl-none rounded-tr-none border border-t-transparent border-white/[0.14] bg-white/[0.06] p-4 backdrop-blur-md">
           <textarea
-            rows={3}
+            rows={2}
             value={value}
             onChange={(e) => setValue(e.target.value)}
             placeholder={promptPlaceholder}

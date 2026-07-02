@@ -157,17 +157,6 @@ const OPEN_SOURCE_MODELS = [
 
 const HATCH_TABS = ["Nightowl", "OWL AI", "Website", "Web App", "Mobile App", "Presentation"];
 
-function OwlAvatar() {
-  return (
-    <img
-      src="/owl-logo.svg"
-      alt=""
-      aria-hidden
-      className="h-9 w-9 shrink-0"
-    />
-  );
-}
-
 const TYPE_WORDS = ["marketing", "coding", "analyst work", "architecture", "more"];
 
 /** Typewriter that types and deletes each word in sequence, looping forever. */

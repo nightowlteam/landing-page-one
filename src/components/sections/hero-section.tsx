@@ -48,7 +48,7 @@ export default function HeroSection({
               <span className="block mt-1 text-ploy-neutral-inverse-50">{headlineTail}</span>
             </h1>
             {/* Vertical divider */}
-            <span aria-hidden className="w-[1.5px] self-stretch bg-white/25" />
+            <span aria-hidden className="w-px self-stretch bg-white/25" />
             {/* Right column */}
             <p className="font-heading font-normal leading-[1.12] tracking-tight text-[clamp(1.05rem,2.6vw,1.75rem)]">
               <span className="block text-ploy-neutral-inverse-400">Introducing Nightowls.</span>
@@ -57,7 +57,7 @@ export default function HeroSection({
           </div>
           {/* 1.5px horizontal rule spanning the headline width, floated midway
               between the headline row and the "Hatch your Nightowl" row. */}
-          <span aria-hidden className="mt-[2.6em] block h-[1.5px] w-full bg-white/25" />
+          <span aria-hidden className="mt-[3.4em] block h-px w-full bg-white/25" />
         </div>
       </div>
       {/* Prompt box — normal flow now that the backdrop is hidden. */}

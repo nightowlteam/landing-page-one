@@ -278,7 +278,7 @@ function HatchChatbox() {
                 key={tab}
                 type="button"
                 onClick={() => setActiveTab(tab)}
-                className={`relative flex-1 rounded-t-lg border px-2 py-1.5 text-center font-body text-[0.75rem] whitespace-nowrap backdrop-blur-md shadow-[inset_0_1px_0_0_rgba(255,255,255,0.16)] transition-all duration-300 ease-out ${
+                className={`relative flex-1 rounded-t-lg border px-2 py-1.5 text-center font-body text-[0.75rem] whitespace-nowrap backdrop-blur-md shadow-[inset_0_1px_0_0_rgba(255,255,255,0.16)] transition-colors duration-150 ease-out ${
                   active
                     ? "z-10 -mb-0.5 border-b-0 border-white/[0.14] bg-white/[0.06] font-medium text-ploy-neutral-inverse-50"
                     : "-mb-px border-white/[0.10] bg-white/[0.03] text-ploy-neutral-inverse-400 hover:bg-white/[0.08] hover:text-ploy-neutral-inverse-100"

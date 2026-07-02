@@ -155,7 +155,7 @@ const OPEN_SOURCE_MODELS = [
   "Qwen 2",
 ];
 
-const HATCH_TABS = ["Nightowl", "Chat", "Website", "Web App", "Mobile App", "Presentation"];
+const HATCH_TABS = ["Nightowl", "Composable Chat", "Website", "Web App", "Mobile App", "Presentation"];
 
 function OwlAvatar() {
   return (
@@ -349,10 +349,10 @@ function HatchChatbox() {
             value={OPEN_SOURCE_MODELS.includes(activeModel) ? activeModel : ""}
             onChange={(e) => setActiveModel(e.target.value)}
             aria-label="Select an open-source model"
-            className={`appearance-none rounded-lg border py-1.5 pl-2.5 pr-8 font-body text-[0.78rem] backdrop-blur-md focus:outline-none ${
+            className={`appearance-none rounded-lg py-1.5 pl-2.5 pr-8 font-body text-[0.78rem] ring-1 ring-inset backdrop-blur-md focus:outline-none ${
               OPEN_SOURCE_MODELS.includes(activeModel)
-                ? "border-ploy-accent-primary/40 bg-white/[0.05] font-bold text-ploy-accent-primary"
-                : "border-white/[0.14] bg-white/[0.05] text-ploy-neutral-inverse-200 hover:text-ploy-neutral-inverse-50"
+                ? "bg-white/[0.05] font-bold text-ploy-accent-primary ring-ploy-accent-primary/40"
+                : "bg-white/[0.05] text-ploy-neutral-inverse-200 ring-white/[0.14] hover:text-ploy-neutral-inverse-50"
             }`}
           >
             <option value="" disabled>

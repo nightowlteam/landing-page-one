@@ -155,6 +155,8 @@ const OPEN_SOURCE_MODELS = [
   "Qwen 2",
 ];
 
+const HATCH_TABS = ["Nightowl", "Chat", "Website", "App", "Mobile App"];
+
 function OwlAvatar() {
   return (
     <img

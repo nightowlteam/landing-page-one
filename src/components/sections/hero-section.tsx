@@ -362,39 +362,6 @@ function HatchChatbox() {
           <ChevronDown className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ploy-neutral-inverse-400" />
         </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2 border-t border-white/10 pt-3">
-        {HATCH_ACTIONS.map(({ label, icon: Icon }) => {
-          const active = label === activeAction;
-          return (
-          <GlassLink
-            key={label}
-            as="button"
-            type="button"
-            surface
-            sheenSize={90}
-            onClick={() => setActiveAction((prev) => (prev === label ? "" : label))}
-            className={`shrink-0 rounded-lg px-2.5 py-1.5 font-body text-[0.78rem] whitespace-nowrap ${
-              active
-                ? "font-bold text-ploy-accent-primary"
-                : "text-ploy-neutral-inverse-200 hover:text-ploy-neutral-inverse-50"
-            }`}
-          >
-            <Icon className="h-3.5 w-3.5" strokeWidth={1.75} />
-            {label}
-          </GlassLink>
-          );
-        })}
-        <GlassLink
-          as="button"
-          type="button"
-          surface
-          sheenSize={70}
-          aria-label="More"
-          className="h-8 w-8 shrink-0 rounded-lg text-ploy-neutral-inverse-200 hover:text-ploy-neutral-inverse-50"
-        >
-          <MoreHorizontal className="h-4 w-4" strokeWidth={1.75} />
-        </GlassLink>
-        </div>
         </div>
         <GlassLink
           as="button"

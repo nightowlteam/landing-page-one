@@ -168,7 +168,7 @@ function HatchChatbox() {
         if (isBuild) return;
         setValue("");
       }}
-      className="relative z-30 mx-auto mt-4 w-[calc(100%-3rem)] max-w-4xl rounded-2xl border-[2px] border-white/25 bg-black/45"
+      className="relative z-30 mx-auto mt-4 w-[calc(100%-3rem)] max-w-4xl rounded-2xl border-[2px] border-transparent bg-black/45"
     >
       {/* Uniform bg-black/45 across the entire panel. The inner prompt box adds no
           fill of its own, so its white outline simply frames the same dark surface. */}

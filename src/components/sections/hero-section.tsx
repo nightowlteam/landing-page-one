@@ -59,7 +59,7 @@ export default function HeroSection({
          very top keeps the headline/CTA legible. City/podium rolls past the fold.
          reducedMotion="never" so the ambient loop always plays. */}
       <MotionConfig reducedMotion="never">
-        <div className="relative z-0 w-full -mt-[24%] overflow-hidden">
+        <div className="relative z-0 hidden w-full -mt-[24%] overflow-hidden">
           {/* Slow Ken Burns drift/zoom on the full still. The image is scaled up
              (w-[132%]) and pulled up so the atmospheric sky/fog band fills the space
              above the monolith (behind the headline) while the monolith holds position. */}

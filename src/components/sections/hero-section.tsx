@@ -385,14 +385,14 @@ function HatchChatbox() {
           type="submit"
           surface
           sheenSize={90}
-          className={`h-9 shrink-0 self-center rounded-lg bg-[#FC0199]/80 font-heading font-bold text-[1.05rem] uppercase tracking-[0.12em] text-black transition-colors hover:bg-[#FC0199] ${
+          className={`h-9 shrink-0 self-center rounded-lg bg-[#FC0199]/80 font-heading font-bold text-[1.05rem] uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#FC0199] ${
             activeTab === "OWL AI" ? "w-9 px-0" : "px-5"
           }`}
         >
           {activeTab === "OWL AI" ? (
             <img src="/owl-ai-logo.svg" alt="OWL AI" className="h-6 w-6" />
           ) : (
-            "Hatch"
+            <span className="pl-[0.12em]">Hatch</span>
           )}
         </GlassLink>
       </div>

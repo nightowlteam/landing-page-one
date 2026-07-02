@@ -317,7 +317,7 @@ function HatchChatbox() {
               onChange={(e) => setValue(e.target.value)}
               placeholder={promptPlaceholder}
               aria-label="Describe what you want your Nightowl AI agent to do"
-              className="flex-1 resize-none bg-transparent font-body text-base leading-relaxed text-ploy-neutral-inverse-50 placeholder:text-ploy-neutral-inverse-400 focus:outline-none"
+              className="flex-1 resize-none bg-transparent font-body text-[0.75rem] leading-relaxed text-ploy-neutral-inverse-50 placeholder:text-ploy-neutral-inverse-400 focus:outline-none"
             />
           </div>
         </div>

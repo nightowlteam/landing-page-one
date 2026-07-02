@@ -50,79 +50,16 @@ export default function HeroSection({
         </p>
 
       </div>
-
-      {/* Chatbox floats over the monument, absolutely positioned so it does NOT
-         affect the headline block height or push the background image. */}
+      {/* Prompt box — normal flow now that the backdrop is hidden. */}
       <HatchChatbox />
 
-      {/* Full original artifact image, pulled up behind the header (-mt) so the monolith
-         keeps its position while the whole original sky is revealed; a tall fade from the
-         very top keeps the headline/CTA legible. City/podium rolls past the fold.
-         reducedMotion="never" so the ambient loop always plays. */}
-      <MotionConfig reducedMotion="never">
-        <div className="relative z-0 invisible w-full -mt-[24%] overflow-hidden">
-          {/* Slow Ken Burns drift/zoom on the full still. The image is scaled up
-             (w-[132%]) and pulled up so the atmospheric sky/fog band fills the space
-             above the monolith (behind the headline) while the monolith holds position. */}
-          <motion.img
-            src={HERO_IMAGE}
-            alt="Nightowl intelligence artifact over a night city skyline"
-            className="block w-[132%] max-w-none -ml-[16%] h-auto opacity-90 will-change-transform"
-            initial={{ scale: 1.04, x: 0, y: 0 }}
-            animate={{ scale: [1.04, 1.11, 1.04], x: [0, -22, 0], y: [0, 12, 0] }}
-            transition={{ duration: 23, repeat: Infinity, ease: "easeInOut" }}
-          />
-          {/* Pulsing magenta glow at the monolith slit / owl eyes */}
-          <motion.div
-            aria-hidden
-            className="absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(16% 24% at 50% 54%, rgba(252,1,153,0.7), rgba(252,1,153,0.16) 45%, transparent 70%)",
-              mixBlendMode: "screen",
-            }}
-            initial={{ opacity: 0.2, scale: 0.95 }}
-            animate={{ opacity: [0.2, 0.4, 0.2], scale: [0.95, 1.08, 0.95] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-          />
-          {/* Drifting light/fog — layer 1 */}
-          <motion.div
-            aria-hidden
-            className="absolute -inset-x-1/2 inset-y-0"
-            style={{
-              background:
-                "radial-gradient(45% 50% at 30% 60%, rgba(255,255,255,0.12), transparent 60%)",
-            }}
-            initial={{ x: "-12%" }}
-            animate={{ x: ["-12%", "14%", "-12%"] }}
-            transition={{ duration: 17, repeat: Infinity, ease: "easeInOut" }}
-          />
-          {/* Drifting light/fog — layer 2 (denser, opposite drift) */}
-          <motion.div
-            aria-hidden
-            className="absolute -inset-x-1/2 inset-y-0"
-            style={{
-              background:
-                "radial-gradient(40% 50% at 70% 50%, rgba(255,255,255,0.09), transparent 58%)",
-            }}
-            initial={{ x: "12%" }}
-            animate={{ x: ["12%", "-14%", "12%"] }}
-            transition={{ duration: 13, repeat: Infinity, ease: "easeInOut" }}
-          />
-          {/* Light legibility scrim over the top so the atmospheric sky/haze stays
-             visible behind the headline (instead of a solid black wash) while still
-             keeping the silver type readable. */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-[58%] bg-gradient-to-b from-black/85 via-black/35 to-transparent" />
-          {/* Tight, distinct blend at the very bottom edge only (~1in), so the
-             beautiful base of the photo stays intact and just melts the last sliver
-             into the black background below. */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[12%] bg-gradient-to-t from-black to-transparent" />
-        </div>
-      </MotionConfig>
+      {/* Hire-a-Nightowl carousel */}
+      <div className="relative z-20 mt-10 w-full max-w-5xl px-4">
+        <NightowlHireCarousel />
+      </div>
 
-      {/* Reg D / Reg S note + scroll cue anchored near the bottom of the first viewport,
-         lifted just above the Platform reveal so they stay clear of it. */}
-      <div className="pointer-events-none absolute top-0 inset-x-0 h-screen z-20 flex flex-col items-center justify-end gap-3 pb-[3vh]">
+      {/* Marketplace note + scroll cue, pushed toward the bottom of the first screen. */}
+      <div className="relative z-20 mt-auto flex flex-col items-center gap-3 pt-10 pb-[3vh]">
         <span className="rounded-lg bg-black/50 px-4 py-2 font-mono text-[0.78rem] uppercase tracking-[0.28em] text-ploy-neutral-inverse-300">
           {fundraisingNote}
         </span>
@@ -132,7 +69,7 @@ export default function HeroSection({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.8, duration: 0.6 }}
-          className="pointer-events-auto text-ploy-neutral-inverse-300 hover:text-ploy-accent-primary transition-colors duration-300"
+          className="text-ploy-neutral-inverse-300 hover:text-ploy-accent-primary transition-colors duration-300"
         >
           <motion.span
             className="block"

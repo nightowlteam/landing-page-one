@@ -55,8 +55,9 @@ export default function HeroSection({
               <span className="block mt-1 text-ploy-neutral-inverse-50">A new class of AI Agents.</span>
             </p>
           </div>
-          {/* Return line of space, then a 1.5px horizontal rule spanning the headline width */}
-          <span aria-hidden className="mt-[1.4em] block h-[1.5px] w-full bg-white/25" />
+          {/* 1.5px horizontal rule spanning the headline width, floated midway
+              between the headline row and the "Hatch your Nightowl" row. */}
+          <span aria-hidden className="mt-[2.6em] block h-[1.5px] w-full bg-white/25" />
         </div>
       </div>
       {/* Prompt box — normal flow now that the backdrop is hidden. */}
@@ -156,7 +157,7 @@ function HatchChatbox() {
   const BUILD_TABS = ["Website", "Web App", "Mobile App", "Presentation"];
   const isBuild = BUILD_TABS.includes(activeTab);
   const isOwl = activeTab === "OWL AI";
-  const leadText = isBuild ? `Build your ${activeTab} with` : isOwl ? "Chat with" : "Hatch your";
+  const leadText = isBuild ? "Build with" : isOwl ? "Chat with" : "Hatch your";
   const trailText = null;
   const wordmarkSrc = isOwl || isBuild ? "/owl-wordmark.svg" : "/nightowl-wordmark.png";
   const wordmarkAlt = isOwl || isBuild ? "OWL AI" : "Nightowl";

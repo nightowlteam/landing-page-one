@@ -212,7 +212,7 @@ function useTypewriter(words: string[]) {
 function HatchChatbox() {
   const [value, setValue] = useState("");
   const [activeModel, setActiveModel] = useState("OWL OPTIMIZED");
-  const [activeTab, setActiveTab] = useState("Web App");
+  const [activeTab, setActiveTab] = useState("Nightowl");
   const typed = useTypewriter(TYPE_WORDS);
   const BUILD_TABS = ["Website", "Web App", "Mobile App", "Presentation"];
   const isBuild = BUILD_TABS.includes(activeTab);

@@ -37,7 +37,7 @@ export default function HeroSection({
       className="relative isolate w-full min-h-screen flex flex-col items-center overflow-hidden bg-black"
     >
       {/* Headline block in the dark top zone */}
-      <div className="relative z-20 w-full max-w-6xl px-6 pt-[5rem] md:pt-[5.5rem] pb-4 flex flex-row items-stretch justify-center gap-6 md:gap-10 text-left">
+      <div className="relative z-20 w-full max-w-6xl px-6 pt-[3.25rem] md:pt-[3.75rem] pb-2 flex flex-row items-stretch justify-center gap-6 md:gap-10 text-left">
         {/* Left column */}
         <h1 className="font-heading font-normal leading-[1.12] tracking-tight text-[clamp(1.4rem,3.6vw,2.5rem)]">
           <span className="block text-ploy-neutral-inverse-400">{headlineLead}</span>
@@ -251,7 +251,7 @@ function HatchChatbox() {
         <div className="rounded-xl rounded-tl-none rounded-tr-none border border-t-transparent border-white/[0.14] bg-white/[0.06] p-4 backdrop-blur-md">
           <div className="flex gap-3">
             <textarea
-              rows={3}
+              rows={2}
               value={value}
               onChange={(e) => setValue(e.target.value)}
               placeholder={promptPlaceholder}

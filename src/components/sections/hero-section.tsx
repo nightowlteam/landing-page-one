@@ -315,7 +315,7 @@ function HatchChatbox() {
           surface
           sheenSize={90}
           onClick={() => setActiveModel("OWL OPTIMIZED")}
-          className={`shrink-0 rounded-lg px-2.5 py-1.5 font-body text-[0.78rem] whitespace-nowrap ${
+          className={`h-9 shrink-0 rounded-lg px-2.5 font-body text-[0.78rem] whitespace-nowrap ${
             activeModel === "OWL OPTIMIZED"
               ? "font-bold text-ploy-accent-primary"
               : "text-ploy-neutral-inverse-200 hover:text-ploy-neutral-inverse-50"
@@ -333,7 +333,7 @@ function HatchChatbox() {
               surface
               sheenSize={90}
               onClick={() => setActiveModel(model)}
-              className={`shrink-0 rounded-lg px-2.5 py-1.5 font-body text-[0.78rem] whitespace-nowrap ${
+              className={`h-9 shrink-0 rounded-lg px-2.5 font-body text-[0.78rem] whitespace-nowrap ${
                 active
                   ? "font-bold text-ploy-accent-primary"
                   : "text-ploy-neutral-inverse-200 hover:text-ploy-neutral-inverse-50"
@@ -349,7 +349,7 @@ function HatchChatbox() {
             value={OPEN_SOURCE_MODELS.includes(activeModel) ? activeModel : ""}
             onChange={(e) => setActiveModel(e.target.value)}
             aria-label="Select an open-source model"
-            className={`appearance-none rounded-lg py-1.5 pl-2.5 pr-8 font-body text-[0.78rem] ring-1 ring-inset backdrop-blur-md focus:outline-none ${
+            className={`h-9 appearance-none rounded-lg pl-2.5 pr-8 font-body text-[0.78rem] ring-1 ring-inset backdrop-blur-md focus:outline-none ${
               OPEN_SOURCE_MODELS.includes(activeModel)
                 ? "bg-white/[0.05] font-bold text-ploy-accent-primary ring-ploy-accent-primary/40"
                 : "bg-white/[0.05] text-ploy-neutral-inverse-200 ring-white/[0.14] hover:text-ploy-neutral-inverse-50"
@@ -373,7 +373,7 @@ function HatchChatbox() {
           type="submit"
           surface
           sheenSize={90}
-          className="shrink-0 self-stretch rounded-lg bg-[#FC0199]/80 px-5 font-heading font-bold text-[1.05rem] uppercase tracking-[0.12em] text-black transition-colors hover:bg-[#FC0199]"
+          className="h-9 shrink-0 self-center rounded-lg bg-[#FC0199]/80 px-5 font-heading font-bold text-[1.05rem] uppercase tracking-[0.12em] text-black transition-colors hover:bg-[#FC0199]"
         >
           Hatch
         </GlassLink>

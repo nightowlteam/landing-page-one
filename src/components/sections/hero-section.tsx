@@ -284,7 +284,17 @@ function HatchChatbox() {
                     : "-mb-px border-white/[0.10] bg-white/[0.03] text-ploy-neutral-inverse-400 hover:bg-white/[0.08] hover:text-ploy-neutral-inverse-100"
                 }`}
               >
-                {tab}
+                {active && (
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute inset-x-2 bottom-0 top-1/4 z-0 rounded-full opacity-90 blur-[10px]"
+                    style={{
+                      background:
+                        "radial-gradient(70% 90% at 50% 78%, color-mix(in oklch, var(--ploy-accent-primary) 55%, transparent) 0%, color-mix(in oklch, var(--ploy-accent-primary) 22%, transparent) 45%, transparent 72%)",
+                    }}
+                  />
+                )}
+                <span className="relative z-10">{tab}</span>
               </button>
             );
           })}

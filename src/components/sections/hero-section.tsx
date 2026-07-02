@@ -392,7 +392,7 @@ function HatchChatbox() {
           {activeTab === "OWL AI" ? (
             <img src="/owl-ai-logo.svg" alt="OWL AI" className="h-6 w-6" />
           ) : (
-            <span className="pl-[0.12em]">Hatch</span>
+            <span className="pl-[0.12em]">{activeTab === "Nightowl" ? "Hatch" : "Build"}</span>
           )}
         </GlassLink>
       </div>

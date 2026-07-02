@@ -226,7 +226,7 @@ function HatchChatbox() {
         e.preventDefault();
         setValue("");
       }}
-      className="absolute left-0 right-0 mx-auto top-[30vh] z-30 w-[calc(100%-3rem)] max-w-4xl rounded-2xl border border-white/10 bg-black/45"
+      className="absolute left-0 right-0 mx-auto top-[38vh] z-30 w-[calc(100%-3rem)] max-w-4xl rounded-2xl border border-white/10 bg-black/45"
     >
       {/* Uniform bg-black/45 across the entire panel. The inner prompt box adds no
           fill of its own, so its white outline simply frames the same dark surface. */}

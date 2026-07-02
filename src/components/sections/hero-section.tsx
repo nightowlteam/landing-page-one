@@ -212,7 +212,7 @@ function useTypewriter(words: string[]) {
 function HatchChatbox() {
   const [value, setValue] = useState("");
   const [activeModel, setActiveModel] = useState("OWL OPTIMIZED");
-  const [activeTab, setActiveTab] = useState("Nightowl");
+  const [activeTab, setActiveTab] = useState("OWL AI");
   const typed = useTypewriter(TYPE_WORDS);
 
   return (

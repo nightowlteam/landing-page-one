@@ -155,7 +155,7 @@ const OPEN_SOURCE_MODELS = [
   "Qwen 2",
 ];
 
-const HATCH_TABS = ["Nightowl", "Chat", "Website", "App", "Mobile App"];
+const HATCH_TABS = ["Nightowl", "Chat", "Website", "Web App", "Mobile App", "Presentation"];
 
 function OwlAvatar() {
   return (
@@ -278,7 +278,7 @@ function HatchChatbox() {
                 key={tab}
                 type="button"
                 onClick={() => setActiveTab(tab)}
-                className={`relative -mb-px flex-1 rounded-t-lg border px-3.5 py-1.5 text-center font-body text-[0.8rem] whitespace-nowrap backdrop-blur-md shadow-[inset_0_1px_0_0_rgba(255,255,255,0.16)] transition-all duration-300 ease-out ${
+                className={`relative -mb-px flex-1 rounded-t-lg border px-2 py-1.5 text-center font-body text-[0.75rem] whitespace-nowrap backdrop-blur-md shadow-[inset_0_1px_0_0_rgba(255,255,255,0.16)] transition-all duration-300 ease-out ${
                   active
                     ? "z-10 border-white/[0.14] border-b-transparent bg-white/[0.06] font-medium text-ploy-neutral-inverse-50"
                     : "border-white/[0.10] bg-white/[0.03] text-ploy-neutral-inverse-400 hover:bg-white/[0.08] hover:text-ploy-neutral-inverse-100"
@@ -289,7 +289,7 @@ function HatchChatbox() {
             );
           })}
         </div>
-        <div className="rounded-xl rounded-tl-none border border-white/[0.14] bg-white/[0.06] p-4">
+        <div className="rounded-xl rounded-tl-none rounded-tr-none border border-white/[0.14] bg-white/[0.06] p-4">
           <div className="flex gap-3">
             <OwlAvatar />
             <textarea

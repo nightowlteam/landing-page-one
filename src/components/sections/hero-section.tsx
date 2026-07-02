@@ -316,7 +316,7 @@ function HatchChatbox() {
 
 
       {/* Bottom dark group: model selectors + action buttons inline, then Hatch submit */}
-      <div className="flex items-stretch gap-2 px-5 pb-5 pt-4">
+      <div className="flex items-stretch gap-2 px-5 pb-5 pt-1">
         <div className="flex min-w-0 flex-1 flex-col gap-3">
         {activeTab === "Composable Chat" && (
         <div className="flex flex-wrap items-center gap-2">

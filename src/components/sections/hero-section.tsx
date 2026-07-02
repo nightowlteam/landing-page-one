@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "motion/react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Plus } from "lucide-react";
 import { GlassLink } from "@/components/ui/glass-link";
 import NightowlHireCarousel from "./nightowl-hire-carousel";
 // NightowlAiWordmark (inline SVG) kept for swap-back; prompt box currently uses the PNG below.
@@ -37,7 +37,7 @@ export default function HeroSection({
       className="relative isolate w-full min-h-screen flex flex-col items-center overflow-hidden bg-black"
     >
       {/* Headline block in the dark top zone */}
-      <div className="relative z-20 w-full max-w-6xl px-6 pt-[5rem] md:pt-[5.5rem] pb-2 flex flex-row items-stretch justify-center gap-6 md:gap-10 text-left">
+      <div className="relative z-20 w-full max-w-6xl px-6 pt-[6.75rem] md:pt-[7.25rem] pb-2 flex flex-row items-stretch justify-center gap-6 md:gap-10 text-left">
         {/* Left column */}
         <h1 className="font-heading font-normal leading-[1.12] tracking-tight text-[clamp(1.4rem,3.6vw,2.5rem)]">
           <span className="block text-ploy-neutral-inverse-400">{headlineLead}</span>
@@ -249,21 +249,50 @@ function HatchChatbox() {
           })}
         </div>
         <div className="rounded-xl rounded-tl-none rounded-tr-none border border-t-transparent border-white/[0.14] bg-white/[0.06] p-4 backdrop-blur-md">
-          <div className="flex gap-3">
-            <textarea
-              rows={2}
-              value={value}
-              onChange={(e) => setValue(e.target.value)}
-              placeholder={promptPlaceholder}
-              aria-label="Describe what you want your Nightowl AI agent to do"
-              className="flex-1 resize-none bg-transparent font-body text-[0.75rem] leading-relaxed text-ploy-neutral-inverse-50 placeholder:text-ploy-neutral-inverse-400 focus:outline-none"
-            />
+          <textarea
+            rows={3}
+            value={value}
+            onChange={(e) => setValue(e.target.value)}
+            placeholder={promptPlaceholder}
+            aria-label="Describe what you want your Nightowl AI agent to do"
+            className="w-full resize-none bg-transparent font-body text-[0.75rem] leading-relaxed text-ploy-neutral-inverse-50 placeholder:text-ploy-neutral-inverse-400 focus:outline-none"
+          />
+          {/* In-box action row: "+" on the left, submit button on the right — same
+              spot regardless of which tab is active. */}
+          <div className="mt-3 flex items-center justify-between">
+            <button
+              type="button"
+              aria-label="Add attachment"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.14] bg-white/[0.04] text-ploy-neutral-inverse-300 transition-colors hover:bg-white/[0.08] hover:text-ploy-neutral-inverse-50"
+            >
+              <Plus className="h-4 w-4" strokeWidth={1.75} />
+            </button>
+            <GlassLink
+              as="button"
+              type="submit"
+              surface={!isBuild}
+              sheenSize={isBuild ? 90 : 110}
+              aria-disabled={isBuild}
+              className={`flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-lg font-mono font-bold text-[0.78rem] uppercase tracking-[0.16em] transition-colors ${
+                isBuild
+                  ? "cursor-not-allowed px-5 bg-white/[0.07] text-ploy-neutral-inverse-500"
+                  : isOwl
+                    ? "w-9 px-0 border border-ploy-accent-primary text-white"
+                    : "px-4 border border-ploy-accent-primary text-white"
+              }`}
+            >
+              {isOwl ? (
+                <img src="/owl-ai-logo.svg" alt="OWL AI" className="h-6 w-6" />
+              ) : (
+                <span className="pl-[0.12em]">{isBuild ? "Build" : "Hatch"}</span>
+              )}
+            </GlassLink>
           </div>
         </div>
       </div>
 
 
-      {/* Bottom dark group: model selectors + action buttons inline, then Hatch submit */}
+      {/* Bottom dark group: model selectors (OWL AI tab only) */}
       <div className="flex items-stretch gap-2 px-5 pb-5 pt-1">
         <div className="flex min-w-0 flex-1 flex-col gap-3">
         {activeTab === "OWL AI" && (

@@ -89,7 +89,7 @@ export default function NightowlHireCarousel({
         {owls.map((owl, i) => (
           <SwiperSlide
             key={owl.name}
-            className="!w-[150px] sm:!w-[168px]"
+            className="!w-[140px] sm:!w-[150px]"
             onClick={() => swiperRef.current?.slideToLoop(i)}
           >
             <div className="group relative aspect-[2/3] w-full origin-center scale-[0.92] overflow-hidden rounded-2xl border border-white/15 opacity-75 shadow-[0_18px_50px_-12px_rgba(0,0,0,0.85)] transition-[transform,opacity] duration-500 [.swiper-slide-active_&]:scale-100 [.swiper-slide-active_&]:opacity-100 [.swiper-slide-active_&]:ring-1 [.swiper-slide-active_&]:ring-ploy-accent-primary/60">

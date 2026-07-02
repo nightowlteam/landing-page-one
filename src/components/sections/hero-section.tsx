@@ -287,10 +287,10 @@ function HatchChatbox() {
                 {active && (
                   <span
                     aria-hidden
-                    className="pointer-events-none absolute inset-x-4 bottom-0.5 top-1/3 z-0 rounded-full opacity-55 blur-[7px]"
+                    className="pointer-events-none absolute inset-x-3 top-0.5 -bottom-3 z-0 rounded-full opacity-60 blur-[9px]"
                     style={{
                       background:
-                        "radial-gradient(60% 80% at 50% 82%, color-mix(in oklch, var(--ploy-accent-primary) 38%, transparent) 0%, color-mix(in oklch, var(--ploy-accent-primary) 12%, transparent) 48%, transparent 72%)",
+                        "radial-gradient(62% 72% at 50% 45%, color-mix(in oklch, var(--ploy-accent-primary) 42%, transparent) 0%, color-mix(in oklch, var(--ploy-accent-primary) 15%, transparent) 50%, transparent 74%)",
                     }}
                   />
                 )}

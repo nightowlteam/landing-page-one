@@ -1,15 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, MotionConfig } from "motion/react";
-import {
-  ChevronDown,
-  Zap,
-  Send,
-  Image as ImageIcon,
-  Video,
-  Search,
-  Building2,
-  MoreHorizontal,
-} from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { GlassLink } from "@/components/ui/glass-link";
 // NightowlAiWordmark (inline SVG) kept for swap-back; prompt box currently uses the PNG below.
 // import NightowlAiWordmark from "../svgs/nightowl-ai-wordmark";
@@ -164,15 +155,6 @@ const OPEN_SOURCE_MODELS = [
   "Qwen 2",
 ];
 
-const HATCH_ACTIONS = [
-  { label: "Launch Agent", icon: Zap },
-  { label: "Delegate Task", icon: Send },
-  { label: "Create Image", icon: ImageIcon },
-  { label: "Create Video", icon: Video },
-  { label: "Research", icon: Search },
-  { label: "New Org", icon: Building2 },
-];
-
 function OwlAvatar() {
   return (
     <img
@@ -228,7 +210,6 @@ function useTypewriter(words: string[]) {
 function HatchChatbox() {
   const [value, setValue] = useState("");
   const [activeModel, setActiveModel] = useState("OWL OPTIMIZED");
-  const [activeAction, setActiveAction] = useState("Launch Agent");
   const typed = useTypewriter(TYPE_WORDS);
 
   return (

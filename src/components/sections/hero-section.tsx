@@ -196,9 +196,10 @@ function HatchChatbox() {
               alt={wordmarkAlt}
               className="relative top-[1px] h-[clamp(1.26rem,2.94vw,1.75rem)] w-auto"
             />
-            {/* Glassmorphism explainer popup, revealed on hover */}
+            {/* Glassmorphism explainer popup, revealed on hover — Nightowl tab only */}
             {/* pl-4 is a transparent hover bridge so the cursor can cross from the
                 wordmark onto the card without leaving the group and closing it. */}
+            {!isOwl && !isBuild && (
             <span
               role="tooltip"
               className="pointer-events-none absolute left-full top-1/2 z-50 w-[min(23rem,84vw)] -translate-y-1/2 translate-x-2 scale-95 pl-4 opacity-0 transition-all duration-300 ease-out group-hover:pointer-events-auto group-hover:translate-x-0 group-hover:scale-100 group-hover:opacity-100"
@@ -212,6 +213,7 @@ function HatchChatbox() {
                 </span>
               </span>
             </span>
+            )}
           </span>
           {trailText && (
             <span className="font-heading text-[clamp(1.8rem,4.2vw,2.5rem)] leading-[1.08] tracking-tight text-ploy-neutral-inverse-50">

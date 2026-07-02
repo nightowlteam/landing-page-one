@@ -40,15 +40,15 @@ export default function HeroSection({
       <div className="relative z-20 w-full max-w-6xl px-6 pt-[5rem] md:pt-[5.5rem] pb-4 flex flex-row items-stretch justify-center gap-6 md:gap-10 text-left">
         {/* Left column */}
         <h1 className="font-heading font-normal leading-[1.12] tracking-tight text-[clamp(1.4rem,3.6vw,2.5rem)]">
-          <span className="block text-ploy-neutral-inverse-200">{headlineLead}</span>
-          <span className="block mt-1 font-semibold text-ploy-neutral-inverse-50">{headlineTail}</span>
+          <span className="block text-ploy-neutral-inverse-400">{headlineLead}</span>
+          <span className="block mt-1 text-ploy-neutral-inverse-50">{headlineTail}</span>
         </h1>
         {/* Vertical divider */}
-        <span aria-hidden className="w-px self-stretch bg-white/25" />
+        <span aria-hidden className="w-[3px] self-stretch bg-white/25" />
         {/* Right column */}
         <p className="font-heading font-normal leading-[1.12] tracking-tight text-[clamp(1.4rem,3.6vw,2.5rem)]">
-          <span className="block text-ploy-neutral-inverse-200">Introducing Nightowls.</span>
-          <span className="block mt-1 font-semibold text-ploy-neutral-inverse-50">A new class of AI Agents.</span>
+          <span className="block text-ploy-neutral-inverse-400">Introducing Nightowls.</span>
+          <span className="block mt-1 text-ploy-neutral-inverse-50">A new class of AI Agents.</span>
         </p>
       </div>
       {/* Prompt box — normal flow now that the backdrop is hidden. */}

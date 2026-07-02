@@ -224,6 +224,7 @@ function HatchChatbox() {
     <form
       onSubmit={(e) => {
         e.preventDefault();
+        if (isBuild) return;
         setValue("");
       }}
       className="absolute left-0 right-0 mx-auto top-[36vh] z-30 w-[calc(100%-3rem)] max-w-4xl rounded-2xl border border-white/10 bg-black/45"
@@ -394,7 +395,6 @@ function HatchChatbox() {
           type="submit"
           surface={!isBuild}
           sheenSize={90}
-          disabled={isBuild}
           aria-disabled={isBuild}
           className={`h-9 shrink-0 self-center whitespace-nowrap rounded-lg font-heading font-bold text-[1.05rem] uppercase tracking-[0.12em] transition-colors ${
             isBuild

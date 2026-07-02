@@ -37,16 +37,19 @@ export default function HeroSection({
       className="relative isolate w-full min-h-screen flex flex-col items-center overflow-hidden bg-black"
     >
       {/* Headline block in the dark top zone */}
-      <div className="relative z-20 w-full max-w-4xl px-6 pt-[5rem] md:pt-[5.5rem] pb-4 flex flex-col items-center text-center gap-2">
-        <h1 className="font-heading font-normal leading-[1.08] tracking-tight text-ploy-neutral-inverse-50 text-[clamp(1.8rem,4.2vw,2.5rem)]">
-          <span className="block text-ploy-neutral-inverse-400">{headlineLead}</span>
-          <span className="block mt-3">{headlineTail}</span>
+      <div className="relative z-20 w-full max-w-6xl px-6 pt-[5rem] md:pt-[5.5rem] pb-4 flex flex-row items-stretch justify-center gap-6 md:gap-10 text-left">
+        {/* Left column */}
+        <h1 className="font-heading font-normal leading-[1.12] tracking-tight text-[clamp(1.4rem,3.6vw,2.5rem)]">
+          <span className="block text-ploy-neutral-inverse-200">{headlineLead}</span>
+          <span className="block mt-1 font-semibold text-ploy-neutral-inverse-50">{headlineTail}</span>
         </h1>
-        <p className="mt-8 font-heading font-normal leading-snug tracking-tight text-ploy-neutral-inverse-300 text-[clamp(1rem,2.2vw,1.375rem)]">
-          <span className="block">Introducing Nightowls.</span>
-          <span className="block">A new class of AI agents.</span>
+        {/* Vertical divider */}
+        <span aria-hidden className="w-px self-stretch bg-white/25" />
+        {/* Right column */}
+        <p className="font-heading font-normal leading-[1.12] tracking-tight text-[clamp(1.4rem,3.6vw,2.5rem)]">
+          <span className="block text-ploy-neutral-inverse-200">Introducing Nightowls.</span>
+          <span className="block mt-1 font-semibold text-ploy-neutral-inverse-50">A new class of AI Agents.</span>
         </p>
-
       </div>
       {/* Prompt box — normal flow now that the backdrop is hidden. */}
       <HatchChatbox />

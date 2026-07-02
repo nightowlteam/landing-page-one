@@ -37,7 +37,7 @@ export default function HeroSection({
       className="relative isolate w-full min-h-screen flex flex-col items-center overflow-hidden bg-black"
     >
       {/* Headline block in the dark top zone */}
-      <div className="relative z-20 w-full max-w-4xl px-6 pt-[6.375rem] md:pt-[7.125rem] pb-10 flex flex-col items-center text-center gap-2">
+      <div className="relative z-20 w-full max-w-4xl px-6 pt-[5rem] md:pt-[5.5rem] pb-4 flex flex-col items-center text-center gap-2">
         <h1 className="font-heading font-normal leading-[1.08] tracking-tight text-ploy-neutral-inverse-50 text-[clamp(1.8rem,4.2vw,2.5rem)]">
           <span className="block text-ploy-neutral-inverse-400">{headlineLead}</span>
           <span className="block mt-3">{headlineTail}</span>
@@ -52,12 +52,12 @@ export default function HeroSection({
       <HatchChatbox />
 
       {/* Hire-a-Nightowl carousel */}
-      <div className="relative z-20 mt-10 w-full max-w-5xl px-4">
+      <div className="relative z-20 mt-6 w-full max-w-5xl px-4">
         <NightowlHireCarousel />
       </div>
 
       {/* Marketplace note + scroll cue, pushed toward the bottom of the first screen. */}
-      <div className="relative z-20 mt-auto flex flex-col items-center gap-3 pt-10 pb-[3vh]">
+      <div className="relative z-20 mt-auto flex flex-col items-center gap-3 pt-6 pb-[3vh]">
         <span className="rounded-lg bg-black/50 px-4 py-2 font-mono text-[0.78rem] uppercase tracking-[0.28em] text-ploy-neutral-inverse-300">
           {fundraisingNote}
         </span>

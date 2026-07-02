@@ -157,7 +157,12 @@ const OPEN_SOURCE_MODELS = [
 
 const HATCH_TABS = ["Nightowl", "OWL AI", "Website", "Web App", "Mobile App", "Presentation"];
 
-const TYPE_WORDS = ["marketing", "coding", "analyst work", "architecture", "more"];
+const TYPE_WORDS = [
+  "I need an automated email and phone response agent",
+  "I need a financial analyst",
+  "Hatch me a trip planner agent",
+  "Can you make me a customer support Nightowl?",
+];
 
 /** Typewriter that types and deletes each word in sequence, looping forever. */
 function useTypewriter(words: string[]) {

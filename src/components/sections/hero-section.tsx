@@ -31,7 +31,7 @@ export default function HeroSection({
   tagline = "Agent Creation. Tokenized Intelligence.",
   ctaLabel = "Request Access",
   ctaHref = "#mission",
-  fundraisingNote = "Reg D 506(c) / Reg S — Fundraising now",
+  fundraisingNote = "Parliament Marketplace",
 }: HeroSectionProps) {
   return (
     <section

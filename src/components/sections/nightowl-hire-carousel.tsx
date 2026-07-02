@@ -89,16 +89,16 @@ export default function NightowlHireCarousel({
         {owls.map((owl, i) => (
           <SwiperSlide
             key={owl.name}
-            className="!w-[190px] sm:!w-[210px]"
+            className="!w-[150px] sm:!w-[168px]"
             onClick={() => swiperRef.current?.slideToLoop(i)}
           >
-            <div className="group relative aspect-[8/5] w-full origin-center scale-[0.92] overflow-hidden rounded-2xl border border-white/15 opacity-75 shadow-[0_18px_50px_-12px_rgba(0,0,0,0.85)] transition-[transform,opacity] duration-500 [.swiper-slide-active_&]:scale-100 [.swiper-slide-active_&]:opacity-100 [.swiper-slide-active_&]:ring-1 [.swiper-slide-active_&]:ring-ploy-accent-primary/60">
+            <div className="group relative aspect-[2/3] w-full origin-center scale-[0.92] overflow-hidden rounded-2xl border border-white/15 opacity-75 shadow-[0_18px_50px_-12px_rgba(0,0,0,0.85)] transition-[transform,opacity] duration-500 [.swiper-slide-active_&]:scale-100 [.swiper-slide-active_&]:opacity-100 [.swiper-slide-active_&]:ring-1 [.swiper-slide-active_&]:ring-ploy-accent-primary/60">
               <img
                 src={owl.img}
                 alt={`${owl.name} — ${owl.title}`}
                 draggable={false}
                 loading="lazy"
-                className="h-full w-full select-none object-cover object-top"
+                className="h-full w-full select-none object-cover object-center"
               />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent px-3 pb-3 pt-10 text-left">
                 <span className="block font-heading text-[0.95rem] font-medium leading-tight text-white">

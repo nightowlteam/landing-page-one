@@ -54,7 +54,7 @@ export default function NightowlHireCarousel({
   return (
     <div className="relative z-20 flex w-full flex-col items-center">
       <div className="mb-3 flex flex-col items-center gap-1 text-center">
-        <span className="font-heading text-[clamp(1.1rem,2.4vw,1.5rem)] font-normal tracking-tight text-[#39FF14]">
+        <span className="font-mono text-[clamp(1.1rem,2.4vw,1.5rem)] uppercase tracking-[0.28em] text-[#39FF14]">
           Parliament Marketplace
         </span>
         <h2 className="font-heading text-[clamp(1.1rem,2.4vw,1.5rem)] font-normal tracking-tight text-ploy-neutral-inverse-50">
@@ -121,7 +121,7 @@ export default function NightowlHireCarousel({
           sheenSize={110}
           aria-label="Previous Nightowl"
           onClick={() => swiperRef.current?.slidePrev()}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-ploy-neutral-inverse-100 hover:text-white"
+          className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 text-ploy-neutral-inverse-100 hover:text-white"
         >
           <ChevronLeft className="h-5 w-5" strokeWidth={1.5} />
         </GlassLink>
@@ -132,7 +132,7 @@ export default function NightowlHireCarousel({
           surface
           sheenSize={110}
           aria-label={`Hire ${activeOwl.name}, ${activeOwl.title}`}
-          className="flex h-10 items-center justify-center rounded-full border border-ploy-accent-primary px-6 font-mono text-[0.78rem] font-bold uppercase tracking-[0.16em] text-white transition-colors"
+          className="flex h-10 items-center justify-center rounded-lg border border-ploy-accent-primary px-6 font-mono text-[0.78rem] font-bold uppercase tracking-[0.16em] text-white transition-colors"
         >
           Hire {activeOwl.name.split(" ")[0]}
         </GlassLink>
@@ -144,7 +144,7 @@ export default function NightowlHireCarousel({
           sheenSize={110}
           aria-label="Next Nightowl"
           onClick={() => swiperRef.current?.slideNext()}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-ploy-neutral-inverse-100 hover:text-white"
+          className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 text-ploy-neutral-inverse-100 hover:text-white"
         >
           <ChevronRight className="h-5 w-5" strokeWidth={1.5} />
         </GlassLink>

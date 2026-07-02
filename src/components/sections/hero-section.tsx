@@ -289,7 +289,7 @@ function HatchChatbox() {
             );
           })}
         </div>
-        <div className="rounded-xl rounded-tl-none rounded-tr-none border border-t-transparent border-white/[0.14] bg-white/[0.06] p-4">
+        <div className="rounded-xl rounded-tl-none rounded-tr-none border border-t-transparent border-white/[0.14] bg-white/[0.06] p-4 backdrop-blur-md">
           <div className="flex gap-3">
             <OwlAvatar />
             <textarea

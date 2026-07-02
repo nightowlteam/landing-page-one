@@ -57,9 +57,9 @@ export default function NightowlHireCarousel({
         <span className="font-mono text-[1.05rem] uppercase tracking-[0.28em] text-[#39FF14]">
           Parliament Marketplace
         </span>
-        <h2 className="flex items-center justify-center gap-1.5 font-heading text-[clamp(0.95rem,2.1vw,1.35rem)] font-normal tracking-tight text-ploy-neutral-inverse-50">
+        <h2 className="flex items-center justify-center gap-1.5 font-heading text-[clamp(0.9rem,1.95vw,1.25rem)] font-normal tracking-tight text-ploy-neutral-inverse-50">
           <span>Hire your</span>
-          <img src="/nightowl-wordmark.png" alt="Nightowl" className="h-[0.82em] w-auto" />
+          <img src="/nightowl-wordmark.png" alt="Nightowl" className="h-[0.78em] w-auto" />
         </h2>
       </div>
 

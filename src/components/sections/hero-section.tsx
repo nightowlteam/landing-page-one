@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
-import { motion, MotionConfig } from "motion/react";
+import { motion } from "motion/react";
 import { ChevronDown } from "lucide-react";
 import { GlassLink } from "@/components/ui/glass-link";
+import NightowlHireCarousel from "./nightowl-hire-carousel";
 // NightowlAiWordmark (inline SVG) kept for swap-back; prompt box currently uses the PNG below.
 // import NightowlAiWordmark from "../svgs/nightowl-ai-wordmark";
 
@@ -13,9 +14,6 @@ import { GlassLink } from "@/components/ui/glass-link";
  * @ployComponentStatus stable
  * @ployComponentDescription Cinematic hero for Nightowl AI. Deep-black canvas: the headline, a visual-only "Hatch Your Nightowl" AI chatbox (typeable, not wired to a backend), and Reg D / Reg S note sit in a dark top zone, then the FULL original intelligence-artifact image (matte owl monolith over a night city) is shown full-width below the CTA. The image is pulled up behind the header (-mt) so the monolith keeps its position while the whole original sky is revealed, with a tall fade from the very top of the image into the black header zone; the city/podium rolls past the fold and a scroll cue anchors to the bottom of the first viewport. Backdrop is animated (motion/react, MotionConfig reducedMotion="never" so the ambient loop always plays): slow Ken Burns drift/zoom, a calm neon-magenta (#FC0199) glow pulsing at the monolith slit (0.4 peak / 4s), and two drifting fog layers. The CTA carries a matching slow magenta halo pulse (.ploy-cta-pulse). Single neon-magenta signal accent.
  */
-const HERO_IMAGE =
-  "https://storage.googleapis.com/ployai/29ab5b5b-8bd1-4d33-a65a-8cfe28044d4f/user/105287f1-ai-generated-1782319746989.png";
-
 interface HeroSectionProps {
   headlineLead?: string;
   headlineTail?: string;
@@ -167,7 +165,7 @@ function HatchChatbox() {
         if (isBuild) return;
         setValue("");
       }}
-      className="absolute left-0 right-0 mx-auto top-[40vh] z-30 w-[calc(100%-3rem)] max-w-4xl rounded-2xl border-[2px] border-white/25 bg-black/45"
+      className="relative z-30 mx-auto mt-4 w-[calc(100%-3rem)] max-w-4xl rounded-2xl border-[2px] border-white/25 bg-black/45"
     >
       {/* Uniform bg-black/45 across the entire panel. The inner prompt box adds no
           fill of its own, so its white outline simply frames the same dark surface. */}

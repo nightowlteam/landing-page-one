@@ -345,7 +345,7 @@ function HatchChatbox() {
               : "text-ploy-neutral-inverse-200 hover:text-ploy-neutral-inverse-50"
           }`}
         >
-          OWL OPTIMIZED
+          OWL AI OPTIMIZED
         </GlassLink>
         {HATCH_MODELS.map((model) => {
           const active = model === activeModel;

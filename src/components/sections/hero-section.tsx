@@ -216,7 +216,9 @@ function HatchChatbox() {
   const trailText = null;
   const wordmarkSrc = isOwl || isBuild ? "/owl-wordmark.svg" : "/nightowl-wordmark.png";
   const wordmarkAlt = isOwl || isBuild ? "OWL AI" : "Nightowl";
-  const promptPlaceholder = isOwl
+  const promptPlaceholder = isBuild
+    ? "COMING SOON"
+    : isOwl
     ? "Select your model below or let OWL AI optimize for you. Ask anything you would ask AI to do including creating images, videos, 3D models, research reports, and more."
     : `How can your Nightowl AI agent work for you? ${typed}`;
 
@@ -407,7 +409,7 @@ function HatchChatbox() {
           {isOwl ? (
             <img src="/owl-ai-logo.svg" alt="OWL AI" className="h-6 w-6" />
           ) : (
-            <span className="pl-[0.12em]">{isBuild ? "Coming soon" : "Hatch"}</span>
+            <span className="pl-[0.12em]">{isBuild ? "Build" : "Hatch"}</span>
           )}
         </GlassLink>
       </div>

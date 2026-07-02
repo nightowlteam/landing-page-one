@@ -214,6 +214,13 @@ function HatchChatbox() {
   const [activeModel, setActiveModel] = useState("OWL OPTIMIZED");
   const [activeTab, setActiveTab] = useState("Nightowl");
   const typed = useTypewriter(TYPE_WORDS);
+  const BUILD_TABS = ["Website", "Web App", "Mobile App", "Presentation"];
+  const isBuild = BUILD_TABS.includes(activeTab);
+  const isOwl = activeTab === "OWL AI";
+  const leadText = isBuild ? "Have" : isOwl ? "Chat with" : "Hatch your";
+  const trailText = isBuild ? `Build your ${activeTab}` : null;
+  const wordmarkSrc = isOwl || isBuild ? "/owl-wordmark.svg" : "/nightowl-wordmark.png";
+  const wordmarkAlt = isOwl || isBuild ? "OWL AI" : "Nightowl";
 
   return (
     <form
@@ -228,7 +235,7 @@ function HatchChatbox() {
       <div className="flex justify-center px-5 pt-5 pb-4">
         <div className="inline-flex flex-wrap items-baseline justify-center gap-x-1 gap-y-2">
           <span className="font-heading text-[clamp(1.8rem,4.2vw,2.5rem)] leading-[1.08] tracking-tight text-ploy-neutral-inverse-50">
-            {activeTab === "OWL AI" ? "Chat with" : "Hatch your"}
+            {leadText}
           </span>
           {/* Height = cap-height of the Satoshi "H" in "Hatch" (~0.7 of the heading
               font-size), tied to the same responsive clamp so it tracks the text. */}
@@ -242,8 +249,8 @@ function HatchChatbox() {
               className="pointer-events-none absolute left-[46%] top-1/2 -z-10 w-[118%] max-w-none -translate-x-1/2 -translate-y-1/2 -scale-x-100 select-none opacity-40 brightness-50 transition-[opacity,filter] duration-500 ease-out group-hover:opacity-100 group-hover:brightness-100"
             />
             <img
-              src={activeTab === "OWL AI" ? "/owl-wordmark.svg" : "/nightowl-wordmark.png"}
-              alt={activeTab === "OWL AI" ? "OWL" : "Nightowl"}
+              src={wordmarkSrc}
+              alt={wordmarkAlt}
               className="relative top-[1px] h-[clamp(1.26rem,2.94vw,1.75rem)] w-auto"
             />
             {/* Glassmorphism explainer popup, revealed on hover */}
@@ -263,6 +270,11 @@ function HatchChatbox() {
               </span>
             </span>
           </span>
+          {trailText && (
+            <span className="font-heading text-[clamp(1.8rem,4.2vw,2.5rem)] leading-[1.08] tracking-tight text-ploy-neutral-inverse-50">
+              {trailText}
+            </span>
+          )}
         </div>
       </div>
 

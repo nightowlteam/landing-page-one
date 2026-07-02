@@ -61,7 +61,7 @@ export default function HeroSection({
       <HatchChatbox />
 
       {/* Hire-a-Nightowl carousel */}
-      <div className="relative z-20 mt-1 w-full max-w-5xl px-4">
+      <div className="relative z-20 mt-8 w-full max-w-5xl px-4">
         <NightowlHireCarousel />
       </div>
 

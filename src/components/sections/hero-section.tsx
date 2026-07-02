@@ -60,7 +60,7 @@ export default function HeroSection({
       </div>
 
       {/* Marketplace note + scroll cue, pushed toward the bottom of the first screen. */}
-      <div className="relative z-20 mt-auto flex flex-col items-center gap-3 pt-4 pb-[2vh]">
+      <div className="relative z-20 mt-5 flex flex-col items-center gap-3 pb-[2vh]">
         <motion.a
           href="#platform"
           aria-label="Scroll to explore"

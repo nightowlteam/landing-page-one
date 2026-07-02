@@ -397,14 +397,14 @@ function HatchChatbox() {
           as="button"
           type="submit"
           surface={!isBuild}
-          sheenSize={90}
+          sheenSize={isBuild ? 90 : 110}
           aria-disabled={isBuild}
-          className={`h-9 shrink-0 self-center whitespace-nowrap rounded-lg font-heading font-bold text-[1.05rem] uppercase tracking-[0.12em] transition-colors ${
+          className={`h-9 shrink-0 self-center whitespace-nowrap rounded-lg font-mono font-bold text-[0.78rem] uppercase tracking-[0.16em] transition-colors ${
             isBuild
               ? "cursor-not-allowed px-5 bg-white/[0.07] text-ploy-neutral-inverse-500"
               : isOwl
-                ? "w-9 px-0 bg-[#FC0199]/80 text-white hover:bg-[#FC0199]"
-                : "px-5 bg-[#FC0199]/80 text-white hover:bg-[#FC0199]"
+                ? "w-9 px-0 border border-ploy-accent-primary text-white"
+                : "px-4 border border-ploy-accent-primary text-white"
           }`}
         >
           {isOwl ? (

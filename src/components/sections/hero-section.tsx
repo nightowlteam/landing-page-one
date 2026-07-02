@@ -155,7 +155,7 @@ const OPEN_SOURCE_MODELS = [
   "Qwen 2",
 ];
 
-const HATCH_TABS = ["Nightowl", "Composable Chat", "Website", "Web App", "Mobile App", "Presentation"];
+const HATCH_TABS = ["Nightowl", "OWL AI", "Website", "Web App", "Mobile App", "Presentation"];
 
 function OwlAvatar() {
   return (
@@ -318,7 +318,7 @@ function HatchChatbox() {
       {/* Bottom dark group: model selectors + action buttons inline, then Hatch submit */}
       <div className="flex items-stretch gap-2 px-5 pb-5 pt-1">
         <div className="flex min-w-0 flex-1 flex-col gap-3">
-        {activeTab === "Composable Chat" && (
+        {activeTab === "OWL AI" && (
         <div className="flex flex-wrap items-center gap-2">
         <GlassLink
           as="button"
@@ -385,9 +385,15 @@ function HatchChatbox() {
           type="submit"
           surface
           sheenSize={90}
-          className="h-9 shrink-0 self-center rounded-lg bg-[#FC0199]/80 px-5 font-heading font-bold text-[1.05rem] uppercase tracking-[0.12em] text-black transition-colors hover:bg-[#FC0199]"
+          className={`h-9 shrink-0 self-center rounded-lg bg-[#FC0199]/80 font-heading font-bold text-[1.05rem] uppercase tracking-[0.12em] text-black transition-colors hover:bg-[#FC0199] ${
+            activeTab === "OWL AI" ? "w-9 px-0" : "px-5"
+          }`}
         >
-          Hatch
+          {activeTab === "OWL AI" ? (
+            <img src="/owl-ai-logo.svg" alt="OWL AI" className="h-6 w-6" />
+          ) : (
+            "Hatch"
+          )}
         </GlassLink>
       </div>
     </form>

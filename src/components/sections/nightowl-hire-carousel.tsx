@@ -82,12 +82,18 @@ export default function NightowlHireCarousel({
         coverflowEffect={{
           rotate: 0,
           stretch: 0,
-          depth: 160,
-          modifier: 2.4,
-          scale: 0.82,
+          depth: 220,
+          modifier: 2.2,
+          scale: 0.8,
           slideShadows: false,
         }}
-        className="w-full !overflow-visible !py-2"
+        style={{
+          maskImage:
+            "linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%)",
+        }}
+        className="w-full !overflow-hidden !px-6 !py-2"
       >
         {owls.map((owl, i) => (
           <SwiperSlide

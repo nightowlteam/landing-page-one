@@ -130,9 +130,9 @@ export default function NightowlHireCarousel({
           as="button"
           type="button"
           surface
-          sheenSize={130}
+          sheenSize={110}
           aria-label={`Hire ${activeOwl.name}, ${activeOwl.title}`}
-          className="h-10 rounded-full border border-ploy-accent-primary bg-[#FC0199]/85 px-6 font-mono text-[0.78rem] font-bold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#FC0199]"
+          className="flex h-10 items-center justify-center rounded-full border border-ploy-accent-primary px-6 font-mono text-[0.78rem] font-bold uppercase tracking-[0.16em] text-white transition-colors"
         >
           Hire {activeOwl.name.split(" ")[0]}
         </GlassLink>

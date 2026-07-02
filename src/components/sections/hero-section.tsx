@@ -357,26 +357,6 @@ function HatchChatbox() {
         </div>
         )}
         </div>
-        <GlassLink
-          as="button"
-          type="submit"
-          surface={!isBuild}
-          sheenSize={isBuild ? 90 : 110}
-          aria-disabled={isBuild}
-          className={`h-9 shrink-0 self-center whitespace-nowrap rounded-lg font-mono font-bold text-[0.78rem] uppercase tracking-[0.16em] transition-colors ${
-            isBuild
-              ? "cursor-not-allowed px-5 bg-white/[0.07] text-ploy-neutral-inverse-500"
-              : isOwl
-                ? "w-9 px-0 border border-ploy-accent-primary text-white"
-                : "px-4 border border-ploy-accent-primary text-white"
-          }`}
-        >
-          {isOwl ? (
-            <img src="/owl-ai-logo.svg" alt="OWL AI" className="h-6 w-6" />
-          ) : (
-            <span className="pl-[0.12em]">{isBuild ? "Build" : "Hatch"}</span>
-          )}
-        </GlassLink>
       </div>
     </form>
 

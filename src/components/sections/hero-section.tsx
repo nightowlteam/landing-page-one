@@ -34,10 +34,10 @@ export default function HeroSection({
   return (
     <section
       id="hero"
-      className="relative isolate w-full min-h-[100dvh] flex flex-col items-center overflow-hidden bg-black pt-[clamp(4.5rem,7vh,6rem)] pb-[clamp(0.5rem,2vh,1.25rem)]"
+      className="relative isolate w-full min-h-[100dvh] flex flex-col items-center overflow-hidden bg-black pt-[clamp(3.75rem,6vh,5.75rem)] pb-[clamp(0.4rem,1.6vh,1.1rem)]"
     >
       {/* Vertically-centered content group that scales with viewport height */}
-      <div className="relative z-20 flex w-full flex-1 flex-col items-center justify-center gap-[clamp(0.75rem,3.5vh,2.5rem)]">
+      <div className="relative z-20 flex w-full flex-1 flex-col items-center justify-center gap-[clamp(0.4rem,2.6vh,2.25rem)]">
       {/* Headline block */}
       <div className="w-full max-w-6xl px-6 flex flex-col items-center">
         {/* Width-fitting wrapper: the horizontal rule below spans exactly from the
@@ -178,7 +178,7 @@ function HatchChatbox() {
     >
       {/* Uniform bg-black/45 across the entire panel. The inner prompt box adds no
           fill of its own, so its white outline simply frames the same dark surface. */}
-      <div className="flex justify-center px-5 pt-8 pb-4">
+      <div className="flex justify-center px-5 pt-[clamp(0.75rem,2.2vh,2rem)] pb-[clamp(0.5rem,1.6vh,1rem)]">
         <div className="inline-flex flex-wrap items-baseline justify-center gap-x-1 gap-y-2">
           <span className="font-heading text-[clamp(1.8rem,4.2vw,2.5rem)] leading-[1.08] tracking-tight text-ploy-neutral-inverse-50">
             {leadText}

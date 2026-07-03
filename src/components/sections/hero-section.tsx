@@ -34,10 +34,12 @@ export default function HeroSection({
   return (
     <section
       id="hero"
-      className="relative isolate w-full min-h-screen flex flex-col items-center overflow-hidden bg-black"
+      className="relative isolate w-full min-h-[100dvh] flex flex-col items-center overflow-hidden bg-black pt-[clamp(4.5rem,7vh,6rem)] pb-[clamp(0.5rem,2vh,1.25rem)]"
     >
-      {/* Headline block in the dark top zone */}
-      <div className="relative z-20 w-full max-w-6xl px-6 pt-[7.75rem] md:pt-[8rem] pb-3 flex flex-col items-center">
+      {/* Vertically-centered content group that scales with viewport height */}
+      <div className="relative z-20 flex w-full flex-1 flex-col items-center justify-center gap-[clamp(0.75rem,3.5vh,2.5rem)]">
+      {/* Headline block */}
+      <div className="w-full max-w-6xl px-6 flex flex-col items-center">
         {/* Width-fitting wrapper: the horizontal rule below spans exactly from the
             left edge of the left column to the right edge of the right column. */}
         <div className="inline-flex flex-col items-stretch text-left">
@@ -61,8 +63,9 @@ export default function HeroSection({
       <HatchChatbox />
 
       {/* Hire-a-Nightowl carousel */}
-      <div className="relative z-20 mt-8 w-full max-w-5xl px-4">
+      <div className="relative z-20 w-full max-w-5xl px-4">
         <NightowlHireCarousel />
+      </div>
       </div>
 
       {/* Marketplace note + scroll cue, pushed toward the bottom of the first screen. */}
@@ -171,7 +174,7 @@ function HatchChatbox() {
         if (isBuild) return;
         setValue("");
       }}
-      className="relative z-30 mx-auto mt-4 w-[calc(100%-3rem)] max-w-4xl rounded-2xl border-[2px] border-transparent bg-black/45"
+      className="relative z-30 mx-auto w-[calc(100%-3rem)] max-w-4xl rounded-2xl border-[2px] border-transparent bg-black/45"
     >
       {/* Uniform bg-black/45 across the entire panel. The inner prompt box adds no
           fill of its own, so its white outline simply frames the same dark surface. */}

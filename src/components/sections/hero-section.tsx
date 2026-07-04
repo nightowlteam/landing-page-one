@@ -46,6 +46,7 @@ export default function HeroSection({
         </h1>
         <p className="font-heading font-normal leading-[1.12] tracking-tight text-[clamp(0.84rem,2.06vw,1.4rem)] text-ploy-neutral-inverse-300">
           Introducing Nightowls. A new class of AI Agents.
+          
         </p>
       </div>
       {/* Prompt box — normal flow now that the backdrop is hidden. */}

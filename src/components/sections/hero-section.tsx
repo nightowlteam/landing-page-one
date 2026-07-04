@@ -39,25 +39,13 @@ export default function HeroSection({
       {/* Vertically-centered content group that scales with viewport height */}
       <div className="relative z-20 flex w-full flex-1 flex-col items-center justify-center gap-[clamp(0.4rem,2.6vh,2.25rem)]">
       {/* Headline block */}
-      <div className="w-full max-w-6xl px-6 flex flex-col items-center">
-        {/* Width-fitting wrapper: the horizontal rule below spans exactly from the
-            left edge of the left column to the right edge of the right column. */}
-        <div className="inline-flex flex-col items-stretch text-left">
-          <div className="flex flex-row items-stretch justify-center gap-6 md:gap-10">
-            {/* Left column */}
-            <h1 className="font-heading font-normal leading-[1.12] tracking-tight text-[clamp(1.05rem,2.6vw,1.75rem)]">
-              <span className="block text-ploy-neutral-inverse-400">{headlineLead}</span>
-              <span className="block mt-1 text-ploy-neutral-inverse-50">{headlineTail}</span>
-            </h1>
-            {/* Vertical divider */}
-            <span aria-hidden className="w-px self-stretch mt-[3px] bg-white/25" />
-            {/* Right column */}
-            <p className="font-heading font-normal leading-[1.12] tracking-tight text-[clamp(1.05rem,2.6vw,1.75rem)]">
-              <span className="block text-ploy-neutral-inverse-400">Introducing Nightowls.</span>
-              <span className="block mt-1 text-ploy-neutral-inverse-50">A new class of AI Agents.</span>
-            </p>
-          </div>
-        </div>
+      <div className="w-full max-w-6xl px-6 flex flex-col items-center text-center gap-3">
+        <h1 className="font-heading font-normal leading-[1.08] tracking-tight text-[clamp(1.8rem,4.2vw,2.5rem)] text-ploy-neutral-inverse-50">
+          {headlineLead} {headlineTail}
+        </h1>
+        <p className="font-heading font-normal leading-[1.12] tracking-tight text-[clamp(1.05rem,2.6vw,1.75rem)] text-ploy-neutral-inverse-300">
+          Introducing Nightowls. A new class of AI Agents.
+        </p>
       </div>
       {/* Prompt box — normal flow now that the backdrop is hidden. */}
       <HatchChatbox />
@@ -101,7 +89,7 @@ const OPEN_SOURCE_MODELS = [
   "Qwen 2",
 ];
 
-const HATCH_TABS = ["Nightowl", "OWL AI", "Website", "Web App", "Mobile App", "Presentation"];
+const HATCH_TABS = ["Nightowl", "OWL AI", "Website", "Mobile App", "Presentation"];
 
 const TYPE_WORDS = [
   "I need an automated email and phone response agent",
@@ -154,7 +142,7 @@ function HatchChatbox() {
   const [activeModel, setActiveModel] = useState("OWL OPTIMIZED");
   const [activeTab, setActiveTab] = useState("Nightowl");
   const typed = useTypewriter(TYPE_WORDS);
-  const BUILD_TABS = ["Website", "Web App", "Mobile App", "Presentation"];
+  const BUILD_TABS = ["Website", "Mobile App", "Presentation"];
   const isBuild = BUILD_TABS.includes(activeTab);
   const isOwl = activeTab === "OWL AI";
   const leadText = isBuild ? "Build with" : isOwl ? "Chat with" : "Hatch your";
@@ -174,7 +162,7 @@ function HatchChatbox() {
         if (isBuild) return;
         setValue("");
       }}
-      className="relative z-30 mx-auto w-[calc(100%-3rem)] max-w-4xl rounded-2xl border-[2px] border-transparent bg-black/45"
+      className="relative z-30 mx-auto w-[calc(100%-3rem)] max-w-[46.7rem] rounded-2xl border-[2px] border-ploy-accent-primary/30 bg-ploy-accent-primary/10"
     >
       {/* Uniform bg-black/45 across the entire panel. The inner prompt box adds no
           fill of its own, so its white outline simply frames the same dark surface. */}

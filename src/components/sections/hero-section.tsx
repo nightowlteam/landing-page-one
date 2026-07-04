@@ -44,7 +44,7 @@ export default function HeroSection({
           <span className="block text-ploy-neutral-inverse-400">{headlineLead}</span>
           <span className="block text-ploy-neutral-inverse-50">{headlineTail}</span>
         </h1>
-        <p className="font-heading font-normal leading-[1.12] tracking-tight text-[clamp(1.05rem,2.6vw,1.75rem)] text-ploy-neutral-inverse-300">
+        <p className="font-heading font-normal leading-[1.12] tracking-tight text-[clamp(0.84rem,2.06vw,1.4rem)] text-ploy-neutral-inverse-300">
           Introducing Nightowls. A new class of AI Agents.
         </p>
       </div>

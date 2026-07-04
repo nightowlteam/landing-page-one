@@ -39,9 +39,10 @@ export default function HeroSection({
       {/* Vertically-centered content group that scales with viewport height */}
       <div className="relative z-20 flex w-full flex-1 flex-col items-center justify-center gap-[clamp(0.4rem,2.6vh,2.25rem)]">
       {/* Headline block */}
-      <div className="w-full max-w-6xl px-6 flex flex-col items-center text-center gap-3">
-        <h1 className="font-heading font-normal leading-[1.08] tracking-tight text-[clamp(1.8rem,4.2vw,2.5rem)] text-ploy-neutral-inverse-50">
-          {headlineLead} {headlineTail}
+      <div className="w-full max-w-6xl px-6 flex flex-col items-center text-center gap-6">
+        <h1 className="font-heading font-normal leading-[1.12] tracking-tight text-[clamp(1.8rem,4.2vw,2.5rem)]">
+          <span className="block text-ploy-neutral-inverse-400">{headlineLead}</span>
+          <span className="block text-ploy-neutral-inverse-50">{headlineTail}</span>
         </h1>
         <p className="font-heading font-normal leading-[1.12] tracking-tight text-[clamp(1.05rem,2.6vw,1.75rem)] text-ploy-neutral-inverse-300">
           Introducing Nightowls. A new class of AI Agents.
@@ -49,6 +50,11 @@ export default function HeroSection({
       </div>
       {/* Prompt box — normal flow now that the backdrop is hidden. */}
       <HatchChatbox />
+
+      {/* Faint divider — separates the Parliament marketplace zone from the prompt box */}
+      <div className="w-full max-w-4xl px-4">
+        <div className="h-px w-full bg-white/10" />
+      </div>
 
       {/* Hire-a-Nightowl carousel */}
       <div className="relative z-20 w-full max-w-5xl px-4">
@@ -162,13 +168,13 @@ function HatchChatbox() {
         if (isBuild) return;
         setValue("");
       }}
-      className="relative z-30 mx-auto w-[calc(100%-3rem)] max-w-[46.7rem] rounded-2xl border-[2px] border-ploy-accent-primary/30 bg-ploy-accent-primary/10"
+      className="relative z-30 mx-auto w-[calc(100%-3rem)] max-w-[46.7rem] rounded-2xl bg-ploy-accent-primary/5"
     >
       {/* Uniform bg-black/45 across the entire panel. The inner prompt box adds no
           fill of its own, so its white outline simply frames the same dark surface. */}
       <div className="flex justify-center px-5 pt-[clamp(0.75rem,2.2vh,2rem)] pb-[clamp(0.5rem,1.6vh,1rem)]">
         <div className="inline-flex flex-wrap items-baseline justify-center gap-x-1 gap-y-2">
-          <span className="font-heading text-[clamp(1.8rem,4.2vw,2.5rem)] leading-[1.08] tracking-tight text-ploy-neutral-inverse-50">
+          <span className="font-heading text-[clamp(1.05rem,2.6vw,1.75rem)] leading-[1.12] tracking-tight text-ploy-neutral-inverse-50">
             {leadText}
           </span>
           {/* Height = cap-height of the Satoshi "H" in "Hatch" (~0.7 of the heading
@@ -185,7 +191,7 @@ function HatchChatbox() {
             <img
               src={wordmarkSrc}
               alt={wordmarkAlt}
-              className="relative top-[1px] h-[clamp(1.26rem,2.94vw,1.75rem)] w-auto"
+              className="relative top-[1px] h-[clamp(0.9rem,2.1vw,1.25rem)] w-auto"
             />
             {/* Glassmorphism explainer popup, revealed on hover — Nightowl tab only */}
             {/* pl-4 is a transparent hover bridge so the cursor can cross from the
@@ -207,7 +213,7 @@ function HatchChatbox() {
             )}
           </span>
           {trailText && (
-            <span className="font-heading text-[clamp(1.8rem,4.2vw,2.5rem)] leading-[1.08] tracking-tight text-ploy-neutral-inverse-50">
+            <span className="font-heading text-[clamp(1.05rem,2.6vw,1.75rem)] leading-[1.12] tracking-tight text-ploy-neutral-inverse-50">
               {trailText}
             </span>
           )}
@@ -247,7 +253,7 @@ function HatchChatbox() {
             );
           })}
         </div>
-        <div className="rounded-xl rounded-tl-none rounded-tr-none border border-t-transparent border-white/[0.14] bg-white/[0.06] p-4 backdrop-blur-md">
+        <div className="rounded-xl rounded-tl-none rounded-tr-none border border-t-transparent border-white/[0.14] bg-black/50 p-4 backdrop-blur-md">
           <textarea
             rows={2}
             value={value}

@@ -95,7 +95,7 @@ export default function NightowlHireCarousel({
             className="!w-[clamp(96px,13.5vh,148px)]"
             onClick={() => swiperRef.current?.slideToLoop(i)}
           >
-            <div className="group relative aspect-[200/255] w-full origin-center scale-[0.92] overflow-hidden rounded-2xl border border-white/15 opacity-75 shadow-[0_18px_50px_-12px_rgba(0,0,0,0.85)] transition-[transform,opacity] duration-500 [.swiper-slide-active_&]:scale-100 [.swiper-slide-active_&]:opacity-100 [.swiper-slide-active_&]:ring-1 [.swiper-slide-active_&]:ring-ploy-accent-primary/60">
+            <div className="group relative aspect-[200/255] w-full origin-center scale-[0.92] overflow-hidden rounded-2xl border border-[#39FF14]/60 opacity-75 shadow-[0_18px_50px_-12px_rgba(0,0,0,0.85)] transition-[transform,opacity] duration-500 [.swiper-slide-active_&]:scale-100 [.swiper-slide-active_&]:opacity-100 [.swiper-slide-active_&]:ring-1 [.swiper-slide-active_&]:ring-[#39FF14]/80">
               <img
                 src={owl.img}
                 alt={`${owl.name} — ${owl.title}`}
@@ -136,7 +136,7 @@ export default function NightowlHireCarousel({
           surface
           sheenSize={110}
           aria-label={`Hire ${activeOwl.name}, ${activeOwl.title}`}
-          className="flex h-10 items-center justify-center rounded-lg border border-ploy-accent-primary px-6 font-mono text-[0.78rem] font-bold uppercase tracking-[0.16em] text-white transition-colors"
+          className="flex h-10 items-center justify-center rounded-lg border border-[#39FF14] px-6 font-mono text-[0.78rem] font-bold uppercase tracking-[0.16em] text-white transition-colors"
         >
           Hire {activeOwl.name.split(" ")[0]}
         </GlassLink>

@@ -51,8 +51,8 @@ export default function HeroSection({
       {/* Prompt box — normal flow now that the backdrop is hidden. */}
       <HatchChatbox />
 
-      {/* Faint divider — matches the prompt box width/centering to separate the Parliament zone */}
-      <div className="mx-auto w-[calc(100%-3rem)] max-w-[46.7rem]">
+      {/* Faint divider — separates the Parliament marketplace zone from the prompt box */}
+      <div className="w-full max-w-4xl px-4">
         <div className="h-px w-full bg-white/10" />
       </div>
 

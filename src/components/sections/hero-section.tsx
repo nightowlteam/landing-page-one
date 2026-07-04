@@ -53,7 +53,7 @@ export default function HeroSection({
 
       {/* Faint divider — separates the Parliament marketplace zone from the prompt box */}
       <div className="w-full max-w-4xl px-4">
-        <div className="h-px w-full bg-white/10" />
+        <div className="h-0.5 w-full bg-white/20" />
       </div>
 
       {/* Hire-a-Nightowl carousel */}
@@ -168,7 +168,7 @@ function HatchChatbox() {
         if (isBuild) return;
         setValue("");
       }}
-      className="relative z-30 mx-auto w-[calc(100%-3rem)] max-w-[46.7rem] rounded-2xl bg-ploy-accent-primary/5"
+      className="relative z-30 mx-auto w-[calc(100%-3rem)] max-w-[46.7rem] rounded-2xl bg-ploy-accent-primary/20"
     >
       {/* Uniform bg-black/45 across the entire panel. The inner prompt box adds no
           fill of its own, so its white outline simply frames the same dark surface. */}
@@ -253,7 +253,7 @@ function HatchChatbox() {
             );
           })}
         </div>
-        <div className="rounded-xl rounded-tl-none rounded-tr-none border border-t-transparent border-white/[0.14] bg-black/50 p-4 backdrop-blur-md">
+        <div className="rounded-xl rounded-tl-none rounded-tr-none border border-t-transparent border-white/[0.14] bg-white/[0.06] p-4 backdrop-blur-md">
           <textarea
             rows={2}
             value={value}

@@ -221,7 +221,7 @@ function HatchChatbox() {
       </div>
 
       {/* Inner prompt box with connected file-folder tabs riding on top */}
-      <div className="px-5 py-4">
+      <div className="px-[17px] py-[13px]">
         {/* Glassmorphism file tabs — active tab shares the box fill and drops its
             bottom border (with a 1px overlap) so it reads as one continuous surface. */}
         <div className="flex w-full items-end gap-1">

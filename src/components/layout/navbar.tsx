@@ -14,7 +14,7 @@ import { GlassLink } from "@/components/ui/glass-link";
 const NAV_LINKS = [
   { label: "Platform", href: "#platform" },
   { label: "Token", href: "#token" },
-  { label: "Security", href: "#security" },
+  { label: "Parliament", href: "#security" },
   { label: "Mission", href: "#mission" },
 ];
 

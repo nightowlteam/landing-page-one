@@ -369,7 +369,7 @@ function HatchChatbox() {
               <button
                 type="button"
                 onClick={() => setActiveModel("OWL OPTIMIZED")}
-                className={`h-8 shrink-0 rounded-md border px-2 font-body text-[0.68rem] whitespace-nowrap transition-colors ${
+                className={`h-8 shrink-0 rounded-md border px-1.5 font-body text-[0.68rem] whitespace-nowrap transition-colors ${
                   activeModel === "OWL OPTIMIZED"
                     ? "border-ploy-accent-primary bg-white/[0.05] font-bold text-ploy-accent-primary"
                     : "border-white/[0.14] bg-white/[0.04] text-ploy-neutral-inverse-300 hover:border-white/25 hover:text-ploy-neutral-inverse-50"
@@ -390,9 +390,9 @@ function HatchChatbox() {
                         // Size each dropdown to its shown text (label, or the
                         // selected model) instead of its widest option, so the
                         // arrow sits snug like ChatGPT's and all fit on one row.
-                        width: `calc(${(active ? activeModel : provider.label).length}ch + 2rem)`,
+                        width: `calc(${(active ? activeModel : provider.label).length}ch + 1.5rem)`,
                       }}
-                      className={`h-8 appearance-none rounded-md border pl-2 pr-5 font-body text-[0.68rem] backdrop-blur-md focus:outline-none ${
+                      className={`h-8 appearance-none rounded-md border pl-1.5 pr-4 font-body text-[0.68rem] backdrop-blur-md focus:outline-none ${
                         active
                           ? "border-ploy-accent-primary bg-white/[0.05] font-bold text-ploy-accent-primary"
                           : "border-white/[0.14] bg-white/[0.04] text-ploy-neutral-inverse-300 hover:border-white/25 hover:text-ploy-neutral-inverse-50"
@@ -407,7 +407,7 @@ function HatchChatbox() {
                         </option>
                       ))}
                     </select>
-                    <ChevronDown className="pointer-events-none absolute right-1.5 top-1/2 h-3 w-3 -translate-y-1/2 text-ploy-neutral-inverse-400" />
+                    <ChevronDown className="pointer-events-none absolute right-1 top-1/2 h-3 w-3 -translate-y-1/2 text-ploy-neutral-inverse-400" />
                   </div>
                 );
               })}

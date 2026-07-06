@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, type MouseEvent } from "react";
 import { motion } from "motion/react";
 import { ChevronDown, Plus } from "lucide-react";
 import { GlassLink } from "@/components/ui/glass-link";
@@ -186,6 +186,28 @@ function useTypewriter(words: string[]) {
  * submitting clears the field; model pills and action buttons are decorative.
  * Glassmorphism panel matching the site's accent system, floated lower over the monument.
  */
+/** Cursor-following sheen: writes --mx/--my so a radial magenta glow can track the pointer,
+ *  matching the GlassLink hover overlay on the Hatch button. */
+function trackSheen(e: MouseEvent<HTMLElement>) {
+  const el = e.currentTarget;
+  const r = el.getBoundingClientRect();
+  el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+  el.style.setProperty("--my", `${e.clientY - r.top}px`);
+}
+
+/** Decorative cursor-following magenta sheen overlay, same recipe as GlassLink. */
+function Sheen({ size = 90 }: { size?: number }) {
+  return (
+    <span
+      aria-hidden
+      className="pointer-events-none absolute inset-0 z-20 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+      style={{
+        background: `radial-gradient(${size}px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklch, var(--ploy-accent-primary) 38%, transparent), transparent 62%)`,
+      }}
+    />
+  );
+}
+
 function HatchChatbox() {
   const [value, setValue] = useState("");
   const [activeModel, setActiveModel] = useState("OWL OPTIMIZED");

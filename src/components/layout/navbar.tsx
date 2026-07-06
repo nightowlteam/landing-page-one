@@ -11,8 +11,10 @@ import { GlassLink } from "@/components/ui/glass-link";
  * @ployComponentStatus stable
  * @ployComponentDescription Fixed top navigation for the cinematic Nightowl redesign: silver wordmark logo left, centered mono nav links, an outlined Request Access button, social glyphs, and a small neon-magenta status dot. Monochrome black/silver with a single neon-magenta signal accent. Center links, the Request Access CTA, and the social-icon buttons all use the shared GlassLink component — frosted glassmorphism that fades in on hover with a cursor-following neon-magenta sheen and a tactile press (scale + accent border) reaction.
  */
-const NAV_LINKS = [
-  { label: "Parliament", href: "#security" },
+const NAV_LINKS: { label: string; href: string; sheenColor?: string }[] = [
+  // Parliament recolors only its hover glow to the neon green of the
+  // "Parliament Marketplace" label; rest state stays identical to the others.
+  { label: "Parliament", href: "#security", sheenColor: "#39FF14" },
   { label: "Platform", href: "#platform" },
   { label: "Mission", href: "#mission" },
   { label: "Token", href: "#token" },
@@ -41,6 +43,7 @@ export default function Navbar() {
               href={link.href}
               surface
               sheenSize={110}
+              sheenColor={link.sheenColor}
               className="rounded-lg px-4 py-2 font-mono text-[0.78rem] uppercase tracking-[0.16em] text-ploy-neutral-inverse-300 hover:text-ploy-neutral-inverse-50"
             >
               {link.label}

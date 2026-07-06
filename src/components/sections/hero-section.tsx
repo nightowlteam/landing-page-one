@@ -34,7 +34,7 @@ export default function HeroSection({
   return (
     <section
       id="hero"
-      className="relative isolate w-full h-[100dvh] flex flex-col items-center overflow-hidden bg-black pt-[clamp(3.75rem,6vh,5.75rem)] pb-[clamp(0.4rem,1.6vh,1.1rem)]"
+      className="relative isolate w-full h-[100dvh] flex flex-col items-center overflow-hidden bg-black pt-[clamp(4.75rem,9vh,7.5rem)] pb-[clamp(0.4rem,1.6vh,1.1rem)]"
     >
       {/* Zone 1 (top third) — headline, centered within its area */}
       <div className="relative z-20 flex w-full flex-1 basis-0 flex-col items-center justify-center px-6">
@@ -55,8 +55,9 @@ export default function HeroSection({
         <HatchChatbox />
       </div>
 
-      {/* Faint divider — sits below the outer prompt box, matched to its width, with equal breathing room above and below */}
-      <div className="relative z-20 mx-auto my-[clamp(0.85rem,1.9vh,1.4rem)] h-0.5 w-[calc(100%-3rem)] max-w-[46.7rem] shrink-0 bg-white/20" />
+      {/* Spacer that preserves the gap between the prompt box and the marketplace. The
+          divider line itself is hidden (transparent) for now but the spacing is kept. */}
+      <div className="relative z-20 mx-auto my-[clamp(0.85rem,1.9vh,1.4rem)] h-0.5 w-[calc(100%-3rem)] max-w-[46.7rem] shrink-0 bg-transparent" />
 
       {/* Zone 3 (bottom third) — Parliament marketplace carousel + scroll cue, centered within its area */}
       <div className="relative z-20 flex w-full flex-1 basis-0 flex-col items-center justify-center gap-[clamp(0.4rem,1.6vh,1.25rem)]">
@@ -84,7 +85,7 @@ export default function HeroSection({
   );
 }
 
-const HATCH_MODELS = ["Claude", "ChatGPT", "Midjourney", "Perplexity", "Gemini"];
+const HATCH_MODELS = ["Claude", "ChatGPT", "Gemini"];
 
 const OPEN_SOURCE_MODELS = [
   "Llama 3",
@@ -170,7 +171,7 @@ function HatchChatbox() {
       className="relative z-30 mx-auto w-[calc(100%-3rem)] max-w-[46.7rem] rounded-2xl"
       style={{
         background:
-          "color-mix(in srgb, color-mix(in oklch, var(--ploy-accent-primary) 85%, black) 10%, transparent)",
+          "color-mix(in srgb, color-mix(in oklch, var(--ploy-accent-primary) 85%, black) 15%, transparent)",
       }}
     >
       {/* Uniform bg-black/45 across the entire panel. The inner prompt box adds no
@@ -227,7 +228,7 @@ function HatchChatbox() {
       <div className="px-[17px] py-[13px]">
         {/* Glassmorphism file tabs — active tab shares the box fill and drops its
             bottom border (with a 1px overlap) so it reads as one continuous surface. */}
-        <div className="flex w-full items-end gap-1">
+        <div className="flex w-full items-end gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {HATCH_TABS.map((tab) => {
             const active = tab === activeTab;
             return (
@@ -235,7 +236,7 @@ function HatchChatbox() {
                 key={tab}
                 type="button"
                 onClick={() => setActiveTab(tab)}
-                className={`relative flex-1 rounded-t-lg border px-2 py-1.5 text-center font-heading text-[clamp(0.7rem,0.95vw,1rem)] whitespace-nowrap backdrop-blur-md shadow-[inset_0_1px_0_0_rgba(255,255,255,0.16)] transition-colors duration-150 ease-out ${
+                className={`relative shrink-0 md:flex-1 rounded-t-lg border px-2 py-1.5 text-center font-heading text-[clamp(0.7rem,0.95vw,1rem)] whitespace-nowrap backdrop-blur-md shadow-[inset_0_1px_0_0_rgba(255,255,255,0.16)] transition-colors duration-150 ease-out ${
                   active
                     ? "z-10 -mb-0.5 border-b-0 border-white/[0.14] bg-black/90 font-medium text-ploy-neutral-inverse-50"
                     : "-mb-px border-white/[0.10] bg-black/75 text-ploy-neutral-inverse-400 hover:bg-black/85 hover:text-ploy-neutral-inverse-100"
@@ -265,16 +266,71 @@ function HatchChatbox() {
             aria-label="Describe what you want your Nightowl AI agent to do"
             className="w-full resize-none bg-transparent font-heading text-[clamp(0.75rem,1vw,1.05rem)] leading-relaxed text-ploy-neutral-inverse-50 placeholder:text-ploy-neutral-inverse-400 focus:outline-none"
           />
-          {/* In-box action row: "+" on the left, submit button on the right — same
-              spot regardless of which tab is active. */}
-          <div className="mt-3 flex items-center justify-between">
+          {/* In-box action row: "+" left, model selectors center, submit right —
+              same layout on every tab. */}
+          <div className="mt-3 flex items-center gap-2">
             <button
               type="button"
               aria-label="Add attachment"
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.14] bg-white/[0.04] text-ploy-neutral-inverse-300 transition-colors hover:bg-white/[0.08] hover:text-ploy-neutral-inverse-50"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.14] bg-white/[0.04] text-ploy-neutral-inverse-300 transition-colors hover:bg-white/[0.08] hover:text-ploy-neutral-inverse-50"
             >
               <Plus className="h-4 w-4" strokeWidth={1.75} />
             </button>
+
+            {/* Model selectors — always visible; scroll horizontally if space is tight */}
+            <div className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <button
+                type="button"
+                onClick={() => setActiveModel("OWL OPTIMIZED")}
+                className={`h-8 shrink-0 rounded-md px-2 font-body text-[0.68rem] whitespace-nowrap transition-colors ${
+                  activeModel === "OWL OPTIMIZED"
+                    ? "font-bold text-ploy-accent-primary"
+                    : "text-ploy-neutral-inverse-300 hover:text-ploy-neutral-inverse-50"
+                }`}
+              >
+                OWL AI OPTIMIZED
+              </button>
+              {HATCH_MODELS.map((model) => {
+                const active = model === activeModel;
+                return (
+                  <button
+                    key={model}
+                    type="button"
+                    onClick={() => setActiveModel(model)}
+                    className={`h-8 shrink-0 rounded-md px-2 font-body text-[0.68rem] whitespace-nowrap transition-colors ${
+                      active
+                        ? "font-bold text-ploy-accent-primary"
+                        : "text-ploy-neutral-inverse-300 hover:text-ploy-neutral-inverse-50"
+                    }`}
+                  >
+                    {model}
+                  </button>
+                );
+              })}
+              <div className="relative shrink-0">
+                <select
+                  value={OPEN_SOURCE_MODELS.includes(activeModel) ? activeModel : ""}
+                  onChange={(e) => setActiveModel(e.target.value)}
+                  aria-label="Select an open-source model"
+                  className={`h-8 appearance-none rounded-md pl-2 pr-6 font-body text-[0.68rem] ring-1 ring-inset backdrop-blur-md focus:outline-none ${
+                    OPEN_SOURCE_MODELS.includes(activeModel)
+                      ? "bg-white/[0.05] font-bold text-ploy-accent-primary ring-ploy-accent-primary/40"
+                      : "bg-white/[0.05] text-ploy-neutral-inverse-300 ring-white/[0.14] hover:text-ploy-neutral-inverse-50"
+                  }`}
+                >
+                  <option value="" disabled>
+                    Open source
+                  </option>
+                  {OPEN_SOURCE_MODELS.map((model) => (
+                    <option key={model} value={model} className="bg-black text-white">
+                      {model}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-1.5 top-1/2 h-3 w-3 -translate-y-1/2 text-ploy-neutral-inverse-400" />
+              </div>
+            </div>
+
             <GlassLink
               as="button"
               type="submit"
@@ -299,73 +355,6 @@ function HatchChatbox() {
         </div>
       </div>
 
-
-      {/* Bottom dark group: model selectors (OWL AI tab only) */}
-      {activeTab === "OWL AI" && (
-      <div className="flex items-stretch gap-2 px-5 pb-5 pt-1">
-        <div className="flex min-w-0 flex-1 flex-col gap-3">
-        <div className="flex flex-wrap items-center gap-2">
-        <GlassLink
-          as="button"
-          type="button"
-          surface
-          sheenSize={90}
-          onClick={() => setActiveModel("OWL OPTIMIZED")}
-          className={`h-9 shrink-0 rounded-lg px-2.5 font-body text-[0.78rem] whitespace-nowrap ${
-            activeModel === "OWL OPTIMIZED"
-              ? "font-bold text-ploy-accent-primary"
-              : "text-ploy-neutral-inverse-200 hover:text-ploy-neutral-inverse-50"
-          }`}
-        >
-          OWL AI OPTIMIZED
-        </GlassLink>
-        {HATCH_MODELS.map((model) => {
-          const active = model === activeModel;
-          return (
-            <GlassLink
-              key={model}
-              as="button"
-              type="button"
-              surface
-              sheenSize={90}
-              onClick={() => setActiveModel(model)}
-              className={`h-9 shrink-0 rounded-lg px-2.5 font-body text-[0.78rem] whitespace-nowrap ${
-                active
-                  ? "font-bold text-ploy-accent-primary"
-                  : "text-ploy-neutral-inverse-200 hover:text-ploy-neutral-inverse-50"
-              }`}
-            >
-              {model}
-            </GlassLink>
-          );
-        })}
-        {/* Open-source model dropdown */}
-        <div className="relative shrink-0">
-          <select
-            value={OPEN_SOURCE_MODELS.includes(activeModel) ? activeModel : ""}
-            onChange={(e) => setActiveModel(e.target.value)}
-            aria-label="Select an open-source model"
-            className={`h-9 appearance-none rounded-lg pl-2.5 pr-8 font-body text-[0.78rem] ring-1 ring-inset backdrop-blur-md focus:outline-none ${
-              OPEN_SOURCE_MODELS.includes(activeModel)
-                ? "bg-white/[0.05] font-bold text-ploy-accent-primary ring-ploy-accent-primary/40"
-                : "bg-white/[0.05] text-ploy-neutral-inverse-200 ring-white/[0.14] hover:text-ploy-neutral-inverse-50"
-            }`}
-          >
-            <option value="" disabled>
-              Open source
-            </option>
-            {OPEN_SOURCE_MODELS.map((model) => (
-              <option key={model} value={model} className="bg-black text-white">
-                {model}
-              </option>
-            ))}
-          </select>
-          <ChevronDown className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ploy-neutral-inverse-400" />
-        </div>
-        </div>
-        </div>
-      </div>
-      )}
     </form>
 
   );

@@ -200,7 +200,7 @@ function Sheen({ size = 90 }: { size?: number }) {
   return (
     <span
       aria-hidden
-      className="pointer-events-none absolute inset-0 z-20 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+      className="pointer-events-none absolute inset-0 z-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
       style={{
         background: `radial-gradient(${size}px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklch, var(--ploy-accent-primary) 38%, transparent), transparent 62%)`,
       }}

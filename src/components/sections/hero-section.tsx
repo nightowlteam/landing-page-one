@@ -34,7 +34,7 @@ export default function HeroSection({
   return (
     <section
       id="hero"
-      className="relative isolate w-full h-[100dvh] flex flex-col items-center overflow-hidden bg-black py-[clamp(4rem,7vh,5.5rem)]"
+      className="relative isolate w-full h-[100dvh] flex flex-col items-center overflow-hidden bg-black py-[clamp(3.25rem,5.5vh,4.75rem)]"
     >
       {/* Zone 1 (top third) — headline, centered within its own third so it sits with
           balanced space above and below. */}
@@ -47,15 +47,17 @@ export default function HeroSection({
         </div>
       </div>
 
-      {/* Zone 2 (middle third) — magenta prompt box, centered within its area */}
-      <div className="relative z-20 flex w-full flex-1 basis-0 flex-col items-center justify-center">
+      {/* Zone 2 (middle third) — magenta prompt box. Given extra height (flex-[1.6]) because the
+          box is tall; zones 1 and 3 stay equal (flex-1) so the box remains centered in the fold
+          while gaining clear breathing room above and below it. */}
+      <div className="relative z-20 flex w-full flex-[1.6] basis-0 flex-col items-center justify-center">
         <HatchChatbox />
       </div>
 
       {/* Zone 3 (bottom third) — Parliament marketplace carousel + scroll cue, centered within its area.
           The three zones are equal flex-1 thirds with symmetric section padding, so the middle zone
           (prompt box) is centered in the above-the-fold area at every resolution. */}
-      <div className="relative z-20 flex w-full flex-1 basis-0 flex-col items-center justify-center gap-[clamp(0.35rem,1.1vh,0.9rem)] pb-9">
+      <div className="relative z-20 flex w-full flex-1 basis-0 flex-col items-center justify-center gap-[clamp(0.35rem,1.1vh,0.9rem)] pb-2">
         <div className="w-full max-w-5xl px-4">
           <NightowlHireCarousel />
         </div>

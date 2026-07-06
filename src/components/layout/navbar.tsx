@@ -14,10 +14,10 @@ import { cn } from "@/lib/utils";
  * @ployComponentDescription Fixed top navigation for the cinematic Nightowl redesign: silver wordmark logo left, centered mono nav links, an outlined Request Access button, social glyphs, and a small neon-magenta status dot. Monochrome black/silver with a single neon-magenta signal accent. Center links, the Request Access CTA, and the social-icon buttons all use the shared GlassLink component — frosted glassmorphism that fades in on hover with a cursor-following neon-magenta sheen and a tactile press (scale + accent border) reaction.
  */
 const NAV_LINKS = [
-  { label: "Platform", href: "#platform" },
-  { label: "Token", href: "#token" },
   { label: "Parliament", href: "#security" },
+  { label: "Platform", href: "#platform" },
   { label: "Mission", href: "#mission" },
+  { label: "Token", href: "#token" },
 ];
 
 export default function Navbar() {

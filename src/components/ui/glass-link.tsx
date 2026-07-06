@@ -28,6 +28,12 @@ interface GlassLinkProps
   /** Radius of the cursor-following sheen in px. Default 140. */
   sheenSize?: number;
   /**
+   * Color of the cursor-following hover sheen. Defaults to the brand neon-magenta
+   * accent. Override per-instance (e.g. neon green for the Parliament nav link) to
+   * recolor only the hover glow while the rest state stays identical.
+   */
+  sheenColor?: string;
+  /**
    * When true, the frosted glass pill is visible at rest (hairline border +
    * faint fill + inset highlight) so the element reads as a tactile button,
    * then brightens and lifts on hover. When false (default), the glass only
@@ -40,6 +46,7 @@ export function GlassLink({
   className,
   children,
   sheenSize = 140,
+  sheenColor = "var(--ploy-accent-primary)",
   surface = false,
   as = "a",
   ...rest
@@ -91,7 +98,7 @@ export function GlassLink({
         aria-hidden
         className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
-          background: `radial-gradient(${sheenSize}px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklch, var(--ploy-accent-primary) 38%, transparent), transparent 62%)`,
+          background: `radial-gradient(${sheenSize}px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklch, ${sheenColor} 38%, transparent), transparent 62%)`,
         }}
       />
       <span className="relative z-10 inline-flex items-center justify-center gap-2">

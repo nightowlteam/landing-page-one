@@ -113,8 +113,12 @@ export default function NightowlHireCarousel({
           </SwiperSlide>
         ))}
       </Swiper>
-        {/* Strong fade on the right edge only, so the last card dissolves into the
-            background and the parliament reads as an endless roster. */}
+        {/* Matching strong fades on both edges, so the first and last cards dissolve
+            into the background and the parliament reads as an endless roster. */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[16%] bg-gradient-to-r from-black via-black/85 to-transparent"
+        />
         <div
           aria-hidden
           className="pointer-events-none absolute inset-y-0 right-0 z-10 w-[16%] bg-gradient-to-l from-black via-black/85 to-transparent"

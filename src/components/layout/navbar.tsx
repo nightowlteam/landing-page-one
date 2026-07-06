@@ -79,15 +79,18 @@ export default function Navbar() {
           >
             <span>$OWL&nbsp;:</span>
             <svg
-              viewBox="0 0 18 13"
-              className="h-3 w-[1.15rem] [filter:drop-shadow(0_0_3px_#47FFFF)]"
-              fill="#47FFFF"
+              viewBox="0 0 20 11"
+              className="h-3 w-[1.4rem] [filter:drop-shadow(0_0_3px_#47FFFF)]"
               aria-hidden
             >
-              <rect x="0" y="9" width="3.2" height="4" rx="0.6" />
-              <rect x="4.9" y="6" width="3.2" height="7" rx="0.6" />
-              <rect x="9.8" y="3" width="3.2" height="10" rx="0.6" />
-              <rect x="14.7" y="0" width="3.2" height="13" rx="0.6" />
+              {/* battery shell + terminal nub */}
+              <rect x="0.6" y="1.1" width="16.4" height="8.8" rx="1.8" fill="none" stroke="#47FFFF" strokeWidth="1" />
+              <rect x="18" y="3.4" width="1.8" height="4.2" rx="0.7" fill="#47FFFF" />
+              {/* four charge segments (full) */}
+              <rect x="2.2" y="2.8" width="2.9" height="5.4" rx="0.5" fill="#47FFFF" />
+              <rect x="5.7" y="2.8" width="2.9" height="5.4" rx="0.5" fill="#47FFFF" />
+              <rect x="9.2" y="2.8" width="2.9" height="5.4" rx="0.5" fill="#47FFFF" />
+              <rect x="12.7" y="2.8" width="2.9" height="5.4" rx="0.5" fill="#47FFFF" />
             </svg>
           </span>
         </nav>

@@ -247,7 +247,7 @@ function HatchChatbox() {
       className="relative z-30 mx-auto w-[calc(100%-3rem)] max-w-[46.7rem] rounded-2xl"
       style={{
         background:
-          "color-mix(in srgb, color-mix(in oklch, var(--ploy-accent-primary) 75%, black) 15%, transparent)",
+          "color-mix(in srgb, color-mix(in oklch, var(--ploy-accent-primary) 60%, black) 15%, transparent)",
         boxShadow:
           "0 0 55px 0 rgba(255,255,255,0.26), 0 0 28px 0 rgba(255,255,255,0.19), inset 0 0 40px -26px rgba(255,255,255,0.2)",
       }}

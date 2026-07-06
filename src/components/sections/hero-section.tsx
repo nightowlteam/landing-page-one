@@ -469,7 +469,7 @@ function HatchChatbox() {
                   ? "cursor-not-allowed px-5 bg-white/[0.07] text-ploy-neutral-inverse-500"
                   : isOwl
                     ? "w-9 px-0 border border-ploy-accent-primary text-white"
-                    : "px-4 border border-ploy-accent-primary bg-ploy-accent-primary text-white"
+                    : "px-4 border border-ploy-accent-primary/40 bg-black/70 text-ploy-neutral-inverse-200 transition-[color,background-color,border-color,box-shadow] duration-300 hover:border-ploy-accent-primary hover:bg-black/60 hover:text-white hover:shadow-[0_0_5px_#FC0199,0_0_16px_#FC0199]"
               }`}
             >
               {isOwl ? (

@@ -34,7 +34,7 @@ const NAV_LINKS: {
     href: "#token",
     sheenColor: "#47FFFF",
     textClass:
-      "text-ploy-neutral-inverse-300 transition-[color,text-shadow] duration-300 hover:text-[#47FFFF] hover:[text-shadow:0_0_4px_#47FFFF,0_0_12px_#47FFFF]",
+      "text-[#47FFFF] transition-[color,text-shadow] duration-300 hover:text-[#47FFFF] hover:[text-shadow:0_0_4px_#47FFFF,0_0_12px_#47FFFF]",
   },
 ];
 

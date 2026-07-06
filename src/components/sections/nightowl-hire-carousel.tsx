@@ -38,6 +38,10 @@ const NIGHTOWLS: Nightowl[] = [
   { name: "Otto Swift", title: "Operations Manager", img: `${IMG_BASE}4aa51716-ai-generated-1782968619330.png` },
 ];
 
+// Titles rendered in neon green (matching the "Parliament Marketplace" label)
+// instead of the default neon-magenta accent.
+const GREEN_TITLES = ["Data Scientist", "Executive Assistant"];
+
 interface Props {
   heading?: string;
   owls?: Nightowl[];
@@ -104,7 +108,13 @@ export default function NightowlHireCarousel({
                 <span className="block font-heading text-[0.95rem] font-medium leading-tight text-white">
                   {owl.name}
                 </span>
-                <span className="mt-0.5 block font-mono text-[0.6rem] uppercase tracking-[0.16em] text-ploy-accent-primary">
+                <span
+                  className={`mt-0.5 block font-mono text-[0.6rem] uppercase tracking-[0.16em] ${
+                    GREEN_TITLES.includes(owl.title)
+                      ? "text-[#39FF14]"
+                      : "text-ploy-accent-primary"
+                  }`}
+                >
                   {owl.title}
                 </span>
               </div>

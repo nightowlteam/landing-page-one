@@ -61,27 +61,31 @@ export default function HeroSection({
       <div className="relative z-20 mx-auto my-[clamp(0.85rem,1.9vh,1.4rem)] h-0.5 w-[calc(100%-3rem)] max-w-[46.7rem] shrink-0 bg-transparent" />
 
       {/* Zone 3 (bottom third) — Parliament marketplace carousel + scroll cue, centered within its area */}
-      <div className="relative z-20 flex w-full flex-1 basis-0 flex-col items-center justify-center gap-[clamp(0.35rem,1.1vh,0.9rem)]">
+      <div className="relative z-20 flex w-full flex-1 basis-0 flex-col items-center justify-center gap-[clamp(0.35rem,1.1vh,0.9rem)] pb-9">
         <div className="w-full max-w-5xl px-4">
           <NightowlHireCarousel />
         </div>
-        <motion.a
-          href="#platform"
-          aria-label="Scroll to explore"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.8, duration: 0.6 }}
-          className="text-ploy-neutral-inverse-300 hover:text-ploy-accent-primary transition-colors duration-300"
-        >
-          <motion.span
-            className="block"
-            animate={{ y: [0, 9, 0] }}
-            transition={{ duration: 1.7, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <ChevronDown className="w-8 h-8" strokeWidth={1.25} />
-          </motion.span>
-        </motion.a>
       </div>
+
+      {/* Bouncing scroll cue — pinned to the bottom of the hero (out of the flex
+          flow) so it stays fully visible on any viewport height, signalling there's
+          more below the fold. */}
+      <motion.a
+        href="#platform"
+        aria-label="Scroll to explore"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.8, duration: 0.6 }}
+        className="absolute bottom-2 left-1/2 z-30 -translate-x-1/2 text-ploy-neutral-inverse-300 hover:text-ploy-accent-primary transition-colors duration-300"
+      >
+        <motion.span
+          className="block"
+          animate={{ y: [0, 9, 0] }}
+          transition={{ duration: 1.7, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <ChevronDown className="w-8 h-8" strokeWidth={1.25} />
+        </motion.span>
+      </motion.a>
     </section>
   );
 }

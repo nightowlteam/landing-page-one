@@ -340,12 +340,12 @@ function HatchChatbox() {
             </button>
 
             {/* Model selectors — always visible; scroll horizontally if space is tight */}
-            <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {/* OWL AI OPTIMIZED — styled toggle button */}
               <button
                 type="button"
                 onClick={() => setActiveModel("OWL OPTIMIZED")}
-                className={`h-8 shrink-0 rounded-md border px-2.5 font-body text-[0.68rem] whitespace-nowrap transition-colors ${
+                className={`h-8 shrink-0 rounded-md border px-2 font-body text-[0.68rem] whitespace-nowrap transition-colors ${
                   activeModel === "OWL OPTIMIZED"
                     ? "border-ploy-accent-primary bg-white/[0.05] font-bold text-ploy-accent-primary"
                     : "border-white/[0.14] bg-white/[0.04] text-ploy-neutral-inverse-300 hover:border-white/25 hover:text-ploy-neutral-inverse-50"
@@ -362,7 +362,7 @@ function HatchChatbox() {
                       value={active ? activeModel : ""}
                       onChange={(e) => setActiveModel(e.target.value)}
                       aria-label={`Select a ${provider.label} model`}
-                      className={`h-8 appearance-none rounded-md border pl-2.5 pr-6 font-body text-[0.68rem] backdrop-blur-md focus:outline-none ${
+                      className={`h-8 appearance-none rounded-md border pl-2 pr-5 font-body text-[0.68rem] backdrop-blur-md focus:outline-none ${
                         active
                           ? "border-ploy-accent-primary bg-white/[0.05] font-bold text-ploy-accent-primary"
                           : "border-white/[0.14] bg-white/[0.04] text-ploy-neutral-inverse-300 hover:border-white/25 hover:text-ploy-neutral-inverse-50"

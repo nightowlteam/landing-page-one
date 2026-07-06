@@ -36,8 +36,9 @@ export default function HeroSection({
       id="hero"
       className="relative isolate w-full h-[100dvh] flex flex-col items-center overflow-hidden bg-black pt-[clamp(4.75rem,9vh,7.5rem)] pb-[clamp(0.4rem,1.6vh,1.1rem)]"
     >
-      {/* Zone 1 (top third) — headline, centered within its area */}
-      <div className="relative z-20 flex w-full flex-1 basis-0 flex-col items-center justify-center px-6">
+      {/* Zone 1 (top third) — headline, centered within its area; extra bottom padding
+          lifts the copy so there's clear space before the prompt box below. */}
+      <div className="relative z-20 flex w-full flex-1 basis-0 flex-col items-center justify-center px-6 pb-[clamp(1.25rem,6vh,4rem)]">
         <div className="w-full max-w-6xl flex flex-col items-center text-center gap-[clamp(0.5rem,1.6vh,1.5rem)]">
           <h1 className="font-heading font-normal leading-[1.12] tracking-tight text-[clamp(1.8rem,4.2vw,2.5rem)]">
             <span className="block text-ploy-neutral-inverse-400">{headlineLead}</span>
@@ -46,7 +47,6 @@ export default function HeroSection({
           <p className="font-heading font-normal leading-[1.12] tracking-tight text-[clamp(0.84rem,2.06vw,1.4rem)] text-ploy-neutral-inverse-300">
             <br />
             Introducing Nightowls. A new class of AI Agents.
-            <br />
           </p>
         </div>
       </div>
@@ -173,6 +173,8 @@ function HatchChatbox() {
       style={{
         background:
           "color-mix(in srgb, color-mix(in oklch, var(--ploy-accent-primary) 85%, black) 15%, transparent)",
+        boxShadow:
+          "0 0 90px -12px rgba(255,255,255,0.45), 0 0 40px -8px rgba(255,255,255,0.28), inset 0 0 40px -22px rgba(255,255,255,0.35)",
       }}
     >
       {/* Uniform bg-black/45 across the entire panel. The inner prompt box adds no
@@ -265,7 +267,7 @@ function HatchChatbox() {
             aria-label="Dictate with your microphone"
             className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-lg text-ploy-neutral-inverse-300 transition-colors hover:text-ploy-accent-primary"
           >
-            <Mic className="h-4 w-4" strokeWidth={1.75} />
+            <Mic className="h-[1.15rem] w-[1.15rem]" strokeWidth={1.4} />
           </button>
           <textarea
             rows={2}

@@ -221,7 +221,7 @@ function HatchChatbox() {
     >
       {/* Uniform bg-black/45 across the entire panel. The inner prompt box adds no
           fill of its own, so its white outline simply frames the same dark surface. */}
-      <div className="flex justify-center px-5 pt-[13px] pb-[clamp(0.31rem,1.6vh,0.81rem)]">
+      <div className="flex justify-center px-5 pt-[9px] pb-[clamp(0.31rem,1.6vh,0.81rem)]">
         <div className="inline-flex flex-wrap items-baseline justify-center gap-x-1 gap-y-2">
           <span className="font-heading text-[clamp(1.05rem,2.6vw,1.75rem)] leading-[1.12] tracking-tight text-ploy-neutral-inverse-50">
             {leadText}
@@ -271,10 +271,8 @@ function HatchChatbox() {
 
       {/* Sub-copy inside the magenta box, on its own row with a blank return above
           and below, below the "Hatch your Nightowl" header. */}
-      <p className="mx-auto max-w-[34rem] px-6 pb-[clamp(0.45rem,1.2vh,0.8rem)] pt-[clamp(0.4rem,1.2vh,0.9rem)] text-center font-heading font-normal leading-relaxed tracking-tight text-[clamp(0.82rem,1.35vw,1.05rem)] text-ploy-neutral-inverse-300">
-        Nightowls are AI agents you own.
-        <br />
-        They remember your work across organizations you build.
+      <p className="mx-auto px-6 pb-[clamp(0.45rem,1.2vh,0.8rem)] pt-[clamp(0.4rem,1.2vh,0.9rem)] text-center font-heading font-normal leading-relaxed tracking-tight text-[clamp(0.72rem,1.2vw,0.98rem)] whitespace-nowrap text-ploy-neutral-inverse-300">
+        AI agents you own&nbsp;&nbsp;|&nbsp;&nbsp;Memory across orgs you build&nbsp;&nbsp;|&nbsp;&nbsp;Tokens you keep.
       </p>
 
       {/* Inner prompt box with connected file-folder tabs riding on top */}

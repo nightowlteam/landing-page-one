@@ -224,6 +224,8 @@ function HatchChatbox() {
   const [activeModel, setActiveModel] = useState("OWL OPTIMIZED");
   const [activeTab, setActiveTab] = useState("Nightowl");
   const typed = useTypewriter(TYPE_WORDS);
+  const activeTabIndex = HATCH_TABS.indexOf(activeTab);
+  const tabCenterPct = ((activeTabIndex + 0.5) / HATCH_TABS.length) * 100;
   const BUILD_TABS = ["Website", "Mobile App", "Presentation"];
   const isBuild = BUILD_TABS.includes(activeTab);
   const isOwl = activeTab === "OWL AI";
@@ -258,10 +260,10 @@ function HatchChatbox() {
           pointer-events-none + screen blend keeps the light prompt text readable. */}
       <span
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-[3rem] z-[25] h-[15rem] w-[26rem] max-w-[92%] -translate-x-1/2 mix-blend-screen"
+        className="pointer-events-none absolute left-1/2 top-[5rem] z-[25] h-[15rem] w-[26rem] max-w-[92%] -translate-x-1/2 mix-blend-screen"
         style={{
           background:
-            "radial-gradient(50% 50% at 50% 22%, color-mix(in oklch, var(--ploy-accent-primary) 60%, transparent) 0%, color-mix(in oklch, var(--ploy-accent-primary) 24%, transparent) 42%, transparent 72%)",
+            "radial-gradient(50% 50% at 50% 42%, color-mix(in oklch, var(--ploy-accent-primary) 30%, transparent) 0%, color-mix(in oklch, var(--ploy-accent-primary) 12%, transparent) 42%, transparent 72%)",
           filter: "blur(26px)",
         }}
       />
@@ -357,6 +359,18 @@ function HatchChatbox() {
           })}
         </div>
         <div className="relative rounded-xl rounded-tl-none rounded-tr-none border border-t-transparent border-white/[0.14] bg-black/90 p-4 backdrop-blur-md">
+          {/* Continues the selected tab's illumination DOWN into the prompt box. The
+              tab's own glow is clipped at the box edge; this overlay picks it up at
+              the matching x-position (equal-width tabs on md+) and bleeds it in via
+              mix-blend-screen so it reads normally over the near-black surface. */}
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 top-0 z-0 hidden h-14 md:block mix-blend-screen"
+            style={{
+              background: `radial-gradient(58% 130% at ${tabCenterPct}% -12%, color-mix(in oklch, var(--ploy-accent-primary) 40%, transparent) 0%, color-mix(in oklch, var(--ploy-accent-primary) 12%, transparent) 46%, transparent 72%)`,
+              filter: "blur(7px)",
+            }}
+          />
           {/* Microphone — top-right of the typing area, above the Hatch button */}
           <button
             type="button"

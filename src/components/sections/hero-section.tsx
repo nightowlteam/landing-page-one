@@ -34,37 +34,34 @@ export default function HeroSection({
   return (
     <section
       id="hero"
-      className="relative isolate w-full min-h-[100dvh] flex flex-col items-center overflow-hidden bg-black pt-[clamp(3.75rem,6vh,5.75rem)] pb-[clamp(0.4rem,1.6vh,1.1rem)]"
+      className="relative isolate w-full h-[100dvh] flex flex-col items-center overflow-hidden bg-black pt-[clamp(3.75rem,6vh,5.75rem)] pb-[clamp(0.4rem,1.6vh,1.1rem)]"
     >
-      {/* Vertically-centered content group that scales with viewport height */}
-      <div className="relative z-20 flex w-full flex-1 flex-col items-center justify-center gap-[clamp(0.4rem,2.6vh,2.25rem)]">
-      {/* Headline block */}
-      <div className="w-full max-w-6xl px-6 flex flex-col items-center text-center gap-6">
-        <h1 className="font-heading font-normal leading-[1.12] tracking-tight text-[clamp(1.8rem,4.2vw,2.5rem)]">
-          <span className="block text-ploy-neutral-inverse-400">{headlineLead}</span>
-          <span className="block text-ploy-neutral-inverse-50">{headlineTail}</span>
-        </h1>
-        <p className="font-heading font-normal leading-[1.12] tracking-tight text-[clamp(0.84rem,2.06vw,1.4rem)] text-ploy-neutral-inverse-300">
-          Introducing Nightowls. A new class of AI Agents.
-          
-        </p>
-      </div>
-      {/* Prompt box — normal flow now that the backdrop is hidden. */}
-      <HatchChatbox />
-
-      {/* Faint divider — separates the Parliament marketplace zone from the prompt box */}
-      <div className="w-full max-w-4xl px-4">
-        <div className="h-px w-full bg-white/10" />
+      {/* Zone 1 (top third) — headline, centered within its area */}
+      <div className="relative z-20 flex w-full flex-1 basis-0 flex-col items-center justify-center px-6">
+        <div className="w-full max-w-6xl flex flex-col items-center text-center gap-[clamp(0.5rem,1.6vh,1.5rem)]">
+          <h1 className="font-heading font-normal leading-[1.12] tracking-tight text-[clamp(1.8rem,4.2vw,2.5rem)]">
+            <span className="block text-ploy-neutral-inverse-400">{headlineLead}</span>
+            <span className="block text-ploy-neutral-inverse-50">{headlineTail}</span>
+          </h1>
+          <p className="font-heading font-normal leading-[1.12] tracking-tight text-[clamp(0.84rem,2.06vw,1.4rem)] text-ploy-neutral-inverse-300">
+            Introducing Nightowls. A new class of AI Agents.
+          </p>
+        </div>
       </div>
 
-      {/* Hire-a-Nightowl carousel */}
-      <div className="relative z-20 w-full max-w-5xl px-4">
-        <NightowlHireCarousel />
-      </div>
+      {/* Zone 2 (middle third) — magenta prompt box, centered within its area */}
+      <div className="relative z-20 flex w-full flex-1 basis-0 flex-col items-center justify-center">
+        <HatchChatbox />
       </div>
 
-      {/* Marketplace note + scroll cue, pushed toward the bottom of the first screen. */}
-      <div className="relative z-20 mt-1 flex flex-col items-center gap-2 pb-1">
+      {/* Faint divider — sits below the outer prompt box, matched to its width */}
+      <div className="relative z-20 mx-auto h-0.5 w-[calc(100%-3rem)] max-w-[46.7rem] shrink-0 bg-white/20" />
+
+      {/* Zone 3 (bottom third) — Parliament marketplace carousel + scroll cue, centered within its area */}
+      <div className="relative z-20 flex w-full flex-1 basis-0 flex-col items-center justify-center gap-[clamp(0.4rem,1.6vh,1.25rem)]">
+        <div className="w-full max-w-5xl px-4">
+          <NightowlHireCarousel />
+        </div>
         <motion.a
           href="#platform"
           aria-label="Scroll to explore"
@@ -169,7 +166,11 @@ function HatchChatbox() {
         if (isBuild) return;
         setValue("");
       }}
-      className="relative z-30 mx-auto w-[calc(100%-3rem)] max-w-[46.7rem] rounded-2xl bg-ploy-accent-primary/5"
+      className="relative z-30 mx-auto w-[calc(100%-3rem)] max-w-[46.7rem] rounded-2xl"
+      style={{
+        background:
+          "color-mix(in srgb, color-mix(in oklch, var(--ploy-accent-primary) 85%, black) 20%, transparent)",
+      }}
     >
       {/* Uniform bg-black/45 across the entire panel. The inner prompt box adds no
           fill of its own, so its white outline simply frames the same dark surface. */}
@@ -233,10 +234,10 @@ function HatchChatbox() {
                 key={tab}
                 type="button"
                 onClick={() => setActiveTab(tab)}
-                className={`relative flex-1 rounded-t-lg border px-2 py-1.5 text-center font-heading text-[0.75rem] whitespace-nowrap backdrop-blur-md shadow-[inset_0_1px_0_0_rgba(255,255,255,0.16)] transition-colors duration-150 ease-out ${
+                className={`relative flex-1 rounded-t-lg border px-2 py-1.5 text-center font-heading text-[clamp(0.7rem,0.95vw,1rem)] whitespace-nowrap backdrop-blur-md shadow-[inset_0_1px_0_0_rgba(255,255,255,0.16)] transition-colors duration-150 ease-out ${
                   active
-                    ? "z-10 -mb-0.5 border-b-0 border-white/[0.14] bg-white/[0.06] font-medium text-ploy-neutral-inverse-50"
-                    : "-mb-px border-white/[0.10] bg-white/[0.03] text-ploy-neutral-inverse-400 hover:bg-white/[0.08] hover:text-ploy-neutral-inverse-100"
+                    ? "z-10 -mb-0.5 border-b-0 border-white/[0.14] bg-black/50 font-medium text-ploy-neutral-inverse-50"
+                    : "-mb-px border-white/[0.10] bg-black/30 text-ploy-neutral-inverse-400 hover:bg-black/40 hover:text-ploy-neutral-inverse-100"
                 }`}
               >
                 {active && (
@@ -261,7 +262,7 @@ function HatchChatbox() {
             onChange={(e) => setValue(e.target.value)}
             placeholder={promptPlaceholder}
             aria-label="Describe what you want your Nightowl AI agent to do"
-            className="w-full resize-none bg-transparent font-heading text-[0.75rem] leading-relaxed text-ploy-neutral-inverse-50 placeholder:text-ploy-neutral-inverse-400 focus:outline-none"
+            className="w-full resize-none bg-transparent font-heading text-[clamp(0.75rem,1vw,1.05rem)] leading-relaxed text-ploy-neutral-inverse-50 placeholder:text-ploy-neutral-inverse-400 focus:outline-none"
           />
           {/* In-box action row: "+" on the left, submit button on the right — same
               spot regardless of which tab is active. */}

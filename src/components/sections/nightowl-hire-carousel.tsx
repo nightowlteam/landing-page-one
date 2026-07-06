@@ -76,8 +76,6 @@ export default function NightowlHireCarousel({
         grabCursor
         centeredSlides
         loop
-        loopAddBlankSlides={false}
-        loopAdditionalSlides={owls.length}
         slidesPerView="auto"
         spaceBetween={18}
         speed={500}

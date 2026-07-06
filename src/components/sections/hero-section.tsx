@@ -408,9 +408,9 @@ function HatchChatbox() {
                 type="button"
                 onClick={() => setActiveModel("OWL OPTIMIZED")}
                 onMouseMove={trackSheen}
-                className={`group relative isolate h-8 shrink-0 overflow-hidden rounded-md border px-1.5 font-body text-[0.68rem] whitespace-nowrap transition-colors ${
+                className={`group relative isolate h-9 shrink-0 overflow-hidden rounded-md border px-1.5 font-body text-[0.68rem] whitespace-nowrap transition-colors ${
                   activeModel === "OWL OPTIMIZED"
-                    ? "border-ploy-accent-primary bg-white/[0.05] font-bold text-ploy-accent-primary"
+                    ? "border-white/25 bg-white/[0.05] font-bold text-ploy-accent-primary"
                     : "border-white/[0.14] bg-white/[0.04] text-ploy-neutral-inverse-300 hover:border-white/25 hover:text-ploy-neutral-inverse-50"
                 }`}
               >
@@ -437,9 +437,9 @@ function HatchChatbox() {
                         // arrow sits snug like ChatGPT's and all fit on one row.
                         width: `calc(${(active ? activeModel : provider.label).length}ch + 1.5rem)`,
                       }}
-                      className={`relative z-10 h-8 appearance-none rounded-md border pl-1.5 pr-4 font-body text-[0.68rem] backdrop-blur-md focus:outline-none ${
+                      className={`relative z-10 h-9 appearance-none rounded-md border pl-1.5 pr-4 font-body text-[0.68rem] backdrop-blur-md focus:outline-none ${
                         active
-                          ? "border-ploy-accent-primary bg-white/[0.05] font-bold text-ploy-accent-primary"
+                          ? "border-white/25 bg-white/[0.05] font-bold text-ploy-accent-primary"
                           : "border-white/[0.14] bg-white/[0.04] text-ploy-neutral-inverse-300 hover:border-white/25 hover:text-ploy-neutral-inverse-50"
                       }`}
                     >

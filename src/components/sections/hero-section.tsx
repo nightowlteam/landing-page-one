@@ -280,7 +280,7 @@ function HatchChatbox() {
               surface={!isBuild}
               sheenSize={isBuild ? 90 : 110}
               aria-disabled={isBuild}
-              className={`flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-lg font-mono font-bold text-[0.78rem] uppercase tracking-[0.16em] transition-colors ${
+              className={`flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-lg font-mono font-bold text-[clamp(0.78rem,1vw,1rem)] uppercase tracking-[0.16em] transition-colors ${
                 isBuild
                   ? "cursor-not-allowed px-5 bg-white/[0.07] text-ploy-neutral-inverse-500"
                   : isOwl

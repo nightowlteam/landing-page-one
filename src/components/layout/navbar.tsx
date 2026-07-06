@@ -17,7 +17,8 @@ const NAV_LINKS: { label: string; href: string; sheenColor?: string }[] = [
   { label: "Parliament", href: "#security", sheenColor: "#39FF14" },
   { label: "Platform", href: "#platform" },
   { label: "Mission", href: "#mission" },
-  { label: "Token", href: "#token" },
+  // Token recolors only its hover glow to the cyan of the NIGHTOWL wordmark glow.
+  { label: "Token", href: "#token", sheenColor: "#47FFFF" },
 ];
 
 export default function Navbar() {

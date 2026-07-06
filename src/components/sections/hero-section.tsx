@@ -362,6 +362,12 @@ function HatchChatbox() {
                       value={active ? activeModel : ""}
                       onChange={(e) => setActiveModel(e.target.value)}
                       aria-label={`Select a ${provider.label} model`}
+                      style={{
+                        // Size each dropdown to its shown text (label, or the
+                        // selected model) instead of its widest option, so the
+                        // arrow sits snug like ChatGPT's and all fit on one row.
+                        width: `calc(${(active ? activeModel : provider.label).length}ch + 2rem)`,
+                      }}
                       className={`h-8 appearance-none rounded-md border pl-2 pr-5 font-body text-[0.68rem] backdrop-blur-md focus:outline-none ${
                         active
                           ? "border-ploy-accent-primary bg-white/[0.05] font-bold text-ploy-accent-primary"

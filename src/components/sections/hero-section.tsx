@@ -216,7 +216,7 @@ function HatchChatbox() {
         background:
           "color-mix(in srgb, color-mix(in oklch, var(--ploy-accent-primary) 85%, black) 15%, transparent)",
         boxShadow:
-          "0 0 70px -22px rgba(255,255,255,0.24), 0 0 32px -14px rgba(255,255,255,0.16), inset 0 0 40px -26px rgba(255,255,255,0.22)",
+          "0 0 84px -14px rgba(255,255,255,0.32), 0 0 42px -10px rgba(255,255,255,0.24), inset 0 0 40px -26px rgba(255,255,255,0.22)",
       }}
     >
       {/* Uniform bg-black/45 across the entire panel. The inner prompt box adds no
@@ -271,7 +271,7 @@ function HatchChatbox() {
 
       {/* Sub-copy inside the magenta box, on its own row with a blank return above
           and below, below the "Hatch your Nightowl" header. */}
-      <p className="mx-auto px-6 pb-[clamp(0.45rem,1.2vh,0.8rem)] pt-[clamp(0.4rem,1.2vh,0.9rem)] text-center font-heading font-normal leading-relaxed tracking-tight text-[clamp(0.72rem,1.2vw,0.98rem)] whitespace-nowrap text-ploy-neutral-inverse-300">
+      <p className="mx-auto px-6 pb-[clamp(0.45rem,1.2vh,0.8rem)] pt-[clamp(0.4rem,1.2vh,0.9rem)] text-center font-mono font-normal leading-relaxed tracking-tight text-[clamp(0.6rem,1.02vw,0.85rem)] whitespace-nowrap text-ploy-neutral-inverse-300">
         AI agents you own&nbsp;&nbsp;|&nbsp;&nbsp;Memory across orgs you build&nbsp;&nbsp;|&nbsp;&nbsp;Tokens you keep.
       </p>
 

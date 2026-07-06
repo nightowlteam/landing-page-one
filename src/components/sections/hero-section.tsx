@@ -410,7 +410,7 @@ function HatchChatbox() {
                 onMouseMove={trackSheen}
                 className={`group relative isolate h-9 shrink-0 overflow-hidden rounded-md border px-1.5 font-body text-[0.68rem] whitespace-nowrap transition-colors ${
                   activeModel === "OWL OPTIMIZED"
-                    ? "border-white/25 bg-white/[0.05] font-bold text-ploy-accent-primary"
+                    ? "border-ploy-accent-primary bg-white/[0.05] font-bold text-ploy-neutral-inverse-300"
                     : "border-white/[0.14] bg-white/[0.04] text-ploy-neutral-inverse-300 hover:border-white/25 hover:text-ploy-neutral-inverse-50"
                 }`}
               >

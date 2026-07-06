@@ -249,7 +249,7 @@ function HatchChatbox() {
         background:
           "color-mix(in srgb, color-mix(in oklch, var(--ploy-accent-primary) 85%, black) 15%, transparent)",
         boxShadow:
-          "0 0 60px 0 rgba(255,255,255,0.216), 0 0 30px 0 rgba(255,255,255,0.162), inset 0 0 40px -26px rgba(255,255,255,0.198)",
+          "0 0 40px 0 hsla(323,35%,62%,0.216), 0 0 20px 0 hsla(323,35%,62%,0.162), inset 0 0 40px -26px hsla(323,35%,62%,0.198)",
       }}
     >
       {/* Uniform bg-black/45 across the entire panel. The inner prompt box adds no
@@ -370,7 +370,7 @@ function HatchChatbox() {
               hidden the moment the field has a value. */}
           <div className="relative">
             <textarea
-              rows={2}
+              rows={3}
               value={value}
               onChange={(e) => setValue(e.target.value)}
               aria-label="Describe what you want your Nightowl AI agent to do"
@@ -469,7 +469,7 @@ function HatchChatbox() {
                   ? "cursor-not-allowed px-5 bg-white/[0.07] text-ploy-neutral-inverse-500"
                   : isOwl
                     ? "w-9 px-0 border border-ploy-accent-primary text-white"
-                    : "px-4 border border-ploy-accent-primary text-white"
+                    : "px-4 border border-ploy-accent-primary bg-ploy-accent-primary text-white"
               }`}
             >
               {isOwl ? (

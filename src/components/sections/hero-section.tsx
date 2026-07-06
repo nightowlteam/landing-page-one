@@ -34,7 +34,7 @@ export default function HeroSection({
   return (
     <section
       id="hero"
-      className="relative isolate w-full h-[100dvh] flex flex-col items-center overflow-hidden bg-black py-[clamp(3.25rem,5.5vh,4.75rem)]"
+      className="relative isolate w-full h-[100dvh] flex flex-col items-center overflow-hidden bg-black py-[clamp(2.75rem,5vh,4.25rem)]"
     >
       {/* Zone 1 (top third) — headline, centered within its own third so it sits with
           balanced space above and below. */}
@@ -50,7 +50,7 @@ export default function HeroSection({
       {/* Zone 2 (middle third) — magenta prompt box. Given extra height (flex-[1.6]) because the
           box is tall; zones 1 and 3 stay equal (flex-1) so the box remains centered in the fold
           while gaining clear breathing room above and below it. */}
-      <div className="relative z-20 flex w-full flex-[1.6] basis-0 flex-col items-center justify-center">
+      <div className="relative z-20 flex w-full flex-[2] basis-0 flex-col items-center justify-center">
         <HatchChatbox />
       </div>
 

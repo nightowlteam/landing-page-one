@@ -38,10 +38,6 @@ const NIGHTOWLS: Nightowl[] = [
   { name: "Otto Swift", title: "Operations Manager", img: `${IMG_BASE}4aa51716-ai-generated-1782968619330.png` },
 ];
 
-// Titles rendered in neon green (matching the "Parliament Marketplace" label)
-// instead of the default neon-magenta accent.
-const GREEN_TITLES = ["Data Scientist", "Executive Assistant"];
-
 interface Props {
   heading?: string;
   owls?: Nightowl[];
@@ -73,6 +69,7 @@ export default function NightowlHireCarousel({
       {/* Dimmed to 75% brightness until hovered, so the marketplace doesn't pull
           focus from hatching until someone is ready to explore it. */}
       <div className="group/marketplace flex w-full flex-col items-center brightness-[0.75] transition-[filter] duration-500 ease-out hover:brightness-100 focus-within:brightness-100">
+      <div className="relative w-full">
       <Swiper
         modules={[Autoplay, Keyboard, A11y]}
         onSwiper={(s) => {
@@ -108,13 +105,7 @@ export default function NightowlHireCarousel({
                 <span className="block font-heading text-[0.95rem] font-medium leading-tight text-white">
                   {owl.name}
                 </span>
-                <span
-                  className={`mt-0.5 block font-mono text-[0.6rem] uppercase tracking-[0.16em] ${
-                    GREEN_TITLES.includes(owl.title)
-                      ? "text-[#39FF14]"
-                      : "text-ploy-accent-primary"
-                  }`}
-                >
+                <span className="mt-0.5 block font-mono text-[0.6rem] uppercase tracking-[0.16em] text-[#39FF14]">
                   {owl.title}
                 </span>
               </div>
@@ -122,6 +113,13 @@ export default function NightowlHireCarousel({
           </SwiperSlide>
         ))}
       </Swiper>
+        {/* Strong fade on the right edge only, so the last card dissolves into the
+            background and the parliament reads as an endless roster. */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-[16%] bg-gradient-to-l from-black via-black/85 to-transparent"
+        />
+      </div>
 
       {/* Controls */}
       <div className="mt-1 flex items-center gap-3">

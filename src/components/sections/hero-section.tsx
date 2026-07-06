@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "motion/react";
-import { ChevronDown, Plus, Mic } from "lucide-react";
+import { ChevronDown, Plus } from "lucide-react";
 import { GlassLink } from "@/components/ui/glass-link";
 import NightowlHireCarousel from "./nightowl-hire-carousel";
 // NightowlAiWordmark (inline SVG) kept for swap-back; prompt box currently uses the PNG below.
@@ -174,7 +174,7 @@ function HatchChatbox() {
         background:
           "color-mix(in srgb, color-mix(in oklch, var(--ploy-accent-primary) 85%, black) 15%, transparent)",
         boxShadow:
-          "0 0 90px -12px rgba(255,255,255,0.45), 0 0 40px -8px rgba(255,255,255,0.28), inset 0 0 40px -22px rgba(255,255,255,0.35)",
+          "0 0 70px -22px rgba(255,255,255,0.24), 0 0 32px -14px rgba(255,255,255,0.16), inset 0 0 40px -26px rgba(255,255,255,0.22)",
       }}
     >
       {/* Uniform bg-black/45 across the entire panel. The inner prompt box adds no
@@ -267,7 +267,21 @@ function HatchChatbox() {
             aria-label="Dictate with your microphone"
             className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-lg text-ploy-neutral-inverse-300 transition-colors hover:text-ploy-accent-primary"
           >
-            <Mic className="h-[1.15rem] w-[1.15rem]" strokeWidth={1.4} />
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.4}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-[1.15rem] w-[1.15rem]"
+              aria-hidden
+            >
+              <rect x="9" y="2" width="6" height="11" rx="3" />
+              <path d="M5 10.5v1a7 7 0 0 0 14 0v-1" />
+              <line x1="12" y1="18.5" x2="12" y2="21.5" />
+              <line x1="8.5" y1="21.5" x2="15.5" y2="21.5" />
+            </svg>
           </button>
           <textarea
             rows={2}

@@ -44,6 +44,7 @@ export default function HeroSection({
             <span className="block text-ploy-neutral-inverse-50">{headlineTail}</span>
           </h1>
           <p className="font-heading font-normal leading-[1.12] tracking-tight text-[clamp(0.84rem,2.06vw,1.4rem)] text-ploy-neutral-inverse-300">
+            <br />
             Introducing Nightowls. A new class of AI Agents.
           </p>
         </div>
@@ -54,8 +55,8 @@ export default function HeroSection({
         <HatchChatbox />
       </div>
 
-      {/* Faint divider — sits below the outer prompt box, matched to its width */}
-      <div className="relative z-20 mx-auto h-0.5 w-[calc(100%-3rem)] max-w-[46.7rem] shrink-0 bg-white/20" />
+      {/* Faint divider — sits below the outer prompt box, matched to its width, with equal breathing room above and below */}
+      <div className="relative z-20 mx-auto my-[clamp(0.85rem,1.9vh,1.4rem)] h-0.5 w-[calc(100%-3rem)] max-w-[46.7rem] shrink-0 bg-white/20" />
 
       {/* Zone 3 (bottom third) — Parliament marketplace carousel + scroll cue, centered within its area */}
       <div className="relative z-20 flex w-full flex-1 basis-0 flex-col items-center justify-center gap-[clamp(0.4rem,1.6vh,1.25rem)]">
@@ -169,7 +170,7 @@ function HatchChatbox() {
       className="relative z-30 mx-auto w-[calc(100%-3rem)] max-w-[46.7rem] rounded-2xl"
       style={{
         background:
-          "color-mix(in srgb, color-mix(in oklch, var(--ploy-accent-primary) 85%, black) 20%, transparent)",
+          "color-mix(in srgb, color-mix(in oklch, var(--ploy-accent-primary) 85%, black) 10%, transparent)",
       }}
     >
       {/* Uniform bg-black/45 across the entire panel. The inner prompt box adds no
@@ -236,8 +237,8 @@ function HatchChatbox() {
                 onClick={() => setActiveTab(tab)}
                 className={`relative flex-1 rounded-t-lg border px-2 py-1.5 text-center font-heading text-[clamp(0.7rem,0.95vw,1rem)] whitespace-nowrap backdrop-blur-md shadow-[inset_0_1px_0_0_rgba(255,255,255,0.16)] transition-colors duration-150 ease-out ${
                   active
-                    ? "z-10 -mb-0.5 border-b-0 border-white/[0.14] bg-black/50 font-medium text-ploy-neutral-inverse-50"
-                    : "-mb-px border-white/[0.10] bg-black/30 text-ploy-neutral-inverse-400 hover:bg-black/40 hover:text-ploy-neutral-inverse-100"
+                    ? "z-10 -mb-0.5 border-b-0 border-white/[0.14] bg-black/90 font-medium text-ploy-neutral-inverse-50"
+                    : "-mb-px border-white/[0.10] bg-black/75 text-ploy-neutral-inverse-400 hover:bg-black/85 hover:text-ploy-neutral-inverse-100"
                 }`}
               >
                 {active && (
@@ -255,7 +256,7 @@ function HatchChatbox() {
             );
           })}
         </div>
-        <div className="rounded-xl rounded-tl-none rounded-tr-none border border-t-transparent border-white/[0.14] bg-black/50 p-4 backdrop-blur-md">
+        <div className="rounded-xl rounded-tl-none rounded-tr-none border border-t-transparent border-white/[0.14] bg-black/90 p-4 backdrop-blur-md">
           <textarea
             rows={2}
             value={value}

@@ -81,12 +81,6 @@ export default function NightowlHireCarousel({
         speed={500}
         keyboard={{ enabled: true }}
         autoplay={{ delay: 4000, disableOnInteraction: false, pauseOnMouseEnter: true }}
-        style={{
-          maskImage:
-            "linear-gradient(to right, transparent 0%, black 11%, black 89%, transparent 100%)",
-          WebkitMaskImage:
-            "linear-gradient(to right, transparent 0%, black 11%, black 89%, transparent 100%)",
-        }}
         className="w-full !overflow-hidden !px-6 !py-2"
       >
         {owls.map((owl, i) => (

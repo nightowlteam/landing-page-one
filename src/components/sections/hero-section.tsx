@@ -249,7 +249,7 @@ function HatchChatbox() {
         background:
           "color-mix(in srgb, color-mix(in oklch, var(--ploy-accent-primary) 85%, black) 15%, transparent)",
         boxShadow:
-          "0 0 40px 0 hsla(323,35%,62%,0.216), 0 0 20px 0 hsla(323,35%,62%,0.162), inset 0 0 40px -26px hsla(323,35%,62%,0.198)",
+          "0 0 55px 0 rgba(255,255,255,0.26), 0 0 28px 0 rgba(255,255,255,0.19), inset 0 0 40px -26px rgba(255,255,255,0.2)",
       }}
     >
       {/* Uniform bg-black/45 across the entire panel. The inner prompt box adds no
@@ -439,7 +439,7 @@ function HatchChatbox() {
                       }}
                       className={`relative z-10 h-9 appearance-none rounded-md border pl-1.5 pr-4 font-body text-[0.68rem] backdrop-blur-md focus:outline-none ${
                         active
-                          ? "border-white/25 bg-white/[0.05] font-bold text-ploy-accent-primary"
+                          ? "border-ploy-accent-primary bg-white/[0.05] font-bold text-ploy-neutral-inverse-300"
                           : "border-white/[0.14] bg-white/[0.04] text-ploy-neutral-inverse-300 hover:border-white/25 hover:text-ploy-neutral-inverse-50"
                       }`}
                     >
@@ -469,7 +469,7 @@ function HatchChatbox() {
                   ? "cursor-not-allowed px-5 bg-white/[0.07] text-ploy-neutral-inverse-500"
                   : isOwl
                     ? "w-9 px-0 border border-ploy-accent-primary text-white"
-                    : "px-4 border border-ploy-accent-primary/40 bg-black/70 text-ploy-neutral-inverse-200 transition-[color,background-color,border-color,box-shadow] duration-300 hover:border-ploy-accent-primary hover:bg-black/60 hover:text-white hover:shadow-[0_0_5px_#FC0199,0_0_16px_#FC0199]"
+                    : "px-4 border border-ploy-accent-primary/40 bg-black/70 text-ploy-neutral-inverse-200 transition-[color,background-color,border-color] duration-300 hover:border-ploy-accent-primary hover:bg-black/60 hover:text-white"
               }`}
             >
               {isOwl ? (

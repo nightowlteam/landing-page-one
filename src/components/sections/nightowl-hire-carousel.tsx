@@ -132,6 +132,7 @@ export default function NightowlHireCarousel({
           type="button"
           surface
           sheenSize={110}
+          sheenColor="#39FF14"
           aria-label="Previous Nightowl"
           onClick={() => swiperRef.current?.slidePrev()}
           className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 text-ploy-neutral-inverse-100 hover:text-white"
@@ -144,6 +145,7 @@ export default function NightowlHireCarousel({
           type="button"
           surface
           sheenSize={110}
+          sheenColor="#39FF14"
           aria-label={`Hire ${activeOwl.name}, ${activeOwl.title}`}
           className="flex h-10 items-center justify-center rounded-lg border border-[#39FF14] px-6 font-mono text-[0.78rem] font-bold uppercase tracking-[0.16em] text-white transition-colors"
         >
@@ -155,6 +157,7 @@ export default function NightowlHireCarousel({
           type="button"
           surface
           sheenSize={110}
+          sheenColor="#39FF14"
           aria-label="Next Nightowl"
           onClick={() => swiperRef.current?.slideNext()}
           className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 text-ploy-neutral-inverse-100 hover:text-white"

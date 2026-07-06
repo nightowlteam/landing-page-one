@@ -382,9 +382,11 @@ function HatchChatbox() {
             <button
               type="button"
               aria-label="Add attachment"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.14] bg-white/[0.04] text-ploy-neutral-inverse-300 transition-colors hover:bg-white/[0.08] hover:text-ploy-neutral-inverse-50"
+              onMouseMove={trackSheen}
+              className="group relative isolate flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/[0.14] bg-white/[0.04] text-ploy-neutral-inverse-300 transition-colors hover:bg-white/[0.08] hover:text-ploy-neutral-inverse-50"
             >
-              <Plus className="h-4 w-4" strokeWidth={1.75} />
+              <Sheen size={70} />
+              <Plus className="relative z-10 h-4 w-4" strokeWidth={1.75} />
             </button>
 
             {/* Model selectors — always visible; scroll horizontally if space is tight */}
@@ -393,19 +395,26 @@ function HatchChatbox() {
               <button
                 type="button"
                 onClick={() => setActiveModel("OWL OPTIMIZED")}
-                className={`h-8 shrink-0 rounded-md border px-1.5 font-body text-[0.68rem] whitespace-nowrap transition-colors ${
+                onMouseMove={trackSheen}
+                className={`group relative isolate h-8 shrink-0 overflow-hidden rounded-md border px-1.5 font-body text-[0.68rem] whitespace-nowrap transition-colors ${
                   activeModel === "OWL OPTIMIZED"
                     ? "border-ploy-accent-primary bg-white/[0.05] font-bold text-ploy-accent-primary"
                     : "border-white/[0.14] bg-white/[0.04] text-ploy-neutral-inverse-300 hover:border-white/25 hover:text-ploy-neutral-inverse-50"
                 }`}
               >
-                OWL AI OPTIMIZED
+                <Sheen size={90} />
+                <span className="relative z-10">OWL AI OPTIMIZED</span>
               </button>
               {/* One dropdown per provider, each listing its latest top-5 models */}
               {MODEL_PROVIDERS.map((provider) => {
                 const active = provider.models.includes(activeModel);
                 return (
-                  <div key={provider.label} className="relative shrink-0">
+                  <div
+                    key={provider.label}
+                    onMouseMove={trackSheen}
+                    className="group relative isolate shrink-0 overflow-hidden rounded-md"
+                  >
+                    <Sheen size={90} />
                     <select
                       value={active ? activeModel : ""}
                       onChange={(e) => setActiveModel(e.target.value)}
@@ -416,7 +425,7 @@ function HatchChatbox() {
                         // arrow sits snug like ChatGPT's and all fit on one row.
                         width: `calc(${(active ? activeModel : provider.label).length}ch + 1.5rem)`,
                       }}
-                      className={`h-8 appearance-none rounded-md border pl-1.5 pr-4 font-body text-[0.68rem] backdrop-blur-md focus:outline-none ${
+                      className={`relative z-10 h-8 appearance-none rounded-md border bg-transparent pl-1.5 pr-4 font-body text-[0.68rem] backdrop-blur-md focus:outline-none ${
                         active
                           ? "border-ploy-accent-primary bg-white/[0.05] font-bold text-ploy-accent-primary"
                           : "border-white/[0.14] bg-white/[0.04] text-ploy-neutral-inverse-300 hover:border-white/25 hover:text-ploy-neutral-inverse-50"
@@ -431,7 +440,7 @@ function HatchChatbox() {
                         </option>
                       ))}
                     </select>
-                    <ChevronDown className="pointer-events-none absolute right-1 top-1/2 h-3 w-3 -translate-y-1/2 text-ploy-neutral-inverse-400" />
+                    <ChevronDown className="pointer-events-none absolute right-1 top-1/2 z-10 h-3 w-3 -translate-y-1/2 text-ploy-neutral-inverse-400" />
                   </div>
                 );
               })}

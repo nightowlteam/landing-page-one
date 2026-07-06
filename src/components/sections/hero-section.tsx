@@ -44,10 +44,6 @@ export default function HeroSection({
             <span className="block text-ploy-neutral-inverse-400">{headlineLead}</span>
             <span className="block text-ploy-neutral-inverse-50">{headlineTail}</span>
           </h1>
-          <p className="font-heading font-normal leading-[1.12] tracking-tight text-[clamp(0.84rem,2.06vw,1.4rem)] text-ploy-neutral-inverse-300">
-            <br />
-            Introducing Nightowls. A new class of AI Agents.
-          </p>
         </div>
       </div>
 
@@ -272,6 +268,13 @@ function HatchChatbox() {
           )}
         </div>
       </div>
+
+      {/* Sub-copy inside the magenta box, on its own row with a blank return above
+          and below, below the "Hatch your Nightowl" header. */}
+      <p className="mx-auto max-w-[34rem] px-6 pb-[clamp(0.9rem,2.4vh,1.6rem)] pt-[clamp(0.4rem,1.2vh,0.9rem)] text-center font-heading font-normal leading-relaxed tracking-tight text-[clamp(0.82rem,1.35vw,1.05rem)] text-ploy-neutral-inverse-300">
+        Nightowls are AI agents you own. They remember your work across
+        organizations you build.
+      </p>
 
       {/* Inner prompt box with connected file-folder tabs riding on top */}
       <div className="px-[17px] py-[13px]">

@@ -38,7 +38,7 @@ export default function HeroSection({
     >
       {/* Zone 1 (top third) — headline, centered within its area; extra bottom padding
           lifts the copy so there's clear space before the prompt box below. */}
-      <div className="relative z-20 flex w-full flex-1 basis-0 flex-col items-center justify-center px-6 pb-[clamp(1.25rem,6vh,4rem)]">
+      <div className="relative z-20 flex w-full flex-1 basis-0 flex-col items-center justify-center px-6 pb-[clamp(0.75rem,3vh,2.5rem)]">
         <div className="w-full max-w-6xl flex flex-col items-center text-center gap-[clamp(0.5rem,1.6vh,1.5rem)]">
           <h1 className="font-heading font-normal leading-[1.12] tracking-tight text-[clamp(1.8rem,4.2vw,2.5rem)]">
             <span className="block text-ploy-neutral-inverse-400">{headlineLead}</span>
@@ -61,7 +61,7 @@ export default function HeroSection({
       <div className="relative z-20 mx-auto my-[clamp(0.85rem,1.9vh,1.4rem)] h-0.5 w-[calc(100%-3rem)] max-w-[46.7rem] shrink-0 bg-transparent" />
 
       {/* Zone 3 (bottom third) — Parliament marketplace carousel + scroll cue, centered within its area */}
-      <div className="relative z-20 flex w-full flex-1 basis-0 flex-col items-center justify-center gap-[clamp(0.4rem,1.6vh,1.25rem)]">
+      <div className="relative z-20 flex w-full flex-1 basis-0 flex-col items-center justify-center gap-[clamp(0.35rem,1.1vh,0.9rem)]">
         <div className="w-full max-w-5xl px-4">
           <NightowlHireCarousel />
         </div>

@@ -60,7 +60,7 @@ export default function NightowlHireCarousel({
 
   return (
     <div className="relative z-20 flex w-full flex-col items-center">
-        <div className="mb-2 flex flex-col items-center gap-0.5 text-center">
+        <div className="mb-1 flex flex-col items-center gap-0.5 text-center">
         <span className="font-mono text-[1.05rem] uppercase tracking-[0.28em] text-[#39FF14]">
           Parliament Marketplace
         </span>
@@ -93,7 +93,7 @@ export default function NightowlHireCarousel({
         {loopOwls.map((owl, i) => (
           <SwiperSlide
             key={`${owl.name}-${i}`}
-            className="!w-[clamp(96px,13.5vh,148px)]"
+            className="!w-[clamp(84px,11.5vh,130px)]"
             onClick={() => swiperRef.current?.slideToLoop(i)}
           >
             <div className="group relative aspect-[200/255] w-full origin-center scale-[0.92] overflow-hidden rounded-2xl border border-[#39FF14]/60 opacity-90 shadow-[0_18px_50px_-12px_rgba(0,0,0,0.85)] transition-[transform,opacity] duration-500 [.swiper-slide-active_&]:scale-100 [.swiper-slide-active_&]:opacity-100 [.swiper-slide-active_&]:ring-1 [.swiper-slide-active_&]:ring-[#39FF14]/80">

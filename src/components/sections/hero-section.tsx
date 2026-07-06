@@ -340,7 +340,7 @@ function HatchChatbox() {
             </button>
 
             {/* Model selectors — always visible; scroll horizontally if space is tight */}
-            <div className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
               {/* OWL AI OPTIMIZED — styled toggle button */}
               <button
                 type="button"

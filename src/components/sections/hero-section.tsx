@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "motion/react";
-import { ChevronDown, Plus } from "lucide-react";
+import { ChevronDown, Plus, Mic } from "lucide-react";
 import { GlassLink } from "@/components/ui/glass-link";
 import NightowlHireCarousel from "./nightowl-hire-carousel";
 // NightowlAiWordmark (inline SVG) kept for swap-back; prompt box currently uses the PNG below.
@@ -46,6 +46,7 @@ export default function HeroSection({
           <p className="font-heading font-normal leading-[1.12] tracking-tight text-[clamp(0.84rem,2.06vw,1.4rem)] text-ploy-neutral-inverse-300">
             <br />
             Introducing Nightowls. A new class of AI Agents.
+            <br />
           </p>
         </div>
       </div>
@@ -257,14 +258,22 @@ function HatchChatbox() {
             );
           })}
         </div>
-        <div className="rounded-xl rounded-tl-none rounded-tr-none border border-t-transparent border-white/[0.14] bg-black/90 p-4 backdrop-blur-md">
+        <div className="relative rounded-xl rounded-tl-none rounded-tr-none border border-t-transparent border-white/[0.14] bg-black/90 p-4 backdrop-blur-md">
+          {/* Microphone — top-right of the typing area, above the Hatch button */}
+          <button
+            type="button"
+            aria-label="Dictate with your microphone"
+            className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-lg text-ploy-neutral-inverse-300 transition-colors hover:text-ploy-accent-primary"
+          >
+            <Mic className="h-4 w-4" strokeWidth={1.75} />
+          </button>
           <textarea
             rows={2}
             value={value}
             onChange={(e) => setValue(e.target.value)}
             placeholder={promptPlaceholder}
             aria-label="Describe what you want your Nightowl AI agent to do"
-            className="w-full resize-none bg-transparent font-heading text-[clamp(0.75rem,1vw,1.05rem)] leading-relaxed text-ploy-neutral-inverse-50 placeholder:text-ploy-neutral-inverse-400 focus:outline-none"
+            className="w-full resize-none bg-transparent pr-9 font-heading text-[clamp(0.75rem,1vw,1.05rem)] leading-relaxed text-ploy-neutral-inverse-50 placeholder:text-ploy-neutral-inverse-400 focus:outline-none"
           />
           {/* In-box action row: "+" left, model selectors center, submit right —
               same layout on every tab. */}

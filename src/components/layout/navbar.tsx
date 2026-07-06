@@ -27,8 +27,15 @@ const NAV_LINKS: {
   },
   { label: "Platform", href: "#platform" },
   { label: "Mission", href: "#mission" },
-  // Token recolors only its hover glow to the cyan of the NIGHTOWL wordmark glow.
-  { label: "Token", href: "#token", sheenColor: "#47FFFF" },
+  // Token: cyan hover glow AND the word itself lights up bright neon cyan on hover,
+  // matching the NIGHTOWL wordmark's #47FFFF proximity glow (layered text-shadow).
+  {
+    label: "Token",
+    href: "#token",
+    sheenColor: "#47FFFF",
+    textClass:
+      "text-ploy-neutral-inverse-300 transition-[color,text-shadow] duration-300 hover:text-[#47FFFF] hover:[text-shadow:0_0_4px_#47FFFF,0_0_12px_#47FFFF]",
+  },
 ];
 
 export default function Navbar() {

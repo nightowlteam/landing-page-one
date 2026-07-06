@@ -306,7 +306,7 @@ function HatchChatbox() {
           and below, below the "Hatch your Nightowl" header. */}
       <div className="mx-auto px-6 pb-[clamp(0.45rem,1.2vh,0.8rem)] pt-[clamp(0.4rem,1.2vh,0.9rem)] text-center font-heading font-normal leading-[1.35] tracking-tight text-[clamp(0.68rem,1.68vw,1.13rem)] whitespace-nowrap text-ploy-neutral-inverse-300">
         <p>AI agents you <strong className="font-bold text-ploy-neutral-inverse-50">own</strong>.</p>
-        <p>Memory across organizations you <strong className="font-bold text-ploy-neutral-inverse-50">build</strong>.</p>
+        <p>Organizations you <strong className="font-bold text-ploy-neutral-inverse-50">build</strong>.</p>
         <p>Tokens you <strong className="font-bold text-ploy-neutral-inverse-50">keep</strong>.</p>
       </div>
       {/* Inner prompt box with connected file-folder tabs riding on top */}

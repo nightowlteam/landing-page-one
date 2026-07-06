@@ -76,6 +76,8 @@ export default function NightowlHireCarousel({
         grabCursor
         centeredSlides
         loop
+        loopAddBlankSlides={false}
+        loopAdditionalSlides={owls.length}
         slidesPerView="auto"
         spaceBetween={18}
         speed={500}
@@ -83,9 +85,9 @@ export default function NightowlHireCarousel({
         autoplay={{ delay: 4000, disableOnInteraction: false, pauseOnMouseEnter: true }}
         style={{
           maskImage:
-            "linear-gradient(to right, transparent 0%, black 33%, black 67%, transparent 100%)",
+            "linear-gradient(to right, transparent 0%, black 11%, black 89%, transparent 100%)",
           WebkitMaskImage:
-            "linear-gradient(to right, transparent 0%, black 33%, black 67%, transparent 100%)",
+            "linear-gradient(to right, transparent 0%, black 11%, black 89%, transparent 100%)",
         }}
         className="w-full !overflow-hidden !px-6 !py-2"
       >
@@ -95,7 +97,7 @@ export default function NightowlHireCarousel({
             className="!w-[clamp(96px,13.5vh,148px)]"
             onClick={() => swiperRef.current?.slideToLoop(i)}
           >
-            <div className="group relative aspect-[200/255] w-full origin-center scale-[0.92] overflow-hidden rounded-2xl border border-[#39FF14]/60 opacity-75 shadow-[0_18px_50px_-12px_rgba(0,0,0,0.85)] transition-[transform,opacity] duration-500 [.swiper-slide-active_&]:scale-100 [.swiper-slide-active_&]:opacity-100 [.swiper-slide-active_&]:ring-1 [.swiper-slide-active_&]:ring-[#39FF14]/80">
+            <div className="group relative aspect-[200/255] w-full origin-center scale-[0.92] overflow-hidden rounded-2xl border border-[#39FF14]/60 opacity-90 shadow-[0_18px_50px_-12px_rgba(0,0,0,0.85)] transition-[transform,opacity] duration-500 [.swiper-slide-active_&]:scale-100 [.swiper-slide-active_&]:opacity-100 [.swiper-slide-active_&]:ring-1 [.swiper-slide-active_&]:ring-[#39FF14]/80">
               <img
                 src={owl.img}
                 alt={`${owl.name} — ${owl.title}`}

@@ -293,8 +293,8 @@ function HatchChatbox() {
 
       {/* Sub-copy inside the magenta box, on its own row with a blank return above
           and below, below the "Hatch your Nightowl" header. */}
-      <p className="mx-auto px-6 pb-[clamp(0.45rem,1.2vh,0.8rem)] pt-[clamp(0.4rem,1.2vh,0.9rem)] text-center font-heading font-normal leading-[1.12] tracking-tight text-[clamp(0.756rem,1.87vw,1.26rem)] whitespace-nowrap text-ploy-neutral-inverse-300">
-        AI agents you <strong className="font-bold text-ploy-neutral-inverse-50">own</strong>&nbsp;&nbsp;|&nbsp;&nbsp;Memory across orgs you <strong className="font-bold text-ploy-neutral-inverse-50">build</strong>&nbsp;&nbsp;|&nbsp;&nbsp;Tokens you <strong className="font-bold text-ploy-neutral-inverse-50">keep</strong>
+      <p className="mx-auto px-6 pb-[clamp(0.45rem,1.2vh,0.8rem)] pt-[clamp(0.4rem,1.2vh,0.9rem)] text-center font-heading font-normal leading-[1.12] tracking-tight text-[clamp(0.68rem,1.68vw,1.13rem)] whitespace-nowrap text-ploy-neutral-inverse-300">
+        AI agents you <strong className="font-bold text-ploy-neutral-inverse-50">own </strong>&nbsp;&nbsp;|&nbsp;&nbsp; Memory across orgs you <strong className="font-bold text-ploy-neutral-inverse-50">build </strong>&nbsp;&nbsp;|&nbsp;&nbsp; Tokens you <strong className="font-bold text-ploy-neutral-inverse-50">keep</strong>
       </p>
 
       {/* Inner prompt box with connected file-folder tabs riding on top */}

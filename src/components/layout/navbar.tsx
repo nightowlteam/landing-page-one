@@ -1,9 +1,7 @@
-import type { CSSProperties } from "react";
 import NightowlWordmark from "../svgs/nightowl-wordmark";
 import NavbarIcon1 from "../svgs/navbar-icon-1";
 import NavbarIcon2 from "../svgs/navbar-icon-2";
 import { GlassLink } from "@/components/ui/glass-link";
-import { cn } from "@/lib/utils";
 
 /**
  * @ployComponent
@@ -37,30 +35,17 @@ export default function Navbar() {
         </a>
 
         <nav className="hidden md:flex items-center gap-1.5 absolute left-1/2 -translate-x-1/2">
-          {NAV_LINKS.map((link) => {
-            const isParliament = link.label === "Parliament";
-            return (
-              <GlassLink
-                key={link.label}
-                href={link.href}
-                surface
-                sheenSize={110}
-                style={
-                  isParliament
-                    ? ({ "--ploy-accent-primary": "#39FF14" } as CSSProperties)
-                    : undefined
-                }
-                className={cn(
-                  "rounded-lg px-4 py-2 font-mono text-[0.78rem] uppercase tracking-[0.16em]",
-                  isParliament
-                    ? "border border-[#39FF14]/60 text-[#39FF14] hover:text-[#39FF14]"
-                    : "text-ploy-neutral-inverse-300 hover:text-ploy-neutral-inverse-50",
-                )}
-              >
-                {link.label}
-              </GlassLink>
-            );
-          })}
+          {NAV_LINKS.map((link) => (
+            <GlassLink
+              key={link.label}
+              href={link.href}
+              surface
+              sheenSize={110}
+              className="rounded-lg px-4 py-2 font-mono text-[0.78rem] uppercase tracking-[0.16em] text-ploy-neutral-inverse-300 hover:text-ploy-neutral-inverse-50"
+            >
+              {link.label}
+            </GlassLink>
+          ))}
         </nav>
 
         <div className="absolute right-0 md:right-auto md:left-full top-1/2 w-max -translate-y-1/2 md:pl-3 flex items-center gap-4">

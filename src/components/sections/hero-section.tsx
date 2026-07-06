@@ -247,11 +247,25 @@ function HatchChatbox() {
       className="relative z-30 mx-auto w-[calc(100%-3rem)] max-w-[46.7rem] rounded-2xl"
       style={{
         background:
-          "color-mix(in srgb, color-mix(in oklch, var(--ploy-accent-primary) 85%, black) 15%, transparent)",
+          "color-mix(in srgb, color-mix(in oklch, var(--ploy-accent-primary) 75%, black) 15%, transparent)",
         boxShadow:
           "0 0 55px 0 rgba(255,255,255,0.26), 0 0 28px 0 rgba(255,255,255,0.19), inset 0 0 40px -26px rgba(255,255,255,0.2)",
       }}
     >
+      {/* Magenta glow that originates behind the "Nightowl" wordmark and BLEEDS DOWN
+          into the inner prompt box. mix-blend-screen lets it lighten the near-opaque
+          black inner box so the glow reads through it instead of being hidden behind.
+          pointer-events-none + screen blend keeps the light prompt text readable. */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-[3rem] z-[25] h-[15rem] w-[26rem] max-w-[92%] -translate-x-1/2 mix-blend-screen"
+        style={{
+          background:
+            "radial-gradient(50% 50% at 50% 22%, color-mix(in oklch, var(--ploy-accent-primary) 60%, transparent) 0%, color-mix(in oklch, var(--ploy-accent-primary) 24%, transparent) 42%, transparent 72%)",
+          filter: "blur(26px)",
+        }}
+      />
+
       {/* Uniform bg-black/45 across the entire panel. The inner prompt box adds no
           fill of its own, so its white outline simply frames the same dark surface. */}
       <div className="flex justify-center px-5 pt-[24px] pb-[clamp(0.31rem,1.6vh,0.81rem)]">

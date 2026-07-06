@@ -50,6 +50,9 @@ export default function NightowlHireCarousel({
   const swiperRef = useRef<SwiperClass | null>(null);
   const [active, setActive] = useState(0);
   const activeOwl = owls[active] ?? owls[0];
+  // Repeat the roster so Swiper's loop always has enough buffered slides on both
+  // sides — otherwise the right side blanks out on the first couple of moves.
+  const loopOwls = [...owls, ...owls, ...owls];
 
   return (
     <div className="relative z-20 flex w-full flex-col items-center">
@@ -70,9 +73,9 @@ export default function NightowlHireCarousel({
         modules={[Autoplay, Keyboard, A11y]}
         onSwiper={(s) => {
           swiperRef.current = s;
-          setActive(s.realIndex);
+          setActive(s.realIndex % owls.length);
         }}
-        onSlideChange={(s) => setActive(s.realIndex)}
+        onSlideChange={(s) => setActive(s.realIndex % owls.length)}
         grabCursor
         centeredSlides
         loop
@@ -83,9 +86,9 @@ export default function NightowlHireCarousel({
         autoplay={{ delay: 4000, disableOnInteraction: false, pauseOnMouseEnter: true }}
         className="w-full !overflow-hidden !px-6 !py-2"
       >
-        {owls.map((owl, i) => (
+        {loopOwls.map((owl, i) => (
           <SwiperSlide
-            key={owl.name}
+            key={`${owl.name}-${i}`}
             className="!w-[clamp(96px,13.5vh,148px)]"
             onClick={() => swiperRef.current?.slideToLoop(i)}
           >

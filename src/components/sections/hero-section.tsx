@@ -93,6 +93,26 @@ export default function HeroSection({
 // Each provider renders as a dropdown of its latest top-5 models.
 const MODEL_PROVIDERS: { label: string; models: string[] }[] = [
   {
+    label: "Open Source",
+    models: [
+      "GLM-4.6",
+      "GLM-4.5",
+      "GLM-4.5 Air",
+      "Llama 4",
+      "Llama 3.3",
+      "DeepSeek V3",
+      "DeepSeek R1",
+      "Qwen 3",
+      "Qwen 2.5",
+      "Mistral Large 2",
+      "Mixtral 8x22B",
+      "Gemma 3",
+      "Kimi K2",
+      "Command R+",
+      "Phi-4",
+    ],
+  },
+  {
     label: "Claude",
     models: [
       "Claude Opus 4.1",

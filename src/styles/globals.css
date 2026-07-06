@@ -1218,6 +1218,26 @@ html {
   }
 }
 
+/* Blinking text caret for the hero prompt box placeholder */
+@keyframes ployCaretBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.ploy-caret-blink {
+  animation: ployCaretBlink 1.1s step-end infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ploy-caret-blink {
+    animation: none;
+  }
+}
+
 /* Hover & responsive fallback rules */
 [data-ploy-hover-anchor~="h1"]:hover::before {
   background-image: linear-gradient(

@@ -11,10 +11,20 @@ import { GlassLink } from "@/components/ui/glass-link";
  * @ployComponentStatus stable
  * @ployComponentDescription Fixed top navigation for the cinematic Nightowl redesign: silver wordmark logo left, centered mono nav links, an outlined Request Access button, social glyphs, and a small neon-magenta status dot. Monochrome black/silver with a single neon-magenta signal accent. Center links, the Request Access CTA, and the social-icon buttons all use the shared GlassLink component — frosted glassmorphism that fades in on hover with a cursor-following neon-magenta sheen and a tactile press (scale + accent border) reaction.
  */
-const NAV_LINKS: { label: string; href: string; sheenColor?: string }[] = [
-  // Parliament recolors only its hover glow to the neon green of the
-  // "Parliament Marketplace" label; rest state stays identical to the others.
-  { label: "Parliament", href: "#security", sheenColor: "#39FF14" },
+const NAV_LINKS: {
+  label: string;
+  href: string;
+  sheenColor?: string;
+  textClass?: string;
+}[] = [
+  // Parliament: neon-green label (dim at rest, bright on hover) plus a neon-green
+  // hover glow, matching the "Parliament Marketplace" label color.
+  {
+    label: "Parliament",
+    href: "#security",
+    sheenColor: "#39FF14",
+    textClass: "text-[#39FF14]/60 hover:text-[#39FF14]",
+  },
   { label: "Platform", href: "#platform" },
   { label: "Mission", href: "#mission" },
   // Token recolors only its hover glow to the cyan of the NIGHTOWL wordmark glow.
@@ -45,7 +55,10 @@ export default function Navbar() {
               surface
               sheenSize={110}
               sheenColor={link.sheenColor}
-              className="rounded-lg px-4 py-2 font-mono text-[0.78rem] uppercase tracking-[0.16em] text-ploy-neutral-inverse-300 hover:text-ploy-neutral-inverse-50"
+              className={`rounded-lg px-4 py-2 font-mono text-[0.78rem] uppercase tracking-[0.16em] ${
+                link.textClass ??
+                "text-ploy-neutral-inverse-300 hover:text-ploy-neutral-inverse-50"
+              }`}
             >
               {link.label}
             </GlassLink>

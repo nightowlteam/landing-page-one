@@ -238,7 +238,7 @@ function HatchChatbox() {
         background:
           "color-mix(in srgb, color-mix(in oklch, var(--ploy-accent-primary) 85%, black) 15%, transparent)",
         boxShadow:
-          "0 0 84px -14px rgba(255,255,255,0.32), 0 0 42px -10px rgba(255,255,255,0.24), inset 0 0 40px -26px rgba(255,255,255,0.22)",
+          "0 0 84px -6px rgba(255,255,255,0.288), 0 0 42px -4px rgba(255,255,255,0.216), inset 0 0 40px -26px rgba(255,255,255,0.198)",
       }}
     >
       {/* Uniform bg-black/45 across the entire panel. The inner prompt box adds no

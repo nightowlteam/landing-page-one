@@ -70,6 +70,26 @@ export default function Navbar() {
               {link.label}
             </GlassLink>
           ))}
+          {/* $OWL credit-balance indicator — static neon-cyan, alludes to the OWL
+              credit balance a user carries once logged in. Bars read as a battery
+              filled to 100% (favicon-style ascending bar graph). */}
+          <span
+            aria-label="OWL balance"
+            className="ml-1 flex items-center gap-1.5 px-3 py-2 font-mono text-[0.78rem] uppercase tracking-[0.16em] text-[#47FFFF] [text-shadow:0_0_4px_#47FFFF80,0_0_10px_#47FFFF40]"
+          >
+            <span>$OWL&nbsp;:</span>
+            <svg
+              viewBox="0 0 18 13"
+              className="h-3 w-[1.15rem] [filter:drop-shadow(0_0_3px_#47FFFF)]"
+              fill="#47FFFF"
+              aria-hidden
+            >
+              <rect x="0" y="9" width="3.2" height="4" rx="0.6" />
+              <rect x="4.9" y="6" width="3.2" height="7" rx="0.6" />
+              <rect x="9.8" y="3" width="3.2" height="10" rx="0.6" />
+              <rect x="14.7" y="0" width="3.2" height="13" rx="0.6" />
+            </svg>
+          </span>
         </nav>
 
         <div className="absolute right-0 md:right-auto md:left-full top-1/2 w-max -translate-y-1/2 md:pl-3 flex items-center gap-4">

@@ -1,6 +1,6 @@
 import { useState, useEffect, type MouseEvent } from "react";
 import { motion } from "motion/react";
-import { ChevronDown, Plus } from "lucide-react";
+import { ChevronDown, Plus, Info, X } from "lucide-react";
 import { GlassLink } from "@/components/ui/glass-link";
 import NightowlHireCarousel from "./nightowl-hire-carousel";
 // NightowlAiWordmark (inline SVG) kept for swap-back; prompt box currently uses the PNG below.
@@ -259,6 +259,7 @@ function HatchChatbox() {
   const [value, setValue] = useState("");
   const [activeModel, setActiveModel] = useState("OWL OPTIMIZED");
   const [activeTab, setActiveTab] = useState("Nightowl");
+  const [infoOpen, setInfoOpen] = useState(false);
   const typed = useTypewriter(TYPE_WORDS);
   const BUILD_TABS = ["Website", "Mobile App", "Presentation"];
   const isBuild = BUILD_TABS.includes(activeTab);
@@ -323,15 +324,38 @@ function HatchChatbox() {
               alt={wordmarkAlt}
               className="relative top-[1px] h-[clamp(1.18rem,2.85vw,1.65rem)] w-auto"
             />
-            {/* Glassmorphism explainer popup, revealed on hover — Nightowl tab only */}
-            {/* pl-4 is a transparent hover bridge so the cursor can cross from the
-                wordmark onto the card without leaving the group and closing it. */}
+            {/* Touch trigger (mobile/tablet only): taps toggle the explainer popover so
+                finger users know it exists and can dismiss it. Desktop keeps hover. */}
+            {!isOwl && !isBuild && (
+              <button
+                type="button"
+                onClick={() => setInfoOpen((v) => !v)}
+                aria-label="What is a Nightowl?"
+                aria-expanded={infoOpen}
+                className="relative z-50 ml-1.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/[0.06] text-ploy-neutral-inverse-200 transition-colors hover:text-ploy-neutral-inverse-50 lg:hidden"
+              >
+                <Info className="h-3.5 w-3.5" />
+              </button>
+            )}
+            {/* Glassmorphism explainer popup. Desktop: hover-revealed to the side.
+                Mobile/tablet: centered below the wordmark, toggled by the info button,
+                width-capped to stay on screen. pl-4 (lg) is a hover bridge. */}
             {!isOwl && !isBuild && (
             <span
               role="tooltip"
-              className="pointer-events-none absolute left-full top-1/2 z-50 w-[min(23rem,84vw)] -translate-y-1/2 translate-x-2 scale-95 pl-4 opacity-0 transition-all duration-300 ease-out group-hover:pointer-events-auto group-hover:translate-x-0 group-hover:scale-100 group-hover:opacity-100"
+              className={`absolute left-1/2 top-full z-50 mt-3 w-[min(18rem,76vw)] -translate-x-1/2 transition-all duration-300 ease-out lg:left-full lg:top-1/2 lg:mt-0 lg:w-[min(23rem,84vw)] lg:-translate-y-1/2 lg:translate-x-2 lg:scale-95 lg:pl-4 lg:opacity-0 lg:pointer-events-none lg:group-hover:pointer-events-auto lg:group-hover:translate-x-0 lg:group-hover:scale-100 lg:group-hover:opacity-100 ${
+                infoOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
+              }`}
             >
-              <span className="block rounded-2xl border border-white/15 bg-white/[0.07] p-4 text-left shadow-[0_8px_40px_-8px_rgba(0,0,0,0.7),inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-blur-2xl">
+              <span className="relative block rounded-2xl border border-white/15 bg-white/[0.07] p-4 pr-10 text-left shadow-[0_8px_40px_-8px_rgba(0,0,0,0.7),inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-blur-2xl lg:pr-4">
+                <button
+                  type="button"
+                  onClick={() => setInfoOpen(false)}
+                  aria-label="Close"
+                  className="absolute right-2 top-2 inline-flex h-7 w-7 items-center justify-center rounded-full text-ploy-neutral-inverse-300 transition-colors hover:text-ploy-neutral-inverse-50 lg:hidden"
+                >
+                  <X className="h-4 w-4" />
+                </button>
                 <span className="block font-body text-[0.82rem] font-normal normal-case leading-relaxed tracking-normal text-ploy-neutral-inverse-200">
                   <span className="font-semibold text-ploy-neutral-inverse-50">Nightowls</span>{" "}
                   are AI agents that get complex work done for you in the real world. Wise agents with persistent memory that spend wisely. They can work together in teams you build called Organizations. Build or hire your Nightowls below.
@@ -351,7 +375,7 @@ function HatchChatbox() {
 
       {/* Sub-copy inside the magenta box, on its own row with a blank return above
           and below, below the "Hatch your Nightowl" header. */}
-      <div className="mx-auto px-6 pb-[clamp(0.3rem,1.1vh,1.2rem)] pt-[clamp(0.3rem,1vh,1.3rem)] text-center font-heading font-normal leading-[1.35] tracking-tight text-[clamp(0.95rem,4vw,1.2rem)] whitespace-nowrap text-ploy-neutral-inverse-300 space-y-1 sm:text-[clamp(0.75rem,1.85vw,1.25rem)]">
+      <div className="mx-auto px-6 pb-[clamp(0.3rem,1.1vh,1.2rem)] pt-[clamp(0.3rem,1vh,1.3rem)] text-center font-heading font-normal leading-[1.35] tracking-tight text-[clamp(0.95rem,4vw,1.2rem)] whitespace-nowrap text-ploy-neutral-inverse-300 space-y-1 lg:text-[clamp(0.75rem,1.85vw,1.25rem)]">
         <p>AI agents you <strong className="font-bold text-ploy-neutral-inverse-50">own</strong>.</p>
         <p>Organizations you <strong className="font-bold text-ploy-neutral-inverse-50">build</strong>.</p>
         <p>Tokens you <strong className="font-bold text-ploy-neutral-inverse-50">keep</strong>.</p>
@@ -471,12 +495,12 @@ function HatchChatbox() {
               value={value}
               onChange={(e) => setValue(e.target.value)}
               aria-label="Describe what you want your Nightowl AI agent to do"
-              className="relative z-10 min-h-[7.5rem] w-full resize-none bg-transparent pr-9 font-heading text-[1.2rem] leading-relaxed text-ploy-neutral-inverse-50 focus:outline-none sm:min-h-0 sm:text-[clamp(0.625rem,1vw,0.925rem)]"
+              className="relative z-10 min-h-[7.5rem] w-full resize-none bg-transparent pr-9 font-heading text-[1.2rem] leading-relaxed text-ploy-neutral-inverse-50 focus:outline-none sm:min-h-0 lg:text-[clamp(0.625rem,1vw,0.925rem)]"
             />
             {value === "" && (
               <div
                 aria-hidden
-                className="pointer-events-none absolute inset-0 z-0 pr-9 font-heading text-[1.2rem] leading-relaxed text-ploy-neutral-inverse-400 sm:text-[clamp(0.625rem,1vw,0.925rem)]"
+                className="pointer-events-none absolute inset-0 z-0 pr-9 font-heading text-[1.2rem] leading-relaxed text-ploy-neutral-inverse-400 lg:text-[clamp(0.625rem,1vw,0.925rem)]"
               >
                 {promptPlaceholder}
                 {!isBuild && (
@@ -492,7 +516,7 @@ function HatchChatbox() {
               type="button"
               aria-label="Add attachment"
               onMouseMove={trackSheen}
-              className="group relative isolate flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/[0.14] bg-white/[0.04] text-ploy-neutral-inverse-300 transition-colors hover:bg-white/[0.08] hover:text-ploy-neutral-inverse-50 lg:h-9 lg:w-9"
+              className="group relative isolate flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/[0.14] bg-white/[0.04] text-ploy-neutral-inverse-300 transition-colors hover:bg-white/[0.08] hover:text-ploy-neutral-inverse-50 lg:h-9 lg:w-9"
             >
               <Sheen size={70} />
               <Plus className="relative z-10 h-4 w-4" strokeWidth={1.75} />
@@ -590,7 +614,7 @@ function HatchChatbox() {
               surface={!isBuild}
               sheenSize={isBuild ? 90 : 110}
               aria-disabled={isBuild}
-              className={`ml-auto flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-lg font-mono font-bold text-[clamp(0.7rem,1.15vw,1.05rem)] uppercase tracking-[0.16em] transition-colors lg:ml-0 ${
+              className={`ml-auto flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-lg font-mono font-bold text-[clamp(0.95rem,4vw,1.2rem)] uppercase tracking-[0.16em] transition-colors lg:ml-0 lg:text-[clamp(0.7rem,1.15vw,1.05rem)] ${
                 isBuild
                   ? "cursor-not-allowed px-5 bg-white/[0.07] text-ploy-neutral-inverse-500"
                   : `${isOwl ? "w-9 px-0" : "px-4"} border-[1.2px] border-ploy-accent-primary !bg-[#210E1C] text-white transition-[color,background-color,border-color,box-shadow] duration-300 hover:border-ploy-accent-primary hover:shadow-[0_0_5px_#FC0199,0_0_16px_#FC0199]`

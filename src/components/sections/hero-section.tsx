@@ -6,46 +6,6 @@ import NightowlHireCarousel from "./nightowl-hire-carousel";
 // NightowlAiWordmark (inline SVG) kept for swap-back; prompt box currently uses the PNG below.
 // import NightowlAiWordmark from "../svgs/nightowl-ai-wordmark";
 
-// Subtle integration-logo strips flanking the scroll cues, alluding to the tools
-// a Nightowl can operate. Brand marks come from simple-icons via jsDelivr; Gamma
-// and Phone have no brand mark, so they use clean lucide glyphs.
-const SI = (slug: string) =>
-  `https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/${slug}.svg`;
-
-type Tool = { label: string; src?: string; Icon?: typeof Phone };
-
-const LEFT_TOOLS: Tool[] = [
-  { label: "Google", src: SI("google") },
-  { label: "X", src: SI("x") },
-  { label: "LinkedIn", src: SI("linkedin") },
-  { label: "Slack", src: SI("slack") },
-  { label: "Notion", src: SI("notion") },
-];
-
-const RIGHT_TOOLS: Tool[] = [
-  { label: "Outlook", src: SI("microsoftoutlook") },
-  { label: "Microsoft", src: SI("microsoftoffice") },
-  { label: "Canva", src: SI("canva") },
-  { label: "Gamma", Icon: Presentation },
-  { label: "Phone", Icon: Phone },
-];
-
-function ToolLogo({ tool }: { tool: Tool }) {
-  if (tool.src) {
-    return (
-      <img
-        src={tool.src}
-        alt={tool.label}
-        title={tool.label}
-        loading="lazy"
-        className="h-4 w-4 select-none brightness-0 invert"
-      />
-    );
-  }
-  const Icon = tool.Icon!;
-  return <Icon className="h-4 w-4 text-white" strokeWidth={1.5} aria-label={tool.label} />;
-}
-
 /** A single bouncing scroll cue (down chevron). */
 function ScrollArrow({ muted }: { muted?: boolean }) {
   return (
@@ -150,28 +110,19 @@ export default function HeroSection({
       </div>
 
 
-      {/* Marketplace utility row — the integration logos and the two scroll cues
-          share one baseline pinned to the bottom of the fold, evenly spaced and
-          vertically centered, so the tools read as part of the Parliament
-          marketplace: subtle proof these agents can operate real tools. Tools sit
-          outboard, the arrows sit inboard flanking the centered Hire button.
-          Hidden below lg where the row would crowd the carousel controls. */}
+      {/* Two symmetric bouncing scroll cues pinned to the bottom of the fold. The
+          integration logos that used to sit beside them now live in the carousel
+          controls row (flanking the Hire button); the fixed-width spacers below
+          preserve each arrow's original position so the chevrons don't shift.
+          Hidden below lg. */}
       <div className="pointer-events-none absolute inset-x-0 bottom-3 z-30 hidden items-center justify-between px-[5%] lg:flex">
         <div className="flex items-center gap-5">
-          <div className="flex items-center gap-3.5 opacity-40">
-            {LEFT_TOOLS.map((t) => (
-              <ToolLogo key={t.label} tool={t} />
-            ))}
-          </div>
+          <div className="w-[136px]" aria-hidden />
           <ScrollArrow />
         </div>
         <div className="flex items-center gap-5">
           <ScrollArrow muted />
-          <div className="flex items-center gap-3.5 opacity-40">
-            {RIGHT_TOOLS.map((t) => (
-              <ToolLogo key={t.label} tool={t} />
-            ))}
-          </div>
+          <div className="w-[136px]" aria-hidden />
         </div>
       </div>
     </section>

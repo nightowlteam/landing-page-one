@@ -361,7 +361,7 @@ function HatchChatbox() {
           <button
             type="button"
             aria-label="Dictate with your microphone"
-            className="absolute right-3 top-4 flex h-8 w-8 items-center justify-center rounded-lg text-ploy-neutral-inverse-300 transition-colors hover:text-ploy-accent-primary"
+            className="absolute right-3 top-5 flex h-8 w-8 items-center justify-center rounded-lg text-ploy-neutral-inverse-300 transition-colors hover:text-ploy-accent-primary"
           >
             <svg
               viewBox="0 0 24 24"

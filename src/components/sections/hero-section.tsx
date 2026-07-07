@@ -244,7 +244,7 @@ function HatchChatbox() {
         if (isBuild) return;
         setValue("");
       }}
-      className="relative z-30 mx-auto w-[calc(100%-3rem)] max-w-[46.7rem] rounded-2xl"
+      className="relative z-30 mx-auto w-[calc(100%-3rem)] max-w-[46.7rem] rounded-2xl pb-6"
       style={{
         background:
           "color-mix(in srgb, color-mix(in oklch, var(--ploy-accent-primary) 60%, black) 15%, transparent)",

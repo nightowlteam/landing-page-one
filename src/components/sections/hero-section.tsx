@@ -511,7 +511,7 @@ function HatchChatbox() {
                 value={activeModel}
                 onChange={(e) => setActiveModel(e.target.value)}
                 aria-label="Select a model"
-                className="relative z-10 h-8 w-full appearance-none rounded-md border border-[#AB2772] bg-white/[0.05] pl-2 pr-6 font-body text-[0.72rem] font-bold text-ploy-neutral-inverse-300 backdrop-blur-md focus:outline-none"
+                className="relative z-10 h-8 w-full appearance-none rounded-md border border-[#AB2772] bg-white/[0.05] pl-1.5 pr-5 font-body text-[0.68rem] font-bold text-ploy-neutral-inverse-300 backdrop-blur-md focus:outline-none"
               >
                 <option value="OWL OPTIMIZED" className="bg-black text-white">
                   Owl AI Optimized

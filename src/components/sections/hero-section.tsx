@@ -41,7 +41,7 @@ export default function HeroSection({
           while the headline (top) and Parliament (bottom) each center inside an equal
           flexible band above/below it. The middle can grow taller than a strict third
           on short laptops, so nothing ever overlaps as the viewport height changes. */}
-      <div className="relative z-20 grid h-[calc(100dvh-4rem)] w-full grid-rows-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+      <div className="relative z-20 grid h-[calc(100dvh-4rem)] w-full grid-rows-[minmax(0,0.7fr)_auto_minmax(0,1.3fr)]">
         {/* Top third — headline centered between nav and prompt box */}
         <div className="flex items-center justify-center px-6">
           <h1 className="font-heading font-normal leading-[1.12] tracking-tight text-center text-[clamp(1.8rem,4.2vw,2.5rem)]">

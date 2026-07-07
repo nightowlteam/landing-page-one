@@ -280,7 +280,7 @@ function HatchChatbox() {
         if (isBuild) return;
         setValue("");
       }}
-      className="relative z-30 mx-auto w-[calc(100%-2rem)] min-w-0 max-w-[50rem] rounded-2xl pb-[clamp(0.25rem,0.8vh,0.75rem)] sm:w-[calc(100%-3rem)]"
+      className="relative z-30 mx-auto w-[calc(100%-1rem)] min-w-0 max-w-[50rem] rounded-2xl pb-[clamp(0.25rem,0.8vh,0.75rem)] sm:w-[calc(100%-3rem)]"
       style={{
         background:
           "color-mix(in srgb, color-mix(in oklch, var(--ploy-accent-primary) 60%, black) 15%, transparent)",
@@ -362,7 +362,7 @@ function HatchChatbox() {
       <div className="px-[17px] py-[clamp(0.25rem,0.8vh,0.7rem)]">
         {/* Glassmorphism file tabs — active tab shares the box fill and drops its
             bottom border (with a 1px overlap) so it reads as one continuous surface. */}
-        <div className="flex w-full items-end gap-3 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="hidden w-full items-end gap-3 overflow-x-auto lg:flex [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {HATCH_TABS.map((tab) => {
             const active = tab === activeTab;
             return (
@@ -390,6 +390,56 @@ function HatchChatbox() {
               </button>
             );
           })}
+        </div>
+        {/* Mobile tab row: Nightowl, Owl AI, and a single "App" dropdown that
+            collapses Website / Mobile App / Presentation. Tabs flex to share width. */}
+        <div className="flex w-full items-end gap-1.5 lg:hidden">
+          {["Nightowl", "Owl AI"].map((tab) => {
+            const active = tab === activeTab;
+            return (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => setActiveTab(tab)}
+                className={`relative flex-1 rounded-t-lg border px-2 py-2 text-center font-heading text-[0.8rem] whitespace-nowrap backdrop-blur-md shadow-[inset_0_1px_0_0_rgba(255,255,255,0.16)] transition-colors duration-150 ease-out ${
+                  active
+                    ? "z-10 -mb-0.5 border-b-0 border-white/[0.14] bg-black/90 font-medium text-ploy-neutral-inverse-50"
+                    : "-mb-px border-white/[0.10] bg-black/75 text-ploy-neutral-inverse-400"
+                }`}
+              >
+                {tab}
+              </button>
+            );
+          })}
+          {(() => {
+            const active = BUILD_TABS.includes(activeTab);
+            return (
+              <div
+                className={`relative flex-1 rounded-t-lg border text-center font-heading text-[0.8rem] backdrop-blur-md shadow-[inset_0_1px_0_0_rgba(255,255,255,0.16)] transition-colors duration-150 ease-out ${
+                  active
+                    ? "z-10 -mb-0.5 border-b-0 border-white/[0.14] bg-black/90 font-medium text-ploy-neutral-inverse-50"
+                    : "-mb-px border-white/[0.10] bg-black/75 text-ploy-neutral-inverse-400"
+                }`}
+              >
+                <select
+                  value={active ? activeTab : ""}
+                  onChange={(e) => setActiveTab(e.target.value)}
+                  aria-label="Choose an app type to build"
+                  className="w-full appearance-none rounded-t-lg bg-transparent px-2 py-2 pr-5 text-center font-heading text-[0.8rem] text-inherit focus:outline-none"
+                >
+                  <option value="" disabled>
+                    App
+                  </option>
+                  {BUILD_TABS.map((t) => (
+                    <option key={t} value={t} className="bg-black text-white">
+                      {t}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-1.5 top-1/2 h-3 w-3 -translate-y-1/2 text-ploy-neutral-inverse-400" />
+              </div>
+            );
+          })()}
         </div>
         <div className="relative rounded-xl rounded-tl-none rounded-tr-none border border-t-transparent border-white/[0.14] bg-black/90 px-4 py-[clamp(0.5rem,1.8vh,1.5rem)] backdrop-blur-md">
           {/* Microphone — top-right of the typing area, above the Hatch button */}
@@ -439,19 +489,48 @@ function HatchChatbox() {
           </div>
           {/* In-box action row: "+" left, model selectors center, submit right —
               same layout on every tab. */}
-          <div className="mt-[clamp(0.5rem,1.5vh,0.75rem)] flex flex-wrap items-center gap-2">
+          <div className="mt-[clamp(0.5rem,1.5vh,0.75rem)] flex items-center gap-2">
             <button
               type="button"
               aria-label="Add attachment"
               onMouseMove={trackSheen}
-              className="group relative isolate flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/[0.14] bg-white/[0.04] text-ploy-neutral-inverse-300 transition-colors hover:bg-white/[0.08] hover:text-ploy-neutral-inverse-50"
+              className="group relative isolate flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/[0.14] bg-white/[0.04] text-ploy-neutral-inverse-300 transition-colors hover:bg-white/[0.08] hover:text-ploy-neutral-inverse-50 lg:h-9 lg:w-9"
             >
               <Sheen size={70} />
               <Plus className="relative z-10 h-4 w-4" strokeWidth={1.75} />
             </button>
 
-            {/* Model selectors — always visible; scroll horizontally if space is tight */}
-            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
+            {/* Mobile: one dropdown styled as the "Owl AI Optimized" button, listing
+                every model (grouped by provider) in a single list. */}
+            <div
+              onMouseMove={trackSheen}
+              className="group relative isolate flex min-w-0 flex-1 overflow-hidden rounded-md lg:hidden"
+            >
+              <Sheen size={90} />
+              <select
+                value={activeModel}
+                onChange={(e) => setActiveModel(e.target.value)}
+                aria-label="Select a model"
+                className="relative z-10 h-8 w-full appearance-none rounded-md border border-[#AB2772] bg-white/[0.05] pl-2 pr-6 font-body text-[0.72rem] font-bold text-ploy-neutral-inverse-300 backdrop-blur-md focus:outline-none"
+              >
+                <option value="OWL OPTIMIZED" className="bg-black text-white">
+                  Owl AI Optimized
+                </option>
+                {MODEL_PROVIDERS.map((provider) => (
+                  <optgroup key={provider.label} label={provider.label}>
+                    {provider.models.map((model) => (
+                      <option key={model} value={model} className="bg-black text-white">
+                        {model}
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-1.5 top-1/2 z-10 h-3.5 w-3.5 -translate-y-1/2 text-ploy-neutral-inverse-400" />
+            </div>
+
+            {/* Desktop: per-provider selectors — scroll/wrap if space is tight */}
+            <div className="hidden min-w-0 flex-1 flex-wrap items-center gap-1 lg:flex">
               {/* OWL AI OPTIMIZED — styled toggle button */}
               <button
                 type="button"

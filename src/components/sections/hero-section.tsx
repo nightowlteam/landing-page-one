@@ -280,7 +280,7 @@ function HatchChatbox() {
         if (isBuild) return;
         setValue("");
       }}
-      className="relative z-30 mx-auto w-[calc(100%-1rem)] min-w-0 max-w-[50rem] rounded-2xl pb-[clamp(0.25rem,0.8vh,0.75rem)] sm:w-[calc(100%-3rem)]"
+      className="relative z-30 mx-auto w-[calc(100%-0.5rem)] min-w-0 max-w-[50rem] rounded-2xl pb-[clamp(0.25rem,0.8vh,0.75rem)] sm:w-[calc(100%-3rem)]"
       style={{
         background:
           "color-mix(in srgb, color-mix(in oklch, var(--ploy-accent-primary) 60%, black) 15%, transparent)",
@@ -359,7 +359,7 @@ function HatchChatbox() {
         <p>Tokens you <strong className="font-bold text-ploy-neutral-inverse-50">keep</strong>.</p>
       </div>
       {/* Inner prompt box with connected file-folder tabs riding on top */}
-      <div className="px-[17px] py-[clamp(0.25rem,0.8vh,0.7rem)]">
+      <div className="px-1.5 py-[clamp(0.25rem,0.8vh,0.7rem)] sm:px-[17px]">
         {/* Glassmorphism file tabs — active tab shares the box fill and drops its
             bottom border (with a 1px overlap) so it reads as one continuous surface. */}
         <div className="hidden w-full items-end gap-3 overflow-x-auto lg:flex [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -441,7 +441,7 @@ function HatchChatbox() {
             );
           })()}
         </div>
-        <div className="relative rounded-xl rounded-tl-none rounded-tr-none border border-t-transparent border-white/[0.14] bg-black/90 px-4 py-[clamp(0.5rem,1.8vh,1.5rem)] backdrop-blur-md">
+        <div className="relative rounded-xl rounded-tl-none rounded-tr-none border border-t-transparent border-white/[0.14] bg-black/90 px-2.5 py-[clamp(0.5rem,1.8vh,1.5rem)] backdrop-blur-md sm:px-4">
           {/* Microphone — top-right of the typing area, above the Hatch button */}
           <button
             type="button"
@@ -473,12 +473,12 @@ function HatchChatbox() {
               value={value}
               onChange={(e) => setValue(e.target.value)}
               aria-label="Describe what you want your Nightowl AI agent to do"
-              className="relative z-10 w-full resize-none bg-transparent pr-9 font-heading text-[clamp(0.625rem,1vw,0.925rem)] leading-relaxed text-ploy-neutral-inverse-50 focus:outline-none"
+              className="relative z-10 min-h-[7.5rem] w-full resize-none bg-transparent pr-9 font-heading text-[1.2rem] leading-relaxed text-ploy-neutral-inverse-50 focus:outline-none sm:min-h-0 sm:text-[clamp(0.625rem,1vw,0.925rem)]"
             />
             {value === "" && (
               <div
                 aria-hidden
-                className="pointer-events-none absolute inset-0 z-0 pr-9 font-heading text-[clamp(0.625rem,1vw,0.925rem)] leading-relaxed text-ploy-neutral-inverse-400"
+                className="pointer-events-none absolute inset-0 z-0 pr-9 font-heading text-[1.2rem] leading-relaxed text-ploy-neutral-inverse-400 sm:text-[clamp(0.625rem,1vw,0.925rem)]"
               >
                 {promptPlaceholder}
                 {!isBuild && (

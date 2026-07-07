@@ -256,7 +256,7 @@ function HatchChatbox() {
 
       {/* Uniform bg-black/45 across the entire panel. The inner prompt box adds no
           fill of its own, so its white outline simply frames the same dark surface. */}
-      <div className="flex justify-center px-5 pt-[clamp(0.72rem,2vh,1.42rem)] pb-[clamp(0.31rem,1.6vh,0.81rem)]">
+      <div className="flex justify-center px-5 pt-[clamp(0.5rem,1.5vh,1.42rem)] pb-[clamp(0.25rem,1.2vh,0.81rem)]">
         <div className="inline-flex flex-wrap items-baseline justify-center gap-x-1 gap-y-2">
           <span className="font-heading text-[clamp(1.55rem,3.8vw,2.2rem)] leading-[1.12] tracking-tight text-ploy-neutral-inverse-50">
             {leadText}
@@ -306,7 +306,7 @@ function HatchChatbox() {
 
       {/* Sub-copy inside the magenta box, on its own row with a blank return above
           and below, below the "Hatch your Nightowl" header. */}
-      <div className="mx-auto px-6 pb-[clamp(0.8rem,1.8vh,1.2rem)] pt-[clamp(.8rem,1.4vh,1.3rem)] text-center font-heading font-normal leading-[1.35] tracking-tight text-[clamp(0.75rem,1.85vw,1.25rem)] whitespace-nowrap text-ploy-neutral-inverse-300 space-y-1">
+      <div className="mx-auto px-6 pb-[clamp(0.3rem,1.1vh,1.2rem)] pt-[clamp(0.3rem,1vh,1.3rem)] text-center font-heading font-normal leading-[1.35] tracking-tight text-[clamp(0.75rem,1.85vw,1.25rem)] whitespace-nowrap text-ploy-neutral-inverse-300 space-y-1">
         <p>AI agents you <strong className="font-bold text-ploy-neutral-inverse-50">own</strong>.</p>
         <p>Organizations you <strong className="font-bold text-ploy-neutral-inverse-50">build</strong>.</p>
         <p>Tokens you <strong className="font-bold text-ploy-neutral-inverse-50">keep</strong>.</p>
@@ -344,7 +344,7 @@ function HatchChatbox() {
             );
           })}
         </div>
-        <div className="relative rounded-xl rounded-tl-none rounded-tr-none border border-t-transparent border-white/[0.14] bg-black/90 px-4 py-[clamp(0.85rem,2.6vh,1.5rem)] backdrop-blur-md">
+        <div className="relative rounded-xl rounded-tl-none rounded-tr-none border border-t-transparent border-white/[0.14] bg-black/90 px-4 py-[clamp(0.5rem,1.8vh,1.5rem)] backdrop-blur-md">
           {/* Microphone — top-right of the typing area, above the Hatch button */}
           <button
             type="button"

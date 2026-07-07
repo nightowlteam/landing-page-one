@@ -119,16 +119,15 @@ export default function HeroSection({
           controls row (flanking the Hire button); the fixed-width spacers below
           preserve each arrow's original position so the chevrons don't shift.
           Hidden below lg. */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-3 z-30 hidden items-center justify-between px-[5%] lg:flex">
-        <div className="flex items-center gap-5">
-          <div className="w-[136px]" aria-hidden />
-          <ScrollArrow />
-        </div>
-        <div className="flex items-center gap-5">
-          <ScrollArrow muted />
-          <div className="w-[136px]" aria-hidden />
-        </div>
-      </div>
+<div className="pointer-events-none absolute inset-x-0 bottom-3 z-30 hidden lg:block">
+  <div className="absolute left-[42%] -translate-x-1/2 pointer-events-auto">
+    <ScrollArrow />
+  </div>
+
+  <div className="absolute left-[58%] -translate-x-1/2 pointer-events-auto">
+    <ScrollArrow muted />
+  </div>
+</div>
     </section>
   );
 }

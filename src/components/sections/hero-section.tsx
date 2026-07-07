@@ -46,18 +46,27 @@ function ToolLogo({ tool }: { tool: Tool }) {
   return <Icon className="h-4 w-4 text-white" strokeWidth={1.5} aria-label={tool.label} />;
 }
 
-function ToolStrip({ tools, side }: { tools: Tool[]; side: "left" | "right" }) {
+/** A single bouncing scroll cue (down chevron). */
+function ScrollArrow({ muted }: { muted?: boolean }) {
   return (
-    <div
-      aria-hidden
-      className={`pointer-events-none absolute bottom-2 z-30 hidden lg:flex items-center gap-3 opacity-40 ${
-        side === "left" ? "left-[3%]" : "right-[3%]"
-      }`}
+    <motion.a
+      href="#platform"
+      aria-label="Scroll to explore"
+      aria-hidden={muted}
+      tabIndex={muted ? -1 : undefined}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ delay: 0.8, duration: 0.6 }}
+      className="pointer-events-auto text-ploy-neutral-inverse-300 transition-colors duration-300 hover:text-ploy-accent-primary"
     >
-      {tools.map((t) => (
-        <ToolLogo key={t.label} tool={t} />
-      ))}
-    </div>
+      <motion.span
+        className="block"
+        animate={{ y: [0, 8, 0] }}
+        transition={{ duration: 1.7, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <ChevronDown className="h-6 w-6" strokeWidth={1.25} />
+      </motion.span>
+    </motion.a>
   );
 }
 
@@ -141,37 +150,30 @@ export default function HeroSection({
       </div>
 
 
-      <ToolStrip tools={LEFT_TOOLS} side="left" />
-      <ToolStrip tools={RIGHT_TOOLS} side="right" />
-
-      {/* Twin bouncing scroll cues — pinned to the bottom of the hero and pushed well
-          out to either side so they flank the Parliament Hire button symmetrically
-          without competing with it for attention. Hidden on small screens where the
-          sides would crowd the carousel controls. */}
-      {[
-        { side: "left", pos: "left-[30%]" },
-        { side: "right", pos: "right-[30%]" },
-      ].map(({ side, pos }, i) => (
-        <motion.a
-          key={side}
-          href="#platform"
-          aria-label="Scroll to explore"
-          aria-hidden={i === 1}
-          tabIndex={i === 1 ? -1 : undefined}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.8, duration: 0.6 }}
-          className={`absolute bottom-2 ${pos} z-30 hidden md:block text-ploy-neutral-inverse-300 hover:text-ploy-accent-primary transition-colors duration-300`}
-        >
-          <motion.span
-            className="block"
-            animate={{ y: [0, 9, 0] }}
-            transition={{ duration: 1.7, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <ChevronDown className="w-7 h-7" strokeWidth={1.25} />
-          </motion.span>
-        </motion.a>
-      ))}
+      {/* Marketplace utility row — the integration logos and the two scroll cues
+          share one baseline pinned to the bottom of the fold, evenly spaced and
+          vertically centered, so the tools read as part of the Parliament
+          marketplace: subtle proof these agents can operate real tools. Tools sit
+          outboard, the arrows sit inboard flanking the centered Hire button.
+          Hidden below lg where the row would crowd the carousel controls. */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-3 z-30 hidden items-center justify-between px-[5%] lg:flex">
+        <div className="flex items-center gap-5">
+          <div className="flex items-center gap-3.5 opacity-40">
+            {LEFT_TOOLS.map((t) => (
+              <ToolLogo key={t.label} tool={t} />
+            ))}
+          </div>
+          <ScrollArrow />
+        </div>
+        <div className="flex items-center gap-5">
+          <ScrollArrow muted />
+          <div className="flex items-center gap-3.5 opacity-40">
+            {RIGHT_TOOLS.map((t) => (
+              <ToolLogo key={t.label} tool={t} />
+            ))}
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

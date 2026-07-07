@@ -356,7 +356,7 @@ function HatchChatbox() {
             );
           })}
         </div>
-        <div className="relative rounded-xl rounded-tl-none rounded-tr-none border border-t-transparent border-white/[0.14] bg-black/90 p-4 backdrop-blur-md">
+        <div className="relative rounded-xl rounded-tl-none rounded-tr-none border border-t-transparent border-white/[0.14] bg-black/90 py-6 px-4 backdrop-blur-md">
           {/* Microphone — top-right of the typing area, above the Hatch button */}
           <button
             type="button"

@@ -2,10 +2,50 @@ import { useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperClass } from "swiper";
 import { Autoplay, Keyboard, A11y } from "swiper/modules";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Phone, Presentation } from "lucide-react";
 import { GlassLink } from "@/components/ui/glass-link";
 
 import "swiper/css";
+
+// Subtle integration logos flanking the Hire controls, alluding to the tools a
+// Nightowl can operate. Brand marks come from simple-icons via jsDelivr; Gamma
+// and Phone have no brand mark, so they use clean lucide glyphs.
+const SI = (slug: string) =>
+  `https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/${slug}.svg`;
+
+type Tool = { label: string; src?: string; Icon?: typeof Phone };
+
+const LEFT_TOOLS: Tool[] = [
+  { label: "Google", src: SI("google") },
+  { label: "X", src: SI("x") },
+  { label: "LinkedIn", src: SI("linkedin") },
+  { label: "Slack", src: SI("slack") },
+  { label: "Notion", src: SI("notion") },
+];
+
+const RIGHT_TOOLS: Tool[] = [
+  { label: "Outlook", src: SI("microsoftoutlook") },
+  { label: "Microsoft", src: SI("microsoftoffice") },
+  { label: "Canva", src: SI("canva") },
+  { label: "Gamma", Icon: Presentation },
+  { label: "Phone", Icon: Phone },
+];
+
+function ToolLogo({ tool }: { tool: Tool }) {
+  if (tool.src) {
+    return (
+      <img
+        src={tool.src}
+        alt={tool.label}
+        title={tool.label}
+        loading="lazy"
+        className="h-4 w-4 select-none brightness-0 invert"
+      />
+    );
+  }
+  const Icon = tool.Icon!;
+  return <Icon className="h-4 w-4 text-white" strokeWidth={1.5} aria-label={tool.label} />;
+}
 
 /**
  * @ployComponent
@@ -125,8 +165,13 @@ export default function NightowlHireCarousel({
         />
       </div>
 
-      {/* Controls */}
-      <div className="mt-[clamp(0.15rem,0.7vh,0.35rem)] flex items-center gap-3">
+      {/* Controls — integration logos flank the prev / Hire / next cluster. */}
+      <div className="mt-[clamp(0.15rem,0.7vh,0.35rem)] flex items-center gap-4">
+        <div className="hidden items-center gap-3.5 opacity-40 lg:flex">
+          {LEFT_TOOLS.map((t) => (
+            <ToolLogo key={t.label} tool={t} />
+          ))}
+        </div>
         <GlassLink
           as="button"
           type="button"
@@ -164,6 +209,11 @@ export default function NightowlHireCarousel({
         >
           <ChevronRight className="h-5 w-5" strokeWidth={1.5} />
         </GlassLink>
+        <div className="hidden items-center gap-3.5 opacity-40 lg:flex">
+          {RIGHT_TOOLS.map((t) => (
+            <ToolLogo key={t.label} tool={t} />
+          ))}
+        </div>
       </div>
       </div>
     </div>

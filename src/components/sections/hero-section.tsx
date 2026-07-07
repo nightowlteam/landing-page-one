@@ -347,7 +347,7 @@ function HatchChatbox() {
                 infoOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
               }`}
             >
-              <span className="relative block rounded-2xl border border-white/15 bg-white/[0.07] p-4 pr-10 text-left shadow-[0_8px_40px_-8px_rgba(0,0,0,0.7),inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-blur-2xl lg:pr-4">
+              <span className="relative block rounded-2xl border border-white/15 bg-black/95 p-4 pr-10 text-left shadow-[0_8px_40px_-8px_rgba(0,0,0,0.7),inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-blur-2xl lg:bg-white/[0.07] lg:pr-4">
                 <button
                   type="button"
                   onClick={() => setInfoOpen(false)}

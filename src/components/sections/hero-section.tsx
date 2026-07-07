@@ -55,11 +55,11 @@ export default function HeroSection({
 
       {/* Equal spacer BELOW the headline — same flex-1 basis as the spacer above. This
           measures headline → top-of-magenta-box, so the two gaps stay identical. */}
-      <div className="w-full flex-[1.75] basis-0" aria-hidden />
+      <div className="w-full flex-[2] basis-0" aria-hidden />
 
       {/* Zone 2 — magenta prompt box. Sits immediately after the lower equal spacer so
           its TOP edge is the reference point for the equidistant headline centering. */}
-      <div className="relative z-20 flex w-full flex-col items-center justify-center">
+      <div className="relative z-20 mt-[clamp(1rem,4vh,2.25rem)] flex w-full flex-col items-center gap-[clamp(0.35rem,1.1vh,0.9rem)]">
         <HatchChatbox />
       </div>
 

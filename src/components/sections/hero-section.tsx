@@ -88,8 +88,10 @@ export default function HeroSection({
           flexible band above/below it. The middle can grow taller than a strict third
           on short laptops, so nothing ever overlaps as the viewport height changes. */}
       <div className="relative z-20 grid h-[calc(100dvh-4rem)] w-full grid-rows-[minmax(0,0.7fr)_auto_minmax(0,1.3fr)]">
-        {/* Top third — headline centered between nav and prompt box */}
-        <div className="flex items-center justify-center px-6">
+        {/* Top third — headline centered between nav and prompt box, then nudged
+            up ~10% via padding-bottom to optically compensate for the prompt-box
+            glow bleeding up from below (it reads low even when mathematically centered). */}
+        <div className="flex items-center justify-center px-6 pb-[7vh]">
           <h1 className="font-heading font-normal leading-[1.12] tracking-tight text-center text-[clamp(1.8rem,4.2vw,2.5rem)]">
             <span className="block text-ploy-neutral-inverse-400">{headlineLead}</span>
             <span className="block mt-1 text-ploy-neutral-inverse-50">{headlineTail}</span>

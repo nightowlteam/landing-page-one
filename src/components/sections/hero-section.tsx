@@ -424,12 +424,12 @@ function HatchChatbox() {
                 onMouseMove={trackSheen}
                 className={`group relative isolate h-9 shrink-0 overflow-hidden rounded-md border px-1.5 font-body text-[0.68rem] whitespace-nowrap transition-colors ${
                   activeModel === "OWL OPTIMIZED"
-                    ? "border-ploy-accent-primary bg-white/[0.05] font-bold text-ploy-neutral-inverse-300"
+                    ? "border-[#A62E68] bg-white/[0.05] font-bold text-ploy-neutral-inverse-300"
                     : "border-white/[0.14] bg-white/[0.04] text-ploy-neutral-inverse-300 hover:border-white/25 hover:text-ploy-neutral-inverse-50"
                 }`}
               >
                 <Sheen size={90} />
-                <span className="relative z-10">OWL AI OPTIMIZED</span>
+                <span className="relative z-10">Owl AI Optimized</span>
               </button>
               {/* One dropdown per provider, each listing its latest top-5 models */}
               {MODEL_PROVIDERS.map((provider) => {
@@ -453,7 +453,7 @@ function HatchChatbox() {
                       }}
                       className={`relative z-10 h-9 appearance-none rounded-md border pl-1.5 pr-4 font-body text-[0.68rem] backdrop-blur-md focus:outline-none ${
                         active
-                          ? "border-ploy-accent-primary bg-white/[0.05] font-bold text-ploy-neutral-inverse-300"
+                          ? "border-[#A62E68] bg-white/[0.05] font-bold text-ploy-neutral-inverse-300"
                           : "border-white/[0.14] bg-white/[0.04] text-ploy-neutral-inverse-300 hover:border-white/25 hover:text-ploy-neutral-inverse-50"
                       }`}
                     >
@@ -481,9 +481,7 @@ function HatchChatbox() {
               className={`flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-lg font-mono font-bold text-[clamp(0.575rem,0.95vw,0.875rem)] uppercase tracking-[0.16em] transition-colors ${
                 isBuild
                   ? "cursor-not-allowed px-5 bg-white/[0.07] text-ploy-neutral-inverse-500"
-                  : isOwl
-                    ? "w-9 px-0 border border-ploy-accent-primary text-white"
-                    : "px-4 border border-ploy-accent-primary/40 bg-black/70 text-ploy-neutral-inverse-200 shadow-[0_0_5px_#FC0199,0_0_16px_#FC0199] transition-[color,background-color,border-color] duration-300 hover:border-ploy-accent-primary hover:bg-black/60 hover:text-white"
+                  : `${isOwl ? "w-9 px-0" : "px-4"} border border-ploy-accent-primary/40 bg-[#A62E68] text-ploy-neutral-inverse-200 shadow-[0_0_5px_#FC0199,0_0_16px_#FC0199] transition-[color,background-color,border-color] duration-300 hover:border-ploy-accent-primary hover:text-white`
               }`}
             >
               {isOwl ? (

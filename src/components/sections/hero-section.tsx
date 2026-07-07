@@ -290,11 +290,11 @@ function HatchChatbox() {
           pointer-events-none + screen blend keeps the light prompt text readable. */}
       <span
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-[clamp(4.5rem,9vh,6.5rem)] z-[25] h-[clamp(9rem,22vh,18rem)] w-[clamp(18rem,55vw,32rem)] max-w-[92%] -translate-x-1/2 mix-blend-screen"
+        className="pointer-events-none absolute left-1/2 top-[clamp(4.5rem,9vh,6.5rem)] z-[25] h-[clamp(7.2rem,17.6vh,14.4rem)] w-[clamp(14.4rem,44vw,25.6rem)] max-w-[92%] -translate-x-1/2 mix-blend-screen"
         style={{
           background:
-            "radial-gradient(50% 50% at 50% 30%, color-mix(in oklch, var(--ploy-accent-primary) 22%, transparent) 0%, color-mix(in oklch, var(--ploy-accent-primary) 9%, transparent) 42%, transparent 72%)",
-          filter: "blur(26px)",
+            "radial-gradient(50% 50% at 50% 30%, color-mix(in oklch, var(--ploy-accent-primary) 22%, transparent) 0%, color-mix(in oklch, var(--ploy-accent-primary) 9%, transparent) 34%, transparent 72%)",
+          filter: "blur(22px)",
         }}
       />
 

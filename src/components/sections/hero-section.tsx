@@ -481,7 +481,7 @@ function HatchChatbox() {
               className={`flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-lg font-mono font-bold text-[clamp(0.575rem,0.95vw,0.875rem)] uppercase tracking-[0.16em] transition-colors ${
                 isBuild
                   ? "cursor-not-allowed px-5 bg-white/[0.07] text-ploy-neutral-inverse-500"
-                  : `${isOwl ? "w-9 px-0" : "px-4"} border border-ploy-accent-primary/40 bg-[#AB2772] text-ploy-neutral-inverse-200 transition-[color,background-color,border-color,box-shadow] duration-300 hover:border-ploy-accent-primary hover:text-white hover:shadow-[0_0_5px_#FC0199,0_0_16px_#FC0199]`
+                  : `${isOwl ? "w-9 px-0" : "px-4"} border border-ploy-accent-primary/40 !bg-[#AB2772] text-ploy-neutral-inverse-200 transition-[color,background-color,border-color,box-shadow] duration-300 hover:border-ploy-accent-primary hover:text-white hover:shadow-[0_0_5px_#FC0199,0_0_16px_#FC0199]`
               }`}
             >
               {isOwl ? (

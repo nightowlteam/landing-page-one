@@ -48,7 +48,7 @@ export default function HeroSection({
         <div className="w-full max-w-6xl flex flex-col items-center text-center gap-[clamp(0.5rem,1.6vh,1.5rem)]">
           <h1 className="font-heading font-normal leading-[1.12] tracking-tight text-[clamp(1.8rem,4.2vw,2.5rem)]">
             <span className="block text-ploy-neutral-inverse-400">{headlineLead}</span>
-            <span className="block text-ploy-neutral-inverse-50">{headlineTail}</span>
+            <span className="block mt-1 text-ploy-neutral-inverse-50">{headlineTail}</span>
           </h1>
         </div>
       </div>

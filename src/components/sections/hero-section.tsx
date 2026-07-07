@@ -65,7 +65,7 @@ export default function HeroSection({
 
       {/* Below the box — a larger spacer, then the Parliament carousel, then a bottom
           spacer. This lower region is independent of the equidistant headline math above. */}
-      <div className="w-full flex-[0.75] basis-0" aria-hidden />
+      <div className="w-full flex-[1.05] basis-0" aria-hidden />
       <div className="relative z-20 flex w-full flex-col items-center gap-[clamp(0.35rem,1.1vh,0.9rem)]">
         <div className="w-full max-w-5xl px-4">
           <NightowlHireCarousel />

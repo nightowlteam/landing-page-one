@@ -101,7 +101,7 @@ export default function HeroSection({
         </div>
 
         {/* Middle third — Hatch prompt box centered on screen */}
-        <div className="flex items-center justify-center px-3 sm:px-6">
+        <div className="flex items-center justify-center px-2 sm:px-6">
           <HatchChatbox />
         </div>
 
@@ -280,7 +280,7 @@ function HatchChatbox() {
         if (isBuild) return;
         setValue("");
       }}
-      className="relative z-30 mx-auto w-[calc(100%-0.25rem)] min-w-0 max-w-[50rem] rounded-2xl pb-[clamp(0.25rem,0.8vh,0.75rem)] shadow-[0_0_20px_0_rgba(255,255,255,0.12),0_0_10px_0_rgba(255,255,255,0.10)] sm:w-[calc(100%-3rem)] sm:shadow-[0_0_55px_0_rgba(255,255,255,0.26),0_0_28px_0_rgba(255,255,255,0.19),inset_0_0_40px_-26px_rgba(255,255,255,0.2)]"
+      className="relative z-30 mx-auto w-[calc(100%-0.25rem)] min-w-0 max-w-[50rem] rounded-2xl pb-1 shadow-[0_0_20px_0_rgba(255,255,255,0.12),0_0_10px_0_rgba(255,255,255,0.10)] sm:w-[calc(100%-3rem)] sm:pb-[clamp(0.25rem,0.8vh,0.75rem)] sm:shadow-[0_0_55px_0_rgba(255,255,255,0.26),0_0_28px_0_rgba(255,255,255,0.19),inset_0_0_40px_-26px_rgba(255,255,255,0.2)]"
       style={{
         background:
           "color-mix(in srgb, color-mix(in oklch, var(--ploy-accent-primary) 60%, black) 15%, transparent)",
@@ -357,7 +357,7 @@ function HatchChatbox() {
         <p>Tokens you <strong className="font-bold text-ploy-neutral-inverse-50">keep</strong>.</p>
       </div>
       {/* Inner prompt box with connected file-folder tabs riding on top */}
-      <div className="px-1.5 py-[clamp(0.25rem,0.8vh,0.7rem)] sm:px-[17px]">
+      <div className="px-1 pb-0 pt-[clamp(0.25rem,0.8vh,0.7rem)] sm:px-[17px] sm:py-[clamp(0.25rem,0.8vh,0.7rem)]">
         {/* Glassmorphism file tabs — active tab shares the box fill and drops its
             bottom border (with a 1px overlap) so it reads as one continuous surface. */}
         <div className="hidden w-full items-end gap-3 overflow-x-auto lg:flex [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -502,14 +502,14 @@ function HatchChatbox() {
                 every model (grouped by provider) in a single list. */}
             <div
               onMouseMove={trackSheen}
-              className="group relative isolate flex min-w-0 flex-1 overflow-hidden rounded-md lg:hidden"
+              className="group relative isolate flex shrink-0 overflow-hidden rounded-md lg:hidden"
             >
               <Sheen size={90} />
               <select
                 value={activeModel}
                 onChange={(e) => setActiveModel(e.target.value)}
                 aria-label="Select a model"
-                className="relative z-10 h-8 w-full appearance-none rounded-md border border-[#AB2772] bg-white/[0.05] pl-1.5 pr-5 font-body text-[0.68rem] font-bold text-ploy-neutral-inverse-300 backdrop-blur-md focus:outline-none"
+                className="relative z-10 h-8 w-auto appearance-none rounded-md border border-[#AB2772] bg-white/[0.05] pl-1.5 pr-5 font-body text-[0.68rem] font-bold text-ploy-neutral-inverse-300 backdrop-blur-md focus:outline-none"
               >
                 <option value="OWL OPTIMIZED" className="bg-black text-white">
                   Owl AI Optimized
@@ -590,7 +590,7 @@ function HatchChatbox() {
               surface={!isBuild}
               sheenSize={isBuild ? 90 : 110}
               aria-disabled={isBuild}
-              className={`flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-lg font-mono font-bold text-[clamp(0.7rem,1.15vw,1.05rem)] uppercase tracking-[0.16em] transition-colors ${
+              className={`ml-auto flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-lg font-mono font-bold text-[clamp(0.7rem,1.15vw,1.05rem)] uppercase tracking-[0.16em] transition-colors lg:ml-0 ${
                 isBuild
                   ? "cursor-not-allowed px-5 bg-white/[0.07] text-ploy-neutral-inverse-500"
                   : `${isOwl ? "w-9 px-0" : "px-4"} border-[1.2px] border-ploy-accent-primary !bg-[#210E1C] text-white transition-[color,background-color,border-color,box-shadow] duration-300 hover:border-ploy-accent-primary hover:shadow-[0_0_5px_#FC0199,0_0_16px_#FC0199]`

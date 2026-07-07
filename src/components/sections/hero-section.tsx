@@ -36,10 +36,12 @@ export default function HeroSection({
       id="hero"
       className="relative isolate w-full min-h-[100dvh] overflow-hidden bg-black pt-16"
     >
-      {/* True thirds between the fixed h-16 navbar and the fold bottom: the headline,
-          the prompt box, and the Parliament marketplace each own one equal row and
-          center within it, so none drift as the viewport height changes. */}
-      <div className="relative z-20 grid h-[calc(100dvh-4rem)] w-full grid-rows-3">
+      {/* Proportional bands between the fixed h-16 navbar and the fold bottom: the
+          prompt box (middle) takes exactly its own height and is centered on screen,
+          while the headline (top) and Parliament (bottom) each center inside an equal
+          flexible band above/below it. The middle can grow taller than a strict third
+          on short laptops, so nothing ever overlaps as the viewport height changes. */}
+      <div className="relative z-20 grid h-[calc(100dvh-4rem)] w-full grid-rows-[minmax(0,1fr)_auto_minmax(0,1fr)]">
         {/* Top third — headline centered between nav and prompt box */}
         <div className="flex items-center justify-center px-6">
           <h1 className="font-heading font-normal leading-[1.12] tracking-tight text-center text-[clamp(1.8rem,4.2vw,2.5rem)]">

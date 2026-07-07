@@ -34,44 +34,32 @@ export default function HeroSection({
   return (
     <section
       id="hero"
-      className="relative isolate w-full min-h-[100dvh] flex flex-col items-center overflow-hidden bg-black pt-16 pb-[clamp(2.75rem,5vh,4.25rem)]"
+      className="relative isolate w-full min-h-[100dvh] overflow-hidden bg-black pt-16"
     >
-      {/* Equal spacer ABOVE the headline. pt-16 makes the flex column start exactly at
-          the bottom of the fixed h-16 navbar, so this spacer measures nav-bottom → headline.
-          It is paired with the identical spacer below the headline, so the headline is
-          always vertically centered between the navbar and the top of the magenta prompt
-          box — equidistant at every resolution. */}
-      <div className="w-full flex-1 basis-0" aria-hidden />
-
-      {/* Headline */}
-      <div className="relative z-20 flex w-full flex-col items-center px-6">
-        <div className="w-full max-w-6xl flex flex-col items-center text-center gap-[clamp(0.5rem,1.6vh,1.5rem)]">
-          <h1 className="font-heading font-normal leading-[1.12] tracking-tight text-[clamp(1.8rem,4.2vw,2.5rem)]">
+      {/* True thirds between the fixed h-16 navbar and the fold bottom: the headline,
+          the prompt box, and the Parliament marketplace each own one equal row and
+          center within it, so none drift as the viewport height changes. */}
+      <div className="relative z-20 grid h-[calc(100dvh-4rem)] w-full grid-rows-3">
+        {/* Top third — headline centered between nav and prompt box */}
+        <div className="flex items-center justify-center px-6">
+          <h1 className="font-heading font-normal leading-[1.12] tracking-tight text-center text-[clamp(1.8rem,4.2vw,2.5rem)]">
             <span className="block text-ploy-neutral-inverse-400">{headlineLead}</span>
             <span className="block mt-1 text-ploy-neutral-inverse-50">{headlineTail}</span>
           </h1>
         </div>
-      </div>
 
-      {/* Equal spacer BELOW the headline — same flex-1 basis as the spacer above. This
-          measures headline → top-of-magenta-box, so the two gaps stay identical. */}
-      <div className="w-full flex-[1.5] basis-0" aria-hidden />
+        {/* Middle third — Hatch prompt box centered on screen */}
+        <div className="flex items-center justify-center px-6">
+          <HatchChatbox />
+        </div>
 
-      {/* Zone 2 — magenta prompt box. Sits immediately after the lower equal spacer so
-          its TOP edge is the reference point for the equidistant headline centering. */}
-      <div className="relative z-20 mt-[clamp(1rem,4vh,2.25rem)] flex w-full flex-col items-center gap-[clamp(0.35rem,1.1vh,0.9rem)]">
-        <HatchChatbox />
-      </div>
-
-      {/* Below the box — a larger spacer, then the Parliament carousel, then a bottom
-          spacer. This lower region is independent of the equidistant headline math above. */}
-      <div className="w-full flex-[1.05] basis-0" aria-hidden />
-      <div className="relative z-20 flex w-full flex-col items-center gap-[clamp(0.35rem,1.1vh,0.9rem)]">
-        <div className="w-full max-w-5xl px-4">
-          <NightowlHireCarousel />
+        {/* Bottom third — Parliament marketplace centered */}
+        <div className="flex items-center justify-center">
+          <div className="w-full max-w-5xl px-4">
+            <NightowlHireCarousel />
+          </div>
         </div>
       </div>
-      <div className="w-full flex-1 basis-0" aria-hidden />
 
 
       {/* Bouncing scroll cue — pinned to the bottom of the hero (out of the flex

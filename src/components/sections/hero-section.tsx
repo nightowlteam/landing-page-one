@@ -1,6 +1,6 @@
 import { useState, useEffect, type MouseEvent } from "react";
 import { motion } from "motion/react";
-import { ChevronDown, Plus, Phone, Presentation } from "lucide-react";
+import { ChevronDown, Plus } from "lucide-react";
 import { GlassLink } from "@/components/ui/glass-link";
 import NightowlHireCarousel from "./nightowl-hire-carousel";
 // NightowlAiWordmark (inline SVG) kept for swap-back; prompt box currently uses the PNG below.

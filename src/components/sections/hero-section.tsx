@@ -318,7 +318,7 @@ function HatchChatbox() {
 
       {/* Sub-copy inside the magenta box, on its own row with a blank return above
           and below, below the "Hatch your Nightowl" header. */}
-      <div className="mx-auto px-6 pb-[clamp(1.2rem,2.5vh,1.8rem)] pt-[clamp(0.6rem,1.4vh,1.1rem)] text-center font-heading font-normal leading-[1.35] tracking-tight text-[clamp(0.68rem,1.68vw,1.13rem)] whitespace-nowrap text-ploy-neutral-inverse-300 space-y-1">
+      <div className="mx-auto px-6 pb-[clamp(1.2rem,2.5vh,1.8rem)] pt-[clamp(.8rem,1.4vh,1.3rem)] text-center font-heading font-normal leading-[1.35] tracking-tight text-[clamp(0.68rem,1.68vw,1.13rem)] whitespace-nowrap text-ploy-neutral-inverse-300 space-y-1">
         <p>AI agents you <strong className="font-bold text-ploy-neutral-inverse-50">own</strong>.</p>
         <p>Organizations you <strong className="font-bold text-ploy-neutral-inverse-50">build</strong>.</p>
         <p>Tokens you <strong className="font-bold text-ploy-neutral-inverse-50">keep</strong>.</p>

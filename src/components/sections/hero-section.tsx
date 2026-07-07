@@ -69,8 +69,8 @@ export default function HeroSection({
           without competing with it for attention. Hidden on small screens where the
           sides would crowd the carousel controls. */}
       {[
-        { side: "left", pos: "left-[20%]" },
-        { side: "right", pos: "right-[20%]" },
+        { side: "left", pos: "left-[10%]" },
+        { side: "right", pos: "right-[10%]" },
       ].map(({ side, pos }, i) => (
         <motion.a
           key={side}

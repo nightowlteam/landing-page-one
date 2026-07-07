@@ -87,7 +87,7 @@ export default function HeroSection({
           while the headline (top) and Parliament (bottom) each center inside an equal
           flexible band above/below it. The middle can grow taller than a strict third
           on short laptops, so nothing ever overlaps as the viewport height changes. */}
-      <div className="relative z-20 grid h-[calc(100dvh-4rem)] w-full grid-rows-[minmax(0,0.7fr)_auto_minmax(0,1.3fr)]">
+      <div className="relative z-20 flex w-full flex-col gap-8 py-8 lg:grid lg:h-[calc(100dvh-4rem)] lg:gap-0 lg:py-0 lg:grid-rows-[minmax(0,0.7fr)_auto_minmax(0,1.3fr)]">
         {/* Top third — headline centered between nav and prompt box, then nudged
             up ~10% via padding-bottom to optically compensate for the prompt-box
             glow bleeding up from below (it reads low even when mathematically centered). */}
@@ -280,7 +280,7 @@ function HatchChatbox() {
         if (isBuild) return;
         setValue("");
       }}
-      className="relative z-30 mx-auto w-[calc(100%-3rem)] max-w-[50rem] rounded-2xl pb-[clamp(0.25rem,0.8vh,0.75rem)]"
+      className="relative z-30 mx-auto w-[calc(100%-2rem)] min-w-0 max-w-[50rem] rounded-2xl pb-[clamp(0.25rem,0.8vh,0.75rem)] sm:w-[calc(100%-3rem)]"
       style={{
         background:
           "color-mix(in srgb, color-mix(in oklch, var(--ploy-accent-primary) 60%, black) 15%, transparent)",
@@ -439,7 +439,7 @@ function HatchChatbox() {
           </div>
           {/* In-box action row: "+" left, model selectors center, submit right —
               same layout on every tab. */}
-          <div className="mt-[clamp(0.5rem,1.5vh,0.75rem)] flex items-center gap-2">
+          <div className="mt-[clamp(0.5rem,1.5vh,0.75rem)] flex flex-wrap items-center gap-2">
             <button
               type="button"
               aria-label="Add attachment"

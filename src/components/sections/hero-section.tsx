@@ -149,7 +149,7 @@ const MODEL_PROVIDERS: { label: string; models: string[] }[] = [
   },
 ];
 
-const HATCH_TABS = ["Nightowl", "OWL AI", "Website", "Mobile App", "Presentation"];
+const HATCH_TABS = ["Nightowl", "Owl AI", "Website", "Mobile App", "Presentation"];
 
 const TYPE_WORDS = [
   "I need an automated email and phone response agent",
@@ -270,7 +270,7 @@ function HatchChatbox() {
           fill of its own, so its white outline simply frames the same dark surface. */}
       <div className="flex justify-center px-5 pt-[34px] pb-[clamp(0.31rem,1.6vh,0.81rem)]">
         <div className="inline-flex flex-wrap items-baseline justify-center gap-x-1 gap-y-2">
-          <span className="font-heading text-[clamp(1.05rem,2.6vw,1.75rem)] leading-[1.12] tracking-tight text-ploy-neutral-inverse-50">
+          <span className="font-heading text-[clamp(1.55rem,3.8vw,2.2rem)] leading-[1.12] tracking-tight text-ploy-neutral-inverse-50">
             {leadText}
           </span>
           {/* Height = cap-height of the Satoshi "H" in "Hatch" (~0.7 of the heading
@@ -282,12 +282,12 @@ function HatchChatbox() {
               src="/nightowl-paint-stroke.png"
               alt=""
               aria-hidden
-              className="pointer-events-none absolute left-[46%] top-1/2 -z-10 w-[118%] max-w-none -translate-x-1/2 -translate-y-1/2 -scale-x-100 select-none opacity-40 brightness-50 transition-[opacity,filter] duration-500 ease-out group-hover:opacity-100 group-hover:brightness-100"
+              className="pointer-events-none absolute left-[46%] top-1/2 -z-10 w-[132%] max-w-none -translate-x-1/2 -translate-y-1/2 -scale-x-100 select-none opacity-40 brightness-50 transition-[opacity,filter] duration-500 ease-out group-hover:opacity-100 group-hover:brightness-100"
             />
             <img
               src={wordmarkSrc}
               alt={wordmarkAlt}
-              className="relative top-[1px] h-[clamp(0.9rem,2.1vw,1.25rem)] w-auto"
+              className="relative top-[1px] h-[clamp(1.35rem,3.2vw,1.9rem)] w-auto"
             />
             {/* Glassmorphism explainer popup, revealed on hover — Nightowl tab only */}
             {/* pl-4 is a transparent hover bridge so the cursor can cross from the
@@ -487,7 +487,7 @@ function HatchChatbox() {
               }`}
             >
               {isOwl ? (
-                <img src="/owl-ai-logo.svg" alt="OWL AI" className="h-6 w-6" />
+                <img src="/owl-ai-logo.svg" alt="Owl AI" className="h-6 w-6" />
               ) : (
                 <span className="pl-[0.12em]">{isBuild ? "Build" : "Hatch"}</span>
               )}

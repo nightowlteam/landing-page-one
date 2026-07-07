@@ -327,7 +327,7 @@ function HatchChatbox() {
       <div className="px-[17px] py-[13px]">
         {/* Glassmorphism file tabs — active tab shares the box fill and drops its
             bottom border (with a 1px overlap) so it reads as one continuous surface. */}
-        <div className="flex w-full items-end gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex w-full items-end gap-3 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {HATCH_TABS.map((tab) => {
             const active = tab === activeTab;
             return (

@@ -49,7 +49,7 @@ export default function Navbar() {
         aria-hidden
         className="absolute inset-0 -z-10 bg-black/50 backdrop-blur-xl"
       />
-      <div className="relative w-full px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div className="relative w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
         <a href="/" aria-label="Nightowl AI" className="relative z-10 flex items-center shrink-0">
           <NightowlWordmark className="h-5 w-auto overflow-visible" />
         </a>

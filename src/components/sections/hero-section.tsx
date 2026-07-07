@@ -1,4 +1,4 @@
-below$0import { useState, useEffect, type MouseEvent } from "react";
+import { useState, useEffect, type MouseEvent } from "react";
 import { motion } from "motion/react";
 import { ChevronDown, Plus } from "lucide-react";
 import { GlassLink } from "@/components/ui/glass-link";

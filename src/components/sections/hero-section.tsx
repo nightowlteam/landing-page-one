@@ -55,7 +55,7 @@ export default function HeroSection({
 
       {/* Equal spacer BELOW the headline — same flex-1 basis as the spacer above. This
           measures headline → top-of-magenta-box, so the two gaps stay identical. */}
-      <div className="w-full flex-[1.75] basis-0" aria-hidden />
+      <div className="w-full flex-[1.65] basis-0" aria-hidden />
 
       {/* Zone 2 — magenta prompt box. Sits immediately after the lower equal spacer so
           its TOP edge is the reference point for the equidistant headline centering. */}

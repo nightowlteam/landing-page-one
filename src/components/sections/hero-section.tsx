@@ -277,7 +277,7 @@ function HatchChatbox() {
               font-size), tied to the same responsive clamp so it tracks the text. */}
           {/* Real magenta paint-brush stroke (transparent PNG) sits behind the
               wordmark — no tilt, no CSS gradient fake. */}
-          <span className="group relative inline-flex items-center px-2 py-1.5">
+          <span className="group relative inline-flex items-center px-2 py-1">
             <img
               src="/nightowl-paint-stroke.png"
               alt=""

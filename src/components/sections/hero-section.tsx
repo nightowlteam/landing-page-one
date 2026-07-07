@@ -287,7 +287,7 @@ function HatchChatbox() {
             <img
               src={wordmarkSrc}
               alt={wordmarkAlt}
-              className="relative top-[1px] h-[clamp(1.35rem,3.2vw,1.9rem)] w-auto"
+              className="relative top-[1px] h-[clamp(1.18rem,2.85vw,1.65rem)] w-auto"
             />
             {/* Glassmorphism explainer popup, revealed on hover — Nightowl tab only */}
             {/* pl-4 is a transparent hover bridge so the cursor can cross from the

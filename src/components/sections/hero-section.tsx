@@ -34,7 +34,7 @@ export default function HeroSection({
   return (
     <section
       id="hero"
-      className="relative isolate w-full h-[100dvh] flex flex-col items-center overflow-hidden bg-black pt-16 pb-[clamp(2.75rem,5vh,4.25rem)]"
+      className="relative isolate w-full min-h-[100dvh] flex flex-col items-center overflow-hidden bg-black pt-16 pb-[clamp(2.75rem,5vh,4.25rem)]"
     >
       {/* Equal spacer ABOVE the headline. pt-16 makes the flex column start exactly at
           the bottom of the fixed h-16 navbar, so this spacer measures nav-bottom → headline.
@@ -65,7 +65,7 @@ export default function HeroSection({
 
       {/* Below the box — a larger spacer, then the Parliament carousel, then a bottom
           spacer. This lower region is independent of the equidistant headline math above. */}
-      <div className="w-full flex-[1.35] basis-0" aria-hidden />
+      <div className="w-full flex-[0.75] basis-0" aria-hidden />
       <div className="relative z-20 flex w-full flex-col items-center gap-[clamp(0.35rem,1.1vh,0.9rem)]">
         <div className="w-full max-w-5xl px-4">
           <NightowlHireCarousel />

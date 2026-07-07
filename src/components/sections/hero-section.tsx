@@ -106,12 +106,12 @@ export default function HeroSection({
         </div>
 
         {/* Bottom third — Parliament marketplace centered */}
-        <div className="flex items-center justify-center">
-          <div className="w-full max-w-5xl px-4">
-            <NightowlHireCarousel />
-          </div>
-        </div>
-      </div>
+        <div className="flex flex-col justify-center">
+  <div className="h-[clamp(0rem,2vh,2rem)] shrink-0" />
+  <div className="w-full max-w-5xl px-4 mx-auto">
+    <NightowlHireCarousel />
+  </div>
+</div>
 
 
       {/* Two symmetric bouncing scroll cues pinned to the bottom of the fold. The

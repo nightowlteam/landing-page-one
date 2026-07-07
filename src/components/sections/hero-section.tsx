@@ -244,7 +244,7 @@ function HatchChatbox() {
         if (isBuild) return;
         setValue("");
       }}
-      className="relative z-30 mx-auto w-[calc(100%-3rem)] max-w-[50rem] rounded-2xl pb-3"
+      className="relative z-30 mx-auto w-[calc(100%-3rem)] max-w-[50rem] rounded-2xl pb-[clamp(0.25rem,0.8vh,0.75rem)]"
       style={{
         background:
           "color-mix(in srgb, color-mix(in oklch, var(--ploy-accent-primary) 60%, black) 15%, transparent)",
@@ -258,7 +258,7 @@ function HatchChatbox() {
           pointer-events-none + screen blend keeps the light prompt text readable. */}
       <span
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-[clamp(4.5rem,9vh,6.5rem)] z-[25] h-[clamp(12rem,28vh,18rem)] w-[clamp(18rem,55vw,32rem)] max-w-[92%] -translate-x-1/2 mix-blend-screen"
+        className="pointer-events-none absolute left-1/2 top-[clamp(4.5rem,9vh,6.5rem)] z-[25] h-[clamp(9rem,22vh,18rem)] w-[clamp(18rem,55vw,32rem)] max-w-[92%] -translate-x-1/2 mix-blend-screen"
         style={{
           background:
             "radial-gradient(50% 50% at 50% 30%, color-mix(in oklch, var(--ploy-accent-primary) 22%, transparent) 0%, color-mix(in oklch, var(--ploy-accent-primary) 9%, transparent) 42%, transparent 72%)",
@@ -324,7 +324,7 @@ function HatchChatbox() {
         <p>Tokens you <strong className="font-bold text-ploy-neutral-inverse-50">keep</strong>.</p>
       </div>
       {/* Inner prompt box with connected file-folder tabs riding on top */}
-      <div className="px-[17px] py-[clamp(0.5rem,1.3vh,0.81rem)]">
+      <div className="px-[17px] py-[clamp(0.25rem,0.8vh,0.7rem)]">
         {/* Glassmorphism file tabs — active tab shares the box fill and drops its
             bottom border (with a 1px overlap) so it reads as one continuous surface. */}
         <div className="flex w-full items-end gap-3 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">

@@ -101,7 +101,7 @@ export default function HeroSection({
         </div>
 
         {/* Middle third — Hatch prompt box centered on screen */}
-        <div className="flex items-center justify-center px-6">
+        <div className="flex items-center justify-center px-1 sm:px-6">
           <HatchChatbox />
         </div>
 

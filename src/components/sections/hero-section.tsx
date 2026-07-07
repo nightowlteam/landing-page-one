@@ -510,10 +510,10 @@ function HatchChatbox() {
               surface={!isBuild}
               sheenSize={isBuild ? 90 : 110}
               aria-disabled={isBuild}
-              className={`flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-lg font-mono font-bold text-[clamp(0.575rem,0.95vw,0.875rem)] uppercase tracking-[0.16em] transition-colors ${
+              className={`flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-lg font-mono font-bold text-[clamp(0.7rem,1.15vw,1.05rem)] uppercase tracking-[0.16em] transition-colors ${
                 isBuild
                   ? "cursor-not-allowed px-5 bg-white/[0.07] text-ploy-neutral-inverse-500"
-                  : `${isOwl ? "w-9 px-0" : "px-4"} border border-ploy-accent-primary/40 !bg-[#3B1A35] text-white shadow-[0_0_2px_#FC0199,0_0_4px_#FC0199] transition-[color,background-color,border-color,box-shadow] duration-300 hover:border-ploy-accent-primary hover:shadow-[0_0_5px_#FC0199,0_0_16px_#FC0199]`
+                  : `${isOwl ? "w-9 px-0" : "px-4"} border border-ploy-accent-primary/40 !bg-[#210E1C] text-white transition-[color,background-color,border-color,box-shadow] duration-300 hover:border-ploy-accent-primary hover:shadow-[0_0_5px_#FC0199,0_0_16px_#FC0199]`
               }`}
             >
               {!isBuild && <AliveGlow />}

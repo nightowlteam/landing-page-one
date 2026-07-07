@@ -424,7 +424,7 @@ function HatchChatbox() {
                 onMouseMove={trackSheen}
                 className={`group relative isolate h-9 shrink-0 overflow-hidden rounded-md border px-1.5 font-body text-[0.68rem] whitespace-nowrap transition-colors ${
                   activeModel === "OWL OPTIMIZED"
-                    ? "border-[#A62E68] bg-white/[0.05] font-bold text-ploy-neutral-inverse-300"
+                    ? "border-[#AB2772] bg-white/[0.05] font-bold text-ploy-neutral-inverse-300"
                     : "border-white/[0.14] bg-white/[0.04] text-ploy-neutral-inverse-300 hover:border-white/25 hover:text-ploy-neutral-inverse-50"
                 }`}
               >
@@ -453,7 +453,7 @@ function HatchChatbox() {
                       }}
                       className={`relative z-10 h-9 appearance-none rounded-md border pl-1.5 pr-4 font-body text-[0.68rem] backdrop-blur-md focus:outline-none ${
                         active
-                          ? "border-[#A62E68] bg-white/[0.05] font-bold text-ploy-neutral-inverse-300"
+                          ? "border-[#AB2772] bg-white/[0.05] font-bold text-ploy-neutral-inverse-300"
                           : "border-white/[0.14] bg-white/[0.04] text-ploy-neutral-inverse-300 hover:border-white/25 hover:text-ploy-neutral-inverse-50"
                       }`}
                     >

@@ -64,25 +64,34 @@ export default function HeroSection({
       </div>
 
 
-      {/* Bouncing scroll cue — pinned to the bottom of the hero (out of the flex
-          flow) so it stays fully visible on any viewport height, signalling there's
-          more below the fold. */}
-      <motion.a
-        href="#platform"
-        aria-label="Scroll to explore"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.8, duration: 0.6 }}
-        className="absolute bottom-2 left-1/2 z-30 -translate-x-1/2 text-ploy-neutral-inverse-300 hover:text-ploy-accent-primary transition-colors duration-300"
-      >
-        <motion.span
-          className="block"
-          animate={{ y: [0, 9, 0] }}
-          transition={{ duration: 1.7, repeat: Infinity, ease: "easeInOut" }}
+      {/* Twin bouncing scroll cues — pinned to the bottom of the hero and pushed well
+          out to either side so they flank the Parliament Hire button symmetrically
+          without competing with it for attention. Hidden on small screens where the
+          sides would crowd the carousel controls. */}
+      {[
+        { side: "left", pos: "left-[20%]" },
+        { side: "right", pos: "right-[20%]" },
+      ].map(({ side, pos }, i) => (
+        <motion.a
+          key={side}
+          href="#platform"
+          aria-label="Scroll to explore"
+          aria-hidden={i === 1}
+          tabIndex={i === 1 ? -1 : undefined}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.8, duration: 0.6 }}
+          className={`absolute bottom-2 ${pos} z-30 hidden md:block text-ploy-neutral-inverse-300 hover:text-ploy-accent-primary transition-colors duration-300`}
         >
-          <ChevronDown className="w-8 h-8" strokeWidth={1.25} />
-        </motion.span>
-      </motion.a>
+          <motion.span
+            className="block"
+            animate={{ y: [0, 9, 0] }}
+            transition={{ duration: 1.7, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <ChevronDown className="w-7 h-7" strokeWidth={1.25} />
+          </motion.span>
+        </motion.a>
+      ))}
     </section>
   );
 }

@@ -268,7 +268,7 @@ function HatchChatbox() {
 
       {/* Uniform bg-black/45 across the entire panel. The inner prompt box adds no
           fill of its own, so its white outline simply frames the same dark surface. */}
-      <div className="flex justify-center px-5 pt-[clamp(0.95rem,2.6vh,1.875rem)] pb-[clamp(0.31rem,1.6vh,0.81rem)]">
+      <div className="flex justify-center px-5 pt-[clamp(0.8rem,2.2vh,1.575rem)] pb-[clamp(0.31rem,1.6vh,0.81rem)]">
         <div className="inline-flex flex-wrap items-baseline justify-center gap-x-1 gap-y-2">
           <span className="font-heading text-[clamp(1.55rem,3.8vw,2.2rem)] leading-[1.12] tracking-tight text-ploy-neutral-inverse-50">
             {leadText}

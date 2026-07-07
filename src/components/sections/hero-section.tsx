@@ -268,7 +268,7 @@ function HatchChatbox() {
 
       {/* Uniform bg-black/45 across the entire panel. The inner prompt box adds no
           fill of its own, so its white outline simply frames the same dark surface. */}
-      <div className="flex justify-center px-5 pt-[30px] pb-[clamp(0.31rem,1.6vh,0.81rem)]">
+      <div className="flex justify-center px-5 pt-[34px] pb-[clamp(0.31rem,1.6vh,0.81rem)]">
         <div className="inline-flex flex-wrap items-baseline justify-center gap-x-1 gap-y-2">
           <span className="font-heading text-[clamp(1.05rem,2.6vw,1.75rem)] leading-[1.12] tracking-tight text-ploy-neutral-inverse-50">
             {leadText}
@@ -318,7 +318,7 @@ function HatchChatbox() {
 
       {/* Sub-copy inside the magenta box, on its own row with a blank return above
           and below, below the "Hatch your Nightowl" header. */}
-      <div className="mx-auto px-6 pb-[clamp(1.2rem,2.5vh,1.8rem)] pt-[clamp(0.4rem,1.2vh,0.9rem)] text-center font-heading font-normal leading-[1.35] tracking-tight text-[clamp(0.68rem,1.68vw,1.13rem)] whitespace-nowrap text-ploy-neutral-inverse-300">
+      <div className="mx-auto px-6 pb-[clamp(1.2rem,2.5vh,1.8rem)] pt-[clamp(0.6rem,1.4vh,1.1rem)] text-center font-heading font-normal leading-[1.35] tracking-tight text-[clamp(0.68rem,1.68vw,1.13rem)] whitespace-nowrap text-ploy-neutral-inverse-300">
         <p>AI agents you <strong className="font-bold text-ploy-neutral-inverse-50">own</strong>.</p>
         <p>Organizations you <strong className="font-bold text-ploy-neutral-inverse-50">build</strong>.</p>
         <p>Tokens you <strong className="font-bold text-ploy-neutral-inverse-50">keep</strong>.</p>

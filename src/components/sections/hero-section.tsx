@@ -234,7 +234,7 @@ function HatchChatbox() {
   const promptPlaceholder = isBuild
     ? "COMING SOON"
     : isOwl
-    ? "Select your model below or let OWL AI optimize for you. Ask anything you would ask AI to do including creating images, videos, 3D models, research reports, and more."
+    ? "Ask Owl AI for anything including images, videos, 3D models, and more."
     : typed;
 
   return (

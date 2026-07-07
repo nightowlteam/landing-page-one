@@ -57,10 +57,10 @@ export default function NightowlHireCarousel({
   return (
     <div className="relative z-20 flex w-full flex-col items-center">
         <div className="mb-1 flex flex-col items-center gap-0.5 text-center">
-        <span className="font-mono text-[1.05rem] uppercase tracking-[0.28em] text-[#39FF14]">
+        <span className="font-mono text-[clamp(0.72rem,1.7vh,1.05rem)] uppercase tracking-[0.28em] text-[#39FF14]">
           Parliament Marketplace
         </span>
-        <h2 className="flex items-center justify-center gap-1.5 font-heading text-[clamp(0.9rem,1.95vw,1.25rem)] font-normal tracking-tight text-ploy-neutral-inverse-50">
+        <h2 className="flex items-center justify-center gap-1.5 font-heading text-[clamp(0.85rem,1.7vh,1.25rem)] font-normal tracking-tight text-ploy-neutral-inverse-50">
           <span>Hire your</span>
           <img src="/nightowl-wordmark.png" alt="Nightowl" className="h-[0.78em] w-auto" />
         </h2>
@@ -85,12 +85,12 @@ export default function NightowlHireCarousel({
         speed={500}
         keyboard={{ enabled: true }}
         autoplay={{ delay: 4000, disableOnInteraction: false, pauseOnMouseEnter: true }}
-        className="w-full !overflow-hidden !px-6 !py-2"
+        className="w-full !overflow-hidden !px-6 !py-[clamp(0.25rem,0.8vh,0.5rem)]"
       >
         {loopOwls.map((owl, i) => (
           <SwiperSlide
             key={`${owl.name}-${i}`}
-            className="!w-[clamp(84px,11.5vh,130px)]"
+            className="!w-[clamp(74px,10.5vh,130px)]"
             onClick={() => swiperRef.current?.slideToLoop(i)}
           >
             <div className="group relative aspect-[200/255] w-full origin-center scale-[0.92] overflow-hidden rounded-2xl border border-[#39FF14]/60 opacity-90 shadow-[0_18px_50px_-12px_rgba(0,0,0,0.85)] transition-[transform,opacity] duration-500 [.swiper-slide-active_&]:scale-100 [.swiper-slide-active_&]:opacity-100 [.swiper-slide-active_&]:ring-1 [.swiper-slide-active_&]:ring-[#39FF14]/80">
@@ -126,7 +126,7 @@ export default function NightowlHireCarousel({
       </div>
 
       {/* Controls */}
-      <div className="mt-1 flex items-center gap-3">
+      <div className="mt-[clamp(0.15rem,0.7vh,0.35rem)] flex items-center gap-3">
         <GlassLink
           as="button"
           type="button"
@@ -135,7 +135,7 @@ export default function NightowlHireCarousel({
           sheenColor="#39FF14"
           aria-label="Previous Nightowl"
           onClick={() => swiperRef.current?.slidePrev()}
-          className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 text-ploy-neutral-inverse-100 hover:text-white"
+          className="flex h-[clamp(2rem,4.2vh,2.5rem)] w-[clamp(2rem,4.2vh,2.5rem)] items-center justify-center rounded-lg border border-white/20 text-ploy-neutral-inverse-100 hover:text-white"
         >
           <ChevronLeft className="h-5 w-5" strokeWidth={1.5} />
         </GlassLink>
@@ -147,7 +147,7 @@ export default function NightowlHireCarousel({
           sheenSize={110}
           sheenColor="#39FF14"
           aria-label={`Hire ${activeOwl.name}, ${activeOwl.title}`}
-          className="flex h-10 items-center justify-center rounded-lg border border-[#39FF14] px-6 font-mono text-[0.78rem] font-bold uppercase tracking-[0.16em] text-white transition-colors"
+          className="flex h-[clamp(2rem,4.2vh,2.5rem)] items-center justify-center rounded-lg border border-[#39FF14] px-6 font-mono text-[0.78rem] font-bold uppercase tracking-[0.16em] text-white transition-colors"
         >
           Hire {activeOwl.name.split(" ")[0]}
         </GlassLink>
@@ -160,7 +160,7 @@ export default function NightowlHireCarousel({
           sheenColor="#39FF14"
           aria-label="Next Nightowl"
           onClick={() => swiperRef.current?.slideNext()}
-          className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 text-ploy-neutral-inverse-100 hover:text-white"
+          className="flex h-[clamp(2rem,4.2vh,2.5rem)] w-[clamp(2rem,4.2vh,2.5rem)] items-center justify-center rounded-lg border border-white/20 text-ploy-neutral-inverse-100 hover:text-white"
         >
           <ChevronRight className="h-5 w-5" strokeWidth={1.5} />
         </GlassLink>

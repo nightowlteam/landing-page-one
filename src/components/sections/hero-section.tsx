@@ -1,10 +1,87 @@
 import { useState, useEffect, type MouseEvent } from "react";
 import { motion } from "motion/react";
-import { ChevronDown, Plus } from "lucide-react";
+import { ChevronDown, Plus, Phone, Presentation } from "lucide-react";
 import { GlassLink } from "@/components/ui/glass-link";
 import NightowlHireCarousel from "./nightowl-hire-carousel";
 // NightowlAiWordmark (inline SVG) kept for swap-back; prompt box currently uses the PNG below.
 // import NightowlAiWordmark from "../svgs/nightowl-ai-wordmark";
+
+// Subtle integration-logo strips flanking the scroll cues, alluding to the tools
+// a Nightowl can operate. Brand marks come from simple-icons via jsDelivr; Gamma
+// and Phone have no brand mark, so they use clean lucide glyphs.
+const SI = (slug: string) =>
+  `https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/${slug}.svg`;
+
+type Tool = { label: string; src?: string; Icon?: typeof Phone };
+
+const LEFT_TOOLS: Tool[] = [
+  { label: "Google", src: SI("google") },
+  { label: "X", src: SI("x") },
+  { label: "LinkedIn", src: SI("linkedin") },
+  { label: "Slack", src: SI("slack") },
+  { label: "Notion", src: SI("notion") },
+];
+
+const RIGHT_TOOLS: Tool[] = [
+  { label: "Outlook", src: SI("microsoftoutlook") },
+  { label: "Microsoft", src: SI("microsoftoffice") },
+  { label: "Canva", src: SI("canva") },
+  { label: "Gamma", Icon: Presentation },
+  { label: "Phone", Icon: Phone },
+];
+
+function ToolLogo({ tool }: { tool: Tool }) {
+  if (tool.src) {
+    return (
+      <img
+        src={tool.src}
+        alt={tool.label}
+        title={tool.label}
+        loading="lazy"
+        className="h-4 w-4 select-none brightness-0 invert"
+      />
+    );
+  }
+  const Icon = tool.Icon!;
+  return <Icon className="h-4 w-4 text-white" strokeWidth={1.5} aria-label={tool.label} />;
+}
+
+function ToolStrip({ tools, side }: { tools: Tool[]; side: "left" | "right" }) {
+  return (
+    <div
+      aria-hidden
+      className={`pointer-events-none absolute bottom-2 z-30 hidden lg:flex items-center gap-3 opacity-40 ${
+        side === "left" ? "left-[3%]" : "right-[3%]"
+      }`}
+    >
+      {tools.map((t) => (
+        <ToolLogo key={t.label} tool={t} />
+      ))}
+    </div>
+  );
+}
+
+/** Slow drifting magenta glow that lives inside the Hatch button so it feels alive
+ *  and invites a click. Sits behind the label; purely decorative. */
+function AliveGlow() {
+  return (
+    <span
+      aria-hidden
+      className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[320%] w-[220%] -translate-x-1/2 -translate-y-1/2"
+    >
+      <motion.span
+        className="absolute inset-0 rounded-full"
+        style={{
+          background:
+            "radial-gradient(50% 60% at 50% 50%, color-mix(in oklch, var(--ploy-accent-primary) 60%, transparent) 0%, transparent 70%)",
+          filter: "blur(9px)",
+        }}
+        animate={{ x: ["-16%", "16%", "-16%"], opacity: [0.32, 0.68, 0.32] }}
+        transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
+      />
+    </span>
+  );
+}
 
 /**
  * @ployComponent
@@ -64,13 +141,16 @@ export default function HeroSection({
       </div>
 
 
+      <ToolStrip tools={LEFT_TOOLS} side="left" />
+      <ToolStrip tools={RIGHT_TOOLS} side="right" />
+
       {/* Twin bouncing scroll cues — pinned to the bottom of the hero and pushed well
           out to either side so they flank the Parliament Hire button symmetrically
           without competing with it for attention. Hidden on small screens where the
           sides would crowd the carousel controls. */}
       {[
-        { side: "left", pos: "left-[10%]" },
-        { side: "right", pos: "right-[10%]" },
+        { side: "left", pos: "left-[30%]" },
+        { side: "right", pos: "right-[30%]" },
       ].map(({ side, pos }, i) => (
         <motion.a
           key={side}
@@ -483,11 +563,14 @@ function HatchChatbox() {
                   : `${isOwl ? "w-9 px-0" : "px-4"} border border-ploy-accent-primary/40 !bg-[#3B1A35] text-white shadow-[0_0_2px_#FC0199,0_0_4px_#FC0199] transition-[color,background-color,border-color,box-shadow] duration-300 hover:border-ploy-accent-primary hover:shadow-[0_0_5px_#FC0199,0_0_16px_#FC0199]`
               }`}
             >
-              {isOwl ? (
-                <img src="/owl-ai-logo.svg" alt="Owl AI" className="h-6 w-6" />
-              ) : (
-                <span className="pl-[0.12em]">{isBuild ? "Build" : "Hatch"}</span>
-              )}
+              {!isBuild && <AliveGlow />}
+              <span className="relative z-10 inline-flex items-center justify-center">
+                {isOwl ? (
+                  <img src="/owl-ai-logo.svg" alt="Owl AI" className="h-6 w-6" />
+                ) : (
+                  <span className="pl-[0.12em]">{isBuild ? "Build" : "Hatch"}</span>
+                )}
+              </span>
             </GlassLink>
           </div>
         </div>

@@ -324,7 +324,7 @@ function HatchChatbox() {
         <p>Tokens you <strong className="font-bold text-ploy-neutral-inverse-50">keep</strong>.</p>
       </div>
       {/* Inner prompt box with connected file-folder tabs riding on top */}
-      <div className="px-[17px] py-[13px]">
+      <div className="px-[17px] py-[clamp(0.5rem,1.3vh,0.81rem)]">
         {/* Glassmorphism file tabs — active tab shares the box fill and drops its
             bottom border (with a 1px overlap) so it reads as one continuous surface. */}
         <div className="flex w-full items-end gap-3 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -384,7 +384,7 @@ function HatchChatbox() {
               hidden the moment the field has a value. */}
           <div className="relative">
             <textarea
-              rows={3}
+              rows={2}
               value={value}
               onChange={(e) => setValue(e.target.value)}
               aria-label="Describe what you want your Nightowl AI agent to do"
@@ -404,7 +404,7 @@ function HatchChatbox() {
           </div>
           {/* In-box action row: "+" left, model selectors center, submit right —
               same layout on every tab. */}
-          <div className="mt-3 flex items-center gap-2">
+          <div className="mt-[clamp(0.5rem,1.5vh,0.75rem)] flex items-center gap-2">
             <button
               type="button"
               aria-label="Add attachment"

@@ -226,7 +226,7 @@ function HatchChatbox() {
   const typed = useTypewriter(TYPE_WORDS);
   const BUILD_TABS = ["Website", "Mobile App", "Presentation"];
   const isBuild = BUILD_TABS.includes(activeTab);
-  const isOwl = activeTab === "OWL AI";
+  const isOwl = activeTab === "Owl AI";
   const leadText = isBuild ? "Build with" : isOwl ? "Chat with" : "Hatch your";
   const trailText = null;
   const wordmarkSrc = isOwl || isBuild ? "/owl-wordmark.svg" : "/nightowl-wordmark.png";

@@ -280,12 +280,10 @@ function HatchChatbox() {
         if (isBuild) return;
         setValue("");
       }}
-      className="relative z-30 mx-auto w-[calc(100%-0.5rem)] min-w-0 max-w-[50rem] rounded-2xl pb-[clamp(0.25rem,0.8vh,0.75rem)] sm:w-[calc(100%-3rem)]"
+      className="relative z-30 mx-auto w-[calc(100%-0.25rem)] min-w-0 max-w-[50rem] rounded-2xl pb-[clamp(0.25rem,0.8vh,0.75rem)] shadow-[0_0_20px_0_rgba(255,255,255,0.12),0_0_10px_0_rgba(255,255,255,0.10)] sm:w-[calc(100%-3rem)] sm:shadow-[0_0_55px_0_rgba(255,255,255,0.26),0_0_28px_0_rgba(255,255,255,0.19),inset_0_0_40px_-26px_rgba(255,255,255,0.2)]"
       style={{
         background:
           "color-mix(in srgb, color-mix(in oklch, var(--ploy-accent-primary) 60%, black) 15%, transparent)",
-        boxShadow:
-          "0 0 55px 0 rgba(255,255,255,0.26), 0 0 28px 0 rgba(255,255,255,0.19), inset 0 0 40px -26px rgba(255,255,255,0.2)",
       }}
     >
       {/* Magenta glow that originates behind the "Nightowl" wordmark and BLEEDS DOWN
@@ -353,7 +351,7 @@ function HatchChatbox() {
 
       {/* Sub-copy inside the magenta box, on its own row with a blank return above
           and below, below the "Hatch your Nightowl" header. */}
-      <div className="mx-auto px-6 pb-[clamp(0.3rem,1.1vh,1.2rem)] pt-[clamp(0.3rem,1vh,1.3rem)] text-center font-heading font-normal leading-[1.35] tracking-tight text-[clamp(0.75rem,1.85vw,1.25rem)] whitespace-nowrap text-ploy-neutral-inverse-300 space-y-1">
+      <div className="mx-auto px-6 pb-[clamp(0.3rem,1.1vh,1.2rem)] pt-[clamp(0.3rem,1vh,1.3rem)] text-center font-heading font-normal leading-[1.35] tracking-tight text-[clamp(0.95rem,4vw,1.2rem)] whitespace-nowrap text-ploy-neutral-inverse-300 space-y-1 sm:text-[clamp(0.75rem,1.85vw,1.25rem)]">
         <p>AI agents you <strong className="font-bold text-ploy-neutral-inverse-50">own</strong>.</p>
         <p>Organizations you <strong className="font-bold text-ploy-neutral-inverse-50">build</strong>.</p>
         <p>Tokens you <strong className="font-bold text-ploy-neutral-inverse-50">keep</strong>.</p>
@@ -401,7 +399,7 @@ function HatchChatbox() {
                 key={tab}
                 type="button"
                 onClick={() => setActiveTab(tab)}
-                className={`relative flex-1 rounded-t-lg border px-2 py-2 text-center font-heading text-[0.8rem] whitespace-nowrap backdrop-blur-md shadow-[inset_0_1px_0_0_rgba(255,255,255,0.16)] transition-colors duration-150 ease-out ${
+                className={`relative flex-1 rounded-t-lg border px-2 py-2 text-center font-heading text-[clamp(0.95rem,4vw,1.2rem)] whitespace-nowrap backdrop-blur-md shadow-[inset_0_1px_0_0_rgba(255,255,255,0.16)] transition-colors duration-150 ease-out ${
                   active
                     ? "z-10 -mb-0.5 border-b-0 border-white/[0.14] bg-black/90 font-medium text-ploy-neutral-inverse-50"
                     : "-mb-px border-white/[0.10] bg-black/75 text-ploy-neutral-inverse-400"
@@ -415,7 +413,7 @@ function HatchChatbox() {
             const active = BUILD_TABS.includes(activeTab);
             return (
               <div
-                className={`relative flex-1 rounded-t-lg border text-center font-heading text-[0.8rem] backdrop-blur-md shadow-[inset_0_1px_0_0_rgba(255,255,255,0.16)] transition-colors duration-150 ease-out ${
+                className={`relative flex-1 rounded-t-lg border text-center font-heading text-[clamp(0.95rem,4vw,1.2rem)] backdrop-blur-md shadow-[inset_0_1px_0_0_rgba(255,255,255,0.16)] transition-colors duration-150 ease-out ${
                   active
                     ? "z-10 -mb-0.5 border-b-0 border-white/[0.14] bg-black/90 font-medium text-ploy-neutral-inverse-50"
                     : "-mb-px border-white/[0.10] bg-black/75 text-ploy-neutral-inverse-400"
@@ -425,7 +423,7 @@ function HatchChatbox() {
                   value={active ? activeTab : ""}
                   onChange={(e) => setActiveTab(e.target.value)}
                   aria-label="Choose an app type to build"
-                  className="w-full appearance-none rounded-t-lg bg-transparent px-2 py-2 pr-5 text-center font-heading text-[0.8rem] text-inherit focus:outline-none"
+                  className="w-full appearance-none rounded-t-lg bg-transparent px-1 py-2 pr-4 text-center font-heading text-[clamp(0.95rem,4vw,1.2rem)] text-inherit focus:outline-none"
                 >
                   <option value="" disabled>
                     App
